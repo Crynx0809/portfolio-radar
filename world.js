@@ -118,29 +118,31 @@
   function buildPoints() {
     const rows = (A.stocks || []).filter((r) => HQ[r.ticker]);
     const placed = [];
-    PTS = rows.sort((a, b) => (a.group === 'Portfolio' ? 0 : 1) - (b.group === 'Portfolio' ? 0 : 1)).map((r) => {
+    PTS = rows.map((r) => {
       let [la, lo] = HQ[r.ticker];
       const near = placed.filter((p) => Math.abs(p[0] - la) < .5 && Math.abs(p[1] - lo) < .6).length;
       if (near) { const a = near * 2.4, d = .32 * Math.sqrt(near); la += d * Math.sin(a); lo += d * Math.cos(a) / Math.cos(la * D2R); }
       placed.push([HQ[r.ticker][0], HQ[r.ticker][1]]);
       const f = la * D2R;
-      return {r, iso: HQ[r.ticker][2], l: lo * D2R, cf: Math.cos(f), sf: Math.sin(f), dep: r.group === 'Portfolio'};
+      return {r, iso: HQ[r.ticker][2], l: lo * D2R, cf: Math.cos(f), sf: Math.sin(f)};
     });
   }
-  // Gleichlauf der Depotwerte: Korrelation der Tagesrenditen der letzten ~90 Handelstage
+  // Gleichlauf: Korrelation der Tagesrenditen je Aktienpaar (gemeinsame Handelstage der letzten ~6 Monate)
   function corr() {
-    const dep = (A.stocks || []).filter((r) => r.group === 'Portfolio' && HQ[r.ticker]);
-    const ser = dep.map((r) => new Map(((A.prices[r.ticker] || {}).ohlc || []).map((k) => [k[0], k[4]])));
-    const days = [...(ser[0] || new Map()).keys()].filter((d) => ser.every((m) => m.has(d))).slice(-91);
-    if (days.length < 30) return null;
-    const ret = ser.map((m) => days.slice(1).map((d, i) => m.get(d) / m.get(days[i]) - 1));
-    const c = (a, b) => { const n = a.length, ma = a.reduce((x, y) => x + y, 0) / n, mb = b.reduce((x, y) => x + y, 0) / n;
-      let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < n; i++) { sab += (a[i] - ma) * (b[i] - mb); saa += (a[i] - ma) ** 2; sbb += (b[i] - mb) ** 2; }
-      return sab / Math.sqrt(saa * sbb || 1); };
+    const rows = (A.stocks || []).filter((r) => HQ[r.ticker]);
+    const R = rows.map((r) => { const o = ((A.prices[r.ticker] || {}).ohlc || []), m = new Map();
+      for (let i = 1; i < o.length; i++) if (o[i - 1][4]) m.set(o[i][0], o[i][4] / o[i - 1][4] - 1); return m; });
     const pairs = [];
-    for (let i = 0; i < dep.length; i++) for (let j = i + 1; j < dep.length; j++) pairs.push({a: dep[i].ticker, b: dep[j].ticker, c: c(ret[i], ret[j])});
+    for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
+      const a = [], b = []; R[i].forEach((v, d) => { const w = R[j].get(d); if (w != null) { a.push(v); b.push(w); } });
+      const n = a.length; if (n < 40) continue;
+      const ma = a.reduce((x, y) => x + y, 0) / n, mb = b.reduce((x, y) => x + y, 0) / n;
+      let sab = 0, saa = 0, sbb = 0; for (let k = 0; k < n; k++) { sab += (a[k] - ma) * (b[k] - mb); saa += (a[k] - ma) ** 2; sbb += (b[k] - mb) ** 2; }
+      pairs.push({a: rows[i].ticker, b: rows[j].ticker, c: sab / Math.sqrt(saa * sbb || 1)});
+    }
+    if (!pairs.length) return null;
     pairs.sort((x, y) => y.c - x.c);
-    return {pairs, avg: pairs.reduce((x, p) => x + p.c, 0) / pairs.length, n: days.length - 1};
+    return {pairs, avg: pairs.reduce((x, p) => x + p.c, 0) / pairs.length};
   }
   const valOf = (iso) => { const m = IDX.get(iso); return m ? m[PER[st.per][1]] : null; };
 
@@ -207,11 +209,11 @@
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)');
     ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     ctx.restore();
-    // Fäden: Depotwerte, die sich stark gleich bewegen
+    // Fäden: Aktien, die sich stark gleich bewegen (die stärksten Paare)
     if (st.links && CORR) {
       const P2 = new Map(PTS.map((p) => [p.r.ticker, p]));
-      for (const L of CORR.pairs) {
-        if (L.c < .45) continue;
+      for (const L of CORR.pairs.slice(0, 40)) {
+        if (L.c < .6) continue;
         const a = P2.get(L.a), b = P2.get(L.b); if (!a || !b) continue;
         const va = [a.cf * Math.cos(a.l), a.cf * Math.sin(a.l), a.sf], vb = [b.cf * Math.cos(b.l), b.cf * Math.sin(b.l), b.sf];
         const om = Math.acos(Math.max(-1, Math.min(1, va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2]))), so = Math.sin(om) || 1, lift = .06 + om * .22;
@@ -220,36 +222,34 @@
           const t = k / 40, f1 = om ? Math.sin((1 - t) * om) / so : 1 - t, f2 = om ? Math.sin(t * om) / so : t;
           const x = va[0] * f1 + vb[0] * f2, y = va[1] * f1 + vb[1] * f2, z = va[2] * f1 + vb[2] * f2, nn = Math.hypot(x, y, z) || 1;
           const sf = z / nn, cf = Math.hypot(x, y) / nn, l = Math.atan2(y, x), q = proj(l, cf, sf), h = 1 + lift * Math.sin(Math.PI * t);
-          if (q[2] > -.15) { const X = V.cx + q[0] * h, Y = V.cy - q[1] * h; pen ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); pen = true; } else pen = false;
+          if (q[2] > .02) { const X = V.cx + q[0] * h, Y = V.cy - q[1] * h; pen ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); pen = true; } else pen = false;
         }
-        const al = Math.min(.95, (L.c - .35) * 1.6);
-        ctx.strokeStyle = L.c >= .7 ? `rgba(255,120,90,${al})` : `rgba(245,176,65,${al})`; ctx.lineWidth = L.c >= .7 ? 2 : 1.2; ctx.stroke();
+        const al = Math.min(.95, (L.c - .45) * 1.6);
+        ctx.strokeStyle = L.c >= .8 ? `rgba(255,120,90,${al})` : `rgba(245,176,65,${al})`; ctx.lineWidth = L.c >= .8 ? 2 : 1.2; ctx.stroke();
       }
     }
     // Aktien
     const labels = [], boxes = [];
     for (const p of PTS) {
-      if (st.show === 'depot' && !p.dep) { p.sx = null; continue; }
       const q = proj(p.l, p.cf, p.sf);
       if (q[2] < .08) { p.sx = null; continue; }
-      const x = cx + q[0], y = cy - q[1], col = SCOL[p.r.status] || '#9aa0b4', rad = (p.dep ? 4.6 : 3) * Math.min(1.5, .85 + st.k * .12);
+      const x = cx + q[0], y = cy - q[1], col = SCOL[p.r.status] || '#9aa0b4', rad = 3.8 * Math.min(1.5, .85 + st.k * .12);
       p.sx = x; p.sy = y;
       ctx.globalAlpha = Math.min(1, q[2] * 3);
       const gg = ctx.createRadialGradient(x, y, 0, x, y, rad * 3.2); gg.addColorStop(0, col + '88'); gg.addColorStop(1, col + '00');
       ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, rad * 3.2, 0, 7); ctx.fill();
       ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill();
-      if (p.dep) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.stroke(); }
       if (st.hovT === p.r.ticker) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, rad + 3, 0, 7); ctx.stroke(); }
-      if (p.dep || st.k >= 2.6 || st.hovT === p.r.ticker) labels.push({p, x, y, rad});
+      labels.push({p, x, y, rad, m: st.hovT === p.r.ticker ? 9 : Math.abs((A.prices[p.r.ticker] || {}).chg_pct || 0)});
       ctx.globalAlpha = 1;
     }
     ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
-    labels.sort((a, b) => (b.p.dep - a.p.dep)).forEach(({p, x, y, rad}) => {
+    labels.sort((a, b) => b.m - a.m).forEach(({p, x, y, rad}) => {
       const t = p.r.ticker, w = ctx.measureText(t).width + 8, bx = x + rad + 4, by = y - 8;
       if (boxes.some((b) => bx < b[0] + b[2] && bx + w > b[0] && by < b[1] + 16 && by + 16 > b[1])) return;
       boxes.push([bx, by, w]);
       ctx.fillStyle = 'rgba(8,11,20,.72)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, w, 16, 5) : ctx.rect(bx, by, w, 16); ctx.fill();
-      ctx.fillStyle = p.dep ? '#fff' : '#c9cfdd'; ctx.fillText(t, bx + 4, y);
+      ctx.fillStyle = '#eef0f6'; ctx.fillText(t, bx + 4, y);
     });
     dirty = false;
   }
@@ -334,10 +334,10 @@
     cv.style.cursor = p || c ? 'pointer' : 'grab';
     if (p) {
       const q = A.prices[p.r.ticker] || {};
-      tip.innerHTML = `<b>${esc(p.r.ticker)}</b> ${esc(p.r.name)}<br><span class="${cls(q.chg_pct)}">${pc(q.chg_pct)}</span> · ${esc((A.STATUS[p.r.status] || {}).l || '')}${p.dep ? ' · Depot' : ''}`;
+      tip.innerHTML = `<b>${esc(p.r.ticker)}</b> ${esc(p.r.name)}<br><span class="${cls(q.chg_pct)}">${pc(q.chg_pct)}</span> · ${esc((A.STATUS[p.r.status] || {}).l || '')}`;
     } else if (c) {
       const m = IDX.get(c.i), n = PTS.filter((q) => q.iso === c.i).length;
-      tip.innerHTML = `${flag(c.a)} <b>${esc(cname(c))}</b>${m ? `<br>${esc(m.name)} <span class="${cls(valOf(c.i))}">${pc(valOf(c.i))}</span>` : ''}${n ? `<br>${n} deiner Werte` : ''}`;
+      tip.innerHTML = `${flag(c.a)} <b>${esc(cname(c))}</b>${m ? `<br>${esc(m.name)} <span class="${cls(valOf(c.i))}">${pc(valOf(c.i))}</span>` : ''}${n ? `<br>${n} Aktie${n > 1 ? 'n' : ''}` : ''}`;
     } else { tip.hidden = true; return; }
     tip.hidden = false; tip.style.left = Math.min(W - 230, x + 14) + 'px'; tip.style.top = (y + 14) + 'px';
   }
@@ -367,11 +367,11 @@
     return `<div class="w-cb"><small>Notenbank</small><b>${esc(cb[0])}</b>${ev ? `<span>Nächster Termin: ${esc(new Date(ev.date + 'T12:00').toLocaleDateString('de-DE', {day: 'numeric', month: 'short'}))} – ${esc(ev.event)}</span>` : ''}</div>`;
   }
   function stockRows(list) {
-    if (!list.length) return '<p class="w-none">Keine deiner Werte von hier.</p>';
+    if (!list.length) return '<p class="w-none">Keine Aktien aus der Liste von hier.</p>';
     const O = {zone: 0, annaeherung: 1, boden: 2, trend: 3, meiden: 4};
-    return '<ul class="w-stocks">' + list.sort((a, b) => (b.group === 'Portfolio') - (a.group === 'Portfolio') || (O[a.status] ?? 9) - (O[b.status] ?? 9)).map((r) => {
+    return '<ul class="w-stocks">' + list.sort((a, b) => (O[a.status] ?? 9) - (O[b.status] ?? 9) || a.ticker.localeCompare(b.ticker)).map((r) => {
       const q = A.prices[r.ticker] || {}, s = A.STATUS[r.status] || {l: r.status, c: '#9aa0b4'};
-      return `<li><button data-t="${esc(r.ticker)}"><span class="w-t"><b>${esc(r.ticker)}</b>${r.group === 'Portfolio' ? '<i>Depot</i>' : ''}<small>${esc(r.name)}</small></span>
+      return `<li><button data-t="${esc(r.ticker)}"><span class="w-t"><b>${esc(r.ticker)}</b><small>${esc(r.name)}</small></span>
         <span class="w-r"><b class="${cls(q.chg_pct)}">${pc(q.chg_pct)}</b><small><em style="--sc:${s.c}">${esc(s.l)}</em> ${esc(A.distText(r))}</small></span></button></li>`;
     }).join('') + '</ul>';
   }
@@ -383,8 +383,8 @@
     flyTo(c.cen[0], c.cen[1], Math.max(st.k, k));
     const m = IDX.get(iso), mine = A.stocks.filter((r) => (HQ[r.ticker] || [])[2] === iso || (iso === 'CHN' && (HQ[r.ticker] || [])[2] === 'HKG'));
     const extra = iso === 'CHN' && IDX.get('HKG') ? '<h4>Hongkong</h4>' + idxBlock(IDX.get('HKG')) : '';
-    panel(`<div class="w-ph"><span class="w-flag">${flag(c.a)}</span><div><h3>${esc(cname(c))}</h3><small>${mine.length ? mine.length + ' deiner Werte' : 'Markt-Überblick'}</small></div></div>
-      ${idxBlock(m)}${extra}${cbBlock(iso)}<h4>Deine Werte hier</h4>${stockRows(mine)}`);
+    panel(`<div class="w-ph"><span class="w-flag">${flag(c.a)}</span><div><h3>${esc(cname(c))}</h3><small>${mine.length ? mine.length + ' Aktie' + (mine.length > 1 ? 'n' : '') : 'Markt-Überblick'}</small></div></div>
+      ${idxBlock(m)}${extra}${cbBlock(iso)}<h4>Aktien hier</h4>${stockRows(mine)}`);
   }
   function openRegion(key) {
     const R = REG[key]; st.reg = key; st.sel = null; segOn('#wReg', key);
@@ -397,7 +397,7 @@
     panel(`<div class="w-ph"><span class="w-flag">🌍</span><div><h3>${esc(R.l)}</h3><small>Leitindizes · ${esc(PER[st.per][0])}</small></div></div>
       <ul class="w-ctry">${rows.map((x) => `<li><button data-c="${x.i}"><span>${flag(x.c ? x.c.a : A2[x.i] || '')} ${esc(x.c ? cname(x.c) : x.i === 'HKG' ? 'Hongkong' : x.i === 'SGP' ? 'Singapur' : x.i)}<small>${esc(x.m.name)}</small></span>
         <i class="w-bar ${cls(x.m[f])}" style="--w:${Math.min(100, Math.abs((x.m[f] || 0) / PER[st.per][2]) * 100)}%"></i><b class="${cls(x.m[f])}">${pc(x.m[f])}</b></button></li>`).join('')}</ul>
-      <h4>Deine Werte in ${esc(R.l)}</h4>${stockRows(mine)}`, true);
+      <h4>Aktien in ${esc(R.l)}</h4>${stockRows(mine)}`, true);
   }
   function panel(html) {
     const p = $('#wPanel');
@@ -419,7 +419,7 @@
 
   /* ---------- Kopfzeile: das Wichtigste auf einen Blick ---------- */
   function hud() {
-    const P = A.prices, dep = A.stocks.filter((r) => r.group === 'Portfolio'), ch = dep.map((r) => [r, (P[r.ticker] || {}).chg_pct]).filter((x) => x[1] != null);
+    const P = A.prices, ch = A.stocks.map((r) => [r, (P[r.ticker] || {}).chg_pct]).filter((x) => x[1] != null);
     const avg = ch.length ? ch.reduce((s, x) => s + x[1], 0) / ch.length : null;
     ch.sort((a, b) => b[1] - a[1]);
     const items = ((A.market || {}).items || []), it = (k) => items.find((x) => x.key === k);
@@ -430,12 +430,12 @@
     const card = (c0, ic, l, v, sub, go) => `<button class="w-card ${c0 === 'up' ? 'cu' : c0 === 'down' ? 'cd' : c0 || ''}" ${go ? `data-go="${go}"` : ''}><small>${ic} ${l}</small><b>${v}</b><em>${sub}</em></button>`;
     const mk = ['SPX', 'NDX', 'DAX'].map(it).filter(Boolean);
     $('#wCards').innerHTML =
-      card(cls(avg), '💼', [0, 6].includes(new Date().getDay()) ? 'Depot (Freitag)' : 'Depot heute', `<span class="${cls(avg)}">${pc(avg)}</span>`, ch.length ? `${esc(ch[0][0].ticker)} ${pc(ch[0][1])} · ${esc(ch[ch.length - 1][0].ticker)} ${pc(ch[ch.length - 1][1])}` : '—', 'aktien') +
+      card(cls(avg), '📊', [0, 6].includes(new Date().getDay()) ? 'Alle Aktien (Freitag)' : 'Alle Aktien heute', `<span class="${cls(avg)}">${pc(avg)}</span>`, ch.length ? `${esc(ch[0][0].ticker)} ${pc(ch[0][1])} · ${esc(ch[ch.length - 1][0].ticker)} ${pc(ch[ch.length - 1][1])}` : '—', 'aktien') +
       card('mk', '📈', 'Märkte', mk.map((m) => `<span class="${cls(m.chg_1d)}">${esc(m.key === 'SPX' ? 'S&P' : m.key === 'NDX' ? 'Nasdaq' : m.key)} ${pc(m.chg_1d)}</span>`).join(' '), it('VIX') ? 'VIX ' + A.num(it('VIX').last, 1) : '', 'ausblick') +
       (fg ? card(fg.score < 45 ? 'down' : fg.score > 55 ? 'up' : '', '🌡️', 'Stimmung', fg.score + ' · ' + (fg.score < 25 ? 'Extreme Angst' : fg.score < 45 ? 'Angst' : fg.score <= 55 ? 'Neutral' : fg.score <= 75 ? 'Gier' : 'Extreme Gier'), `vor 1 Woche ${fg.prev_week}`, 'ausblick') : '') +
       card(hot.length || near.length ? 'down' : '', '⚠️', 'Dringend', hot.length ? hot.length + ' Meldung' + (hot.length > 1 ? 'en' : '') : near.length ? near.length + ' nah am Stop' : 'alles ruhig', hot.length ? esc(hot.map((a) => a.ticker).slice(0, 3).join(' · ')) : near.length ? esc(near.map((w) => w.ticker).join(' · ')) : 'keine Stops in Gefahr', 'ausblick') +
       card(buy.length ? 'up' : '', '🟢', 'Heute kaufbar', buy.length || '–', buy.length ? esc(buy.slice(0, 4).join(' · ')) : 'nichts – abwarten', 'aktien') +
-      (CORR ? card(CORR.avg >= .55 ? 'down' : CORR.avg < .35 ? 'up' : '', '🧵', 'Gleichlauf Depot', (CORR.avg >= .55 ? 'hoch' : CORR.avg >= .35 ? 'mittel' : 'gering') + ' · ' + A.num(CORR.avg, 2), `${esc(CORR.pairs[0].a)}+${esc(CORR.pairs[0].b)} ${A.num(CORR.pairs[0].c, 2)} · Fäden zeigen`, 'links') : '') +
+      (CORR ? card('', '🧵', 'Stärkster Gleichlauf', `${esc(CORR.pairs[0].a)} + ${esc(CORR.pairs[0].b)}`, `Korrelation ${A.num(CORR.pairs[0].c, 2)} · Fäden zeigen`, 'links') : '') +
       (ev ? card('', '📅', 'Nächster Termin', esc(new Date(ev.date + 'T12:00').toLocaleDateString('de-DE', {weekday: 'short', day: 'numeric', month: 'short'})), esc((ev.ticker && ev.ticker !== 'Markt' ? ev.ticker + ': ' : '') + ev.event), 'ausblick') : '');
     $('#wCards').querySelectorAll('[data-go]').forEach((b) => b.onclick = () => { if (b.dataset.go === 'links') { setLinks(true); return; } A.go(b.dataset.go); });
     const h = new Date().getHours();
@@ -447,20 +447,19 @@
   function legend() {
     const s = PER[st.per][2];
     $('#wLeg').innerHTML = `<span>${pc(-s, 0)}</span><i></i><span>${pc(s, 0)}</span><em>${esc(PER[st.per][0])} · Leitindex je Land</em>
-      <span class="w-dots">${Object.entries(SCOL).map(([k, c]) => `<b style="--c:${c}">${esc((A.STATUS[k] || {}).l || k)}</b>`).join('')}<b class="dep">Depot</b></span>`;
+      <span class="w-dots">${Object.entries(SCOL).map(([k, c]) => `<b style="--c:${c}">${esc((A.STATUS[k] || {}).l || k)}</b>`).join('')}</span>`;
   }
 
   function setLinks(v) {
     st.links = v; const b = $('#wLinks'); if (b) b.setAttribute('aria-pressed', String(v));
     if (v && CORR) {
-      const top = CORR.pairs.filter((p) => p.c >= .45);
-      panel(`<div class="w-ph"><span class="w-flag">🧵</span><div><h3>Gleichlauf im Depot</h3><small>Korrelation der Tagesrenditen · ${CORR.n} Handelstage</small></div></div>
-        <p class="w-txt">Je höher der Wert (bis 1), desto mehr bewegen sich zwei Aktien gleich. Viele hohe Werte = <b>Klumpenrisiko</b>: fällt eine, fallen die anderen meist mit. Unter 0,3 streut das Depot gut.</p>
-        <div class="w-cb"><small>Durchschnitt aller Paare</small><b>${A.num(CORR.avg, 2)} · ${CORR.avg >= .55 ? 'hoch – wenig Streuung' : CORR.avg >= .35 ? 'mittel' : 'gering – gut gestreut'}</b></div>
+      const top = CORR.pairs.filter((p) => p.c >= .6).slice(0, 15), pr = (p) => `<li><span><button data-t="${esc(p.a)}">${esc(p.a)}</button> + <button data-t="${esc(p.b)}">${esc(p.b)}</button></span><i style="--w:${Math.max(0, p.c) * 100}%" class="${p.c >= .8 ? 'hi' : ''}"></i><b>${A.num(p.c, 2)}</b></li>`;
+      panel(`<div class="w-ph"><span class="w-flag">🧵</span><div><h3>Gleichlauf</h3><small>Korrelation der Tagesrenditen · letzte ~6 Monate</small></div></div>
+        <p class="w-txt">Je höher der Wert (bis 1), desto mehr bewegen sich zwei Aktien gleich. Wer zwei stark verbundene Aktien kauft, streut kaum: fällt eine, fällt die andere meist mit. Unter 0,3 laufen sie weitgehend unabhängig.</p>
         <h4>Stärkste Paare (Fäden auf dem Globus)</h4>
-        <ul class="w-pairs">${(top.length ? top : CORR.pairs.slice(0, 5)).slice(0, 10).map((p) => `<li><span><button data-t="${esc(p.a)}">${esc(p.a)}</button> + <button data-t="${esc(p.b)}">${esc(p.b)}</button></span><i style="--w:${Math.max(0, p.c) * 100}%" class="${p.c >= .7 ? 'hi' : ''}"></i><b>${A.num(p.c, 2)}</b></li>`).join('')}</ul>
-        <h4>Am wenigsten verbunden</h4>
-        <ul class="w-pairs">${CORR.pairs.slice(-3).reverse().map((p) => `<li><span><button data-t="${esc(p.a)}">${esc(p.a)}</button> + <button data-t="${esc(p.b)}">${esc(p.b)}</button></span><i style="--w:${Math.max(0, p.c) * 100}%"></i><b>${A.num(p.c, 2)}</b></li>`).join('')}</ul>`);
+        <ul class="w-pairs">${(top.length ? top : CORR.pairs.slice(0, 5)).map(pr).join('')}</ul>
+        <h4>Laufen am stärksten gegeneinander</h4>
+        <ul class="w-pairs">${CORR.pairs.slice(-3).reverse().map(pr).join('')}</ul>`);
       st.reg = 'welt'; segOn('#wReg', ''); flyTo(-40, 38, 1.15);
     } else if (!v && !$('#wPanel').hidden && !st.sel) closePanel(true);
     kick();
@@ -478,7 +477,6 @@
       if (st.sel) openCountry(st.sel); else if (st.reg && st.reg !== 'welt') openRegion(st.reg);
     });
     document.querySelectorAll('#wReg button').forEach((b) => b.onclick = () => openRegion(b.dataset.r));
-    document.querySelectorAll('#wShow button').forEach((b) => b.onclick = () => { st.show = b.dataset.s; segOn('#wShow', st.show); kick(); });
     // auf Europa starten, wenn dort Werte sind und der Bildschirm klein ist? – nein: Welt, langsam drehend
     fetch('data/world.json').then((r) => r.json()).then((raw) => { GEO = prep(raw); kick(); }).catch(() => { $('#wSub').textContent = 'Weltkarte konnte nicht geladen werden.'; });
     if (window.gsap && !calm) { const o = {k: .6}; window.gsap.to(o, {k: 1, duration: 1.4, ease: 'power3.out', onUpdate: () => { st.k = o.k; kick(); }}); window.gsap.from('.w-card', {y: -10, opacity: 0, stagger: .05, duration: .4, delay: .2, clearProps: 'all'}); }
