@@ -3,7 +3,7 @@
   "short_name": "LLM Radar",
   "description": "Aktien-Dashboard: Elliott-Wellen, Zonen, Realitäts-Check, Heatmap",
   "lang": "de",
-  "start_url": "./#aktien",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

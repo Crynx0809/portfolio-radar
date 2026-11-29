@@ -846,3 +846,19 @@ body.w-open .w-legend, body.w-open .w-hint { display: none; }
 .w-pairs i.hi { background: #ff785a; }
 .w-pairs b { text-align: right; }
 @media (max-width: 899px) { .w-tgl { padding: 4px 9px; font-size: 11.5px; } }
+/* Handy: Globus groß in der Mitte, oben nur kompakte Kacheln, Knöpfe unten über der Navigation */
+@media (max-width: 899px) {
+  .w-hud { top: calc(56px + env(safe-area-inset-top)); }
+  .w-title h1 { display: none; }
+  .w-title p { font-size: 11.5px; margin: 0 0 5px; }
+  .w-card { min-width: 112px; padding: 6px 9px; border-radius: 12px; }
+  .w-card small { font-size: 10.5px; }
+  .w-card b { font-size: 13.5px; }
+  .w-card.mk b { font-size: 12px; }
+  .w-card em { font-size: 10.5px; }
+  .w-ctl { position: fixed; left: 0; right: 0; bottom: calc(88px + env(safe-area-inset-bottom)); margin: 0; padding: 0 12px; align-items: center; z-index: 3; }
+  .w-ctl .w-seg, .w-ctl .w-row { max-width: 100%; }
+  .w-legend { display: none; }
+  body.w-open .w-ctl { display: none; }
+}
+@media (max-width: 399px) { .w-title { display: none; } .badge { white-space: nowrap; } .w-hud { top: calc(64px + env(safe-area-inset-top)); } }

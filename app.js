@@ -1634,6 +1634,9 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
   /* ---------- Start ---------- */
   (async () => {
     const h = location.hash.slice(1).split('/');
+    // Beim Öffnen (neue Sitzung, z. B. App vom Home-Bildschirm mit altem Start-Link „#aktien“) immer mit der Welt beginnen
+    let fresh = true; try { fresh = !sessionStorage.getItem('radar-s'); sessionStorage.setItem('radar-s', '1'); } catch (e) { /* ok */ }
+    if (fresh && (!h[0] || (h[0] === 'aktien' && !h[1]))) { h[0] = 'welt'; history.replaceState(null, '', '#welt'); }
     show(h[0] || 'welt', true);
     try {
       const [stocks, news, events, alerts, run] = await Promise.all(['stocks', 'news', 'events', 'alerts', 'run'].map(load));

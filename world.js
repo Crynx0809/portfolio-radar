@@ -76,12 +76,21 @@
     });
   }
   let V = {}; // aktuelle Ansicht
+  let LAY = null; // Platz für den Globus, aus den echten Positionen der Bedienelemente (Handy: oben Kacheln, unten Knöpfe)
+  function layout() {
+    const desk = W >= 900, pnl = $('#wPanel'), open = pnl && !pnl.hidden;
+    if (desk) { LAY = {top: 70, bot: H - 40, left: Math.min(500, W * .34), right: W - (open ? 400 : 0)}; return; }
+    const rb = (sel) => { const e = $(sel); if (!e) return null; const r = e.getBoundingClientRect(); return r.height ? r : null; };
+    const hud = rb('.w-cards') || rb('.w-title'), ctl = rb('.w-ctl');
+    const top = open ? ((rb('.top') || {bottom: 60}).bottom + 4) : (hud ? hud.bottom + 6 : 150);
+    const bot = open ? pnl.getBoundingClientRect().top - 6 : (ctl ? ctl.top - 6 : H - 170);
+    LAY = {top, bot: Math.max(top + 160, bot), left: 0, right: W};
+  }
   function view() {
-    const desk = W >= 900, panel = st.sel || (st.reg && st.reg !== 'welt') ? (desk ? 400 : 0) : 0, left = desk ? Math.min(500, W * .34) : 0;
-    const mopen = !desk && !$('#wPanel').hidden, top = desk ? 70 : mopen ? 150 : 250, bot = desk ? 40 : 96, mobPanel = mopen ? H * .52 - 96 : 0;
-    const aw = W - left - panel, ah = H - top - bot - mobPanel;
-    const R0 = Math.min(aw * .46, ah * .5);
-    V = {R: Math.max(60, R0) * st.k, cx: left + aw / 2, cy: top + ah / 2,
+    if (!LAY) layout();
+    const aw = LAY.right - LAY.left, ah = LAY.bot - LAY.top, mob = W < 900;
+    const R0 = Math.min(aw * (mob ? .47 : .46), ah * .5);
+    V = {R: Math.max(60, R0) * st.k, cx: LAY.left + aw / 2, cy: LAY.top + ah / 2,
       l0: st.lon * D2R, c0: Math.cos(st.lat * D2R), s0: Math.sin(st.lat * D2R)};
   }
   // orthografische Projektion: [x, y, z] (z > 0 = sichtbare Seite)
@@ -154,7 +163,7 @@
     cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     STARS = Array.from({length: Math.round(W * H / 2600)}, () => [rnd() * W, rnd() * H, rnd() * 1.1 + .2, rnd() * .6 + .15]);
-    dirty = true;
+    LAY = null; dirty = true;
   }
   function ringPath(ring) {
     let first = true, vis = false;
@@ -402,7 +411,7 @@
   function panel(html) {
     const p = $('#wPanel');
     p.innerHTML = `<button class="w-x" aria-label="Schließen">✕</button>${html}`;
-    p.hidden = false; p.scrollTop = 0; document.body.classList.add('w-open');
+    p.hidden = false; p.scrollTop = 0; document.body.classList.add('w-open'); LAY = null;
     p.querySelector('.w-x').onclick = () => closePanel();
     p.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => A.openStock(b.dataset.t));
     p.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { openCountry(b.dataset.c); });
@@ -410,7 +419,7 @@
     kick();
   }
   function closePanel(keep) {
-    $('#wPanel').hidden = true; document.body.classList.remove('w-open');
+    $('#wPanel').hidden = true; document.body.classList.remove('w-open'); LAY = null;
     if (st.links) { st.links = false; const b = $('#wLinks'); if (b) b.setAttribute('aria-pressed', 'false'); }
     if (st.sel) { st.sel = null; if (!keep) flyTo(st.lon, st.lat, Math.min(st.k, 1.3)); }
     kick();
@@ -470,7 +479,7 @@
     if (started || !A) return; started = true;
     cv = $('#globe'); if (!cv) return; ctx = cv.getContext('2d');
     IDX = new Map((((A.market || {}).world) || []).map((m) => [m.iso, m]));
-    buildPoints(); CORR = corr(); resize(); wire(); hud();
+    buildPoints(); CORR = corr(); resize(); wire(); hud(); LAY = null; setTimeout(() => { LAY = null; kick(); }, 400);
     const lb = $('#wLinks'); if (lb) { lb.hidden = !CORR; lb.onclick = () => setLinks(!st.links); }
     document.querySelectorAll('#wPer button').forEach((b) => b.onclick = () => {
       st.per = b.dataset.p; segOn('#wPer', st.per); hud(); kick();
@@ -483,7 +492,7 @@
     lastAct = performance.now();
     kick();
   }
-  window.WORLD = {active: (b) => { on = b; if (b) { if (A) init(); kick(); } else { cancelAnimationFrame(raf); raf = 0; } }};
+  window.WORLD = {active: (b) => { on = b; if (b) { LAY = null; if (A) init(); kick(); } else { cancelAnimationFrame(raf); raf = 0; } }};
   const got = () => { A = window.RADAR; if (on) init(); };
   if (window.RADAR) got(); else document.addEventListener('radar:data', got);
   if (document.body.dataset.page === 'welt') window.WORLD.active(true);
