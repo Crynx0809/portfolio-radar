@@ -662,10 +662,11 @@
     return hit >= 20 ? v : null;
   }
   const vnum = (v) => v >= 1e9 ? num(v / 1e9, 1) + ' Mrd.' : v >= 1e6 ? num(v / 1e6, 1) + ' Mio.' : v >= 1e3 ? num(v / 1e3, 0) + ' Tsd.' : num(v, 0);
-  // Wie stark ist ein Kursbereich im Volumenprofil? (1 = Durchschnitt)
-  function vpStrength(vp, a, b) {
+  // Wie stark ist ein Kursbereich im Volumenprofil? (1 = Durchschnitt der Kursbereiche ±25 % um den aktuellen Kurs)
+  function vpStrength(vp, a, b, p) {
     if (!vp || !vp.bins) return null;
-    const nb = vp.bins.length, st = (vp.hi - vp.lo) / nb, nz = vp.bins.filter((x) => x > 0), mean = nz.reduce((s, x) => s + x, 0) / (nz.length || 1);
+    const nb = vp.bins.length, st = (vp.hi - vp.lo) / nb;
+    const nz = vp.bins.filter((x, i) => x > 0 && (!p || Math.abs(vp.lo + (i + .5) * st - p) <= p * .25)), mean = nz.reduce((s, x) => s + x, 0) / (nz.length || 1);
     let sum = 0, w = 0;
     for (let i = 0; i < nb; i++) { const lo = vp.lo + i * st, hi = lo + st, ov = Math.min(hi, Math.max(a, b)) - Math.max(lo, Math.min(a, b));
       if (ov > 0 || (a === b && a >= lo && a < hi)) { const k = ov > 0 ? ov / st : 1; sum += vp.bins[i] * k; w += k; } }
@@ -683,15 +684,15 @@
     if (!vp && !vs) return null;
     const out = [], p = r.price;
     if (vp && r.entry_low != null && r.entry_high != null) {
-      const z = vpStrength(vp, r.entry_low, r.entry_high);
+      const z = vpStrength(vp, r.entry_low, r.entry_high, p);
       if (z != null) {
-        if (z >= 1.25) out.push({c: 'g', k: 'zone', t: `Einstiegszone liegt auf einem Volumen-Knoten (${num(z, 1)}× Ø) – hier wurde viel gehandelt, das stützt meist.`});
-        else if (z >= .75) out.push({c: 'a', k: 'zone', t: `Einstiegszone hat durchschnittliches Volumen (${num(z, 1)}× Ø) – normale Unterstützung.`});
+        if (z >= 1.25) out.push({c: 'g', k: 'zone', t: `Einstiegszone liegt auf einem Volumen-Knoten (${num(z, 1)}× üblich) – hier wurde viel gehandelt, das stützt meist.`});
+        else if (z >= .7) out.push({c: 'a', k: 'zone', t: `Einstiegszone hat durchschnittliches Volumen (${num(z, 1)}× üblich) – normale Unterstützung.`});
         else { const nd = vpNode(vp, r.entry_low * .85, r.entry_low);
-          out.push({c: 'r', k: 'zone', t: `Wenig Volumen in der Einstiegszone (${num(z, 1)}× Ø) – der Kurs kann hier schnell durchrutschen.${nd && nd.p < r.entry_low * .99 ? ' Nächster dicker Bereich darunter bei ca. ' + money(nd.p, r) + '.' : ''}`}); }
+          out.push({c: 'r', k: 'zone', t: `Wenig Volumen in der Einstiegszone (${num(z, 1)}× üblich) – der Kurs kann hier schnell durchrutschen.${nd && nd.p < r.entry_low * .99 ? ' Nächster dicker Bereich darunter bei ca. ' + money(nd.p, r) + '.' : ''}`}); }
       }
       if (r.stop != null) {
-        const sz = vpStrength(vp, r.stop, r.stop), under = vpStrength(vp, r.stop, Math.min(r.entry_low, r.stop * 1.04));
+        const sz = vpStrength(vp, r.stop, r.stop, p), under = vpStrength(vp, r.stop, Math.min(r.entry_low, r.stop * 1.04), p);
         if (sz != null && sz >= 1.3) out.push({c: 'a', k: 'stop', t: `Stop ${money(r.stop, r)} liegt mitten in einem dicken Volumenbereich – dort pendelt der Kurs oft hin und her.`});
         else if (under != null && under >= 1.2) out.push({c: 'g', k: 'stop', t: `Stop liegt unter einem Volumen-Knoten – gut geschützt.`});
       }
@@ -700,8 +701,8 @@
       // dicke Volumen-Knoten direkt unter und über dem Kurs = Unterstützung / Widerstand
       const nb = vp.bins.length, stp = (vp.hi - vp.lo) / nb, nz = vp.bins.filter((x) => x > 0), mean = nz.reduce((a, b) => a + b, 0) / (nz.length || 1);
       const nodes = vp.bins.map((b, i) => ({b, p: vp.lo + (i + .5) * stp})).filter((x, i, a) => x.b >= mean * 1.15 && x.b >= ((a[i - 1] || {}).b || 0) && x.b >= ((a[i + 1] || {}).b || 0));
-      const sup = nodes.filter((x) => x.p < p * .99).pop(), res = nodes.find((x) => x.p > p * 1.01);
-      if (sup || res) out.push({c: 'a', k: 'nodes', t: [sup ? `Volumen-Unterstützung bei ca. ${money(sup.p, r)} (${num((sup.p / p - 1) * 100, 0)} %)` : 'Keine Volumen-Unterstützung in der Nähe darunter', res ? `Widerstand bei ca. ${money(res.p, r)} (+${num((res.p / p - 1) * 100, 0)} %)` : 'darüber kaum Volumen-Widerstand'].join(' · ') + '.'});
+      const sup = nodes.filter((x) => x.p < p * .99 && x.p > p * .75).pop(), res = nodes.find((x) => x.p > p * 1.01 && x.p < p * 1.3);
+      out.push({c: 'a', k: 'nodes', t: [sup ? `Volumen-Unterstützung bei ca. ${money(sup.p, r)} (${num((sup.p / p - 1) * 100, 0)} %)` : 'Bis −25 % keine starke Volumen-Unterstützung', res ? `Widerstand bei ca. ${money(res.p, r)} (+${num((res.p / p - 1) * 100, 0)} %)` : 'bis +30 % kaum Volumen-Widerstand'].join(' · ') + '.'});
       const far = Math.abs(vp.poc / p - 1) > .25;
       if (p > vp.vah) out.push({c: 'g', k: 'va', t: `Kurs über der Value Area (70 % des Jahresvolumens bis ${money(vp.vah, r)}) – Ausbruchsbereich; ${money(vp.vah, r)} ist jetzt Unterstützung.`});
       else if (p < vp.val) out.push({c: 'r', k: 'va', t: `Kurs unter der Value Area (ab ${money(vp.val, r)}) – Schwäche; ${money(vp.val, r)} wirkt jetzt als Widerstand.`});

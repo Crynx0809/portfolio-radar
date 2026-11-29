@@ -58,10 +58,10 @@ for r in S:
     if vp and vp.get("bins"):  # Volumenprofil: liegt die Zone auf dünnem Volumen?
         nb, b = len(vp["bins"]), vp["bins"]
         step = (vp["hi"] - vp["lo"]) / nb
-        nz = [x for x in b if x > 0]
+        nz = [b[i] for i in range(nb) if b[i] > 0 and abs(vp["lo"] + (i + .5) * step - px) <= px * .25]  # Vergleich: Umfeld ±25 % um den Kurs
         mean = sum(nz) / len(nz) if nz else 0
         zs = [b[i] for i in range(nb) if vp["lo"] + (i + 1) * step > lo and vp["lo"] + i * step < hi]
-        if mean and zs and sum(zs) / len(zs) < 0.75 * mean:
+        if mean and zs and sum(zs) / len(zs) < 0.7 * mean:
             warn.append(f"{t}: Einstiegszone {lo}–{hi} liegt auf dünnem Volumen ({sum(zs) / len(zs) / mean:.1f}× Ø) – Kurs kann durchrutschen; Zone/Stop an einen Volumen-Knoten legen oder begründen")
     hs = sorted([x for x in T.get("signals", []) if x.get("ticker") == t], key=lambda x: x["issued_day"])
     stopped = [x for x in hs if x.get("outcome") == "stop"]

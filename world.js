@@ -430,7 +430,7 @@
     const card = (c0, ic, l, v, sub, go) => `<button class="w-card ${c0 === 'up' ? 'cu' : c0 === 'down' ? 'cd' : c0 || ''}" ${go ? `data-go="${go}"` : ''}><small>${ic} ${l}</small><b>${v}</b><em>${sub}</em></button>`;
     const mk = ['SPX', 'NDX', 'DAX'].map(it).filter(Boolean);
     $('#wCards').innerHTML =
-      card(cls(avg), '💼', 'Depot heute', `<span class="${cls(avg)}">${pc(avg)}</span>`, ch.length ? `${esc(ch[0][0].ticker)} ${pc(ch[0][1])} · ${esc(ch[ch.length - 1][0].ticker)} ${pc(ch[ch.length - 1][1])}` : '—', 'aktien') +
+      card(cls(avg), '💼', [0, 6].includes(new Date().getDay()) ? 'Depot (Freitag)' : 'Depot heute', `<span class="${cls(avg)}">${pc(avg)}</span>`, ch.length ? `${esc(ch[0][0].ticker)} ${pc(ch[0][1])} · ${esc(ch[ch.length - 1][0].ticker)} ${pc(ch[ch.length - 1][1])}` : '—', 'aktien') +
       card('mk', '📈', 'Märkte', mk.map((m) => `<span class="${cls(m.chg_1d)}">${esc(m.key === 'SPX' ? 'S&P' : m.key === 'NDX' ? 'Nasdaq' : m.key)} ${pc(m.chg_1d)}</span>`).join(' '), it('VIX') ? 'VIX ' + A.num(it('VIX').last, 1) : '', 'ausblick') +
       (fg ? card(fg.score < 45 ? 'down' : fg.score > 55 ? 'up' : '', '🌡️', 'Stimmung', fg.score + ' · ' + (fg.score < 25 ? 'Extreme Angst' : fg.score < 45 ? 'Angst' : fg.score <= 55 ? 'Neutral' : fg.score <= 75 ? 'Gier' : 'Extreme Gier'), `vor 1 Woche ${fg.prev_week}`, 'ausblick') : '') +
       card(hot.length || near.length ? 'down' : '', '⚠️', 'Dringend', hot.length ? hot.length + ' Meldung' + (hot.length > 1 ? 'en' : '') : near.length ? near.length + ' nah am Stop' : 'alles ruhig', hot.length ? esc(hot.map((a) => a.ticker).slice(0, 3).join(' · ')) : near.length ? esc(near.map((w) => w.ticker).join(' · ')) : 'keine Stops in Gefahr', 'ausblick') +
@@ -441,7 +441,7 @@
     const h = new Date().getHours();
     $('#wHello').textContent = h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
     const gen = (A.market || {}).generated_at;
-    $('#wSub').textContent = 'Weltbörsen ' + PER[st.per][0].toLowerCase() + (gen ? ' · Stand ' + new Date(gen).toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : '');
+    $('#wSub').textContent = 'Weltbörsen · ' + (st.per === 'd' ? 'letzter Handelstag' : PER[st.per][0]) + (gen ? ' · Stand ' + new Date(gen).toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : '');
     legend();
   }
   function legend() {
