@@ -13,6 +13,18 @@ MARKET = [  # key, Yahoo-Symbol, Name, Gruppe
     ("EURUSD", "EURUSD=X", "EUR/USD", "macro"), ("TNX", "^TNX", "US-Zins 10 J.", "macro"),
     ("BRENT", "BZ=F", "Öl (Brent)", "macro"), ("GOLD", "GC=F", "Gold", "macro"), ("BTC", "BTC-USD", "Bitcoin", "macro"),
 ]
+WORLD = [  # Land (ISO3), Yahoo-Symbol, Leitindex – für den Globus auf der Startseite
+    ("USA", "^GSPC", "S&P 500"), ("CAN", "^GSPTSE", "S&P/TSX"), ("MEX", "^MXX", "IPC"), ("BRA", "^BVSP", "Bovespa"),
+    ("ARG", "^MERV", "Merval"), ("CHL", "^IPSA", "IPSA"), ("GBR", "^FTSE", "FTSE 100"), ("DEU", "^GDAXI", "DAX"),
+    ("FRA", "^FCHI", "CAC 40"), ("ITA", "FTSEMIB.MI", "FTSE MIB"), ("ESP", "^IBEX", "IBEX 35"), ("NLD", "^AEX", "AEX"),
+    ("BEL", "^BFX", "BEL 20"), ("CHE", "^SSMI", "SMI"), ("AUT", "^ATX", "ATX"), ("DNK", "^OMXC25", "OMX C25"),
+    ("SWE", "^OMX", "OMX S30"), ("NOR", "OBX.OL", "OBX"), ("FIN", "^OMXH25", "OMX H25"), ("POL", "WIG20.WA", "WIG 20"),
+    ("TUR", "XU100.IS", "BIST 100"), ("ISR", "TA35.TA", "TA-35"), ("SAU", "^TASI.SR", "TASI"), ("ZAF", "^J203.JO", "JSE All Share"),
+    ("IND", "^NSEI", "Nifty 50"), ("CHN", "000001.SS", "Shanghai Composite"), ("HKG", "^HSI", "Hang Seng"),
+    ("JPN", "^N225", "Nikkei 225"), ("KOR", "^KS11", "KOSPI"), ("TWN", "^TWII", "TAIEX"), ("IDN", "^JKSE", "Jakarta Composite"),
+    ("MYS", "^KLSE", "FTSE Bursa KLCI"), ("THA", "^SET.BK", "SET"), ("SGP", "^STI", "STI"), ("AUS", "^AXJO", "S&P/ASX 200"),
+    ("NZL", "^NZ50", "NZX 50"),
+]
 SECTORS = [("XLK", "Technologie"), ("XLC", "Kommunikation"), ("XLY", "Zykl. Konsum"), ("XLP", "Basiskonsum"),
            ("XLF", "Finanzen"), ("XLV", "Gesundheit"), ("XLI", "Industrie"), ("XLE", "Energie"), ("XLB", "Rohstoffe"),
            ("XLU", "Versorger"), ("XLRE", "Immobilien"), ("SMH", "Halbleiter")]
@@ -82,6 +94,17 @@ for key, sym, name, grp in MARKET:
     except Exception as e:  # noqa
         errors[key] = str(e)[:160]
     time.sleep(0.3)
+
+market["world"] = []
+for iso, sym, name in WORLD:
+    try:
+        s = closes.get("SPX") if iso == "USA" and "SPX" in closes else (closes.get("DAX") if iso == "DEU" and "DAX" in closes else yahoo(sym, "1y"))
+        market["world"].append({"iso": iso, "name": name, "date": s[-1][0], "last": rnd(s[-1][1], 2),
+                                "chg_1d": rnd(perf(s, 1)), "chg_1w": rnd(perf(s, 5)), "chg_1m": rnd(perf(s, 21)), "chg_ytd": rnd(ytd(s)),
+                                "spark": [rnd(c, 2) for _, c in s[-60:]]})
+    except Exception as e:  # noqa
+        errors["world:" + iso] = str(e)[:120]
+    time.sleep(0.25)
 
 for sym, name in SECTORS:
     try:

@@ -15,11 +15,11 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2611242325">
+<link rel="stylesheet" href="app.css?v=2611291500">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#aktien" aria-label="Start">
+  <a class="brand" href="#welt" aria-label="Start">
     <img src="logo.svg" alt="" width="36" height="36">
     <span><b>LLM Radar</b><small id="stand">lädt …</small></span>
   </a>
@@ -29,7 +29,26 @@
 
 <div class="layout">
 <main>
-  <section class="page" id="aktien">
+  <section class="page welt" id="welt" hidden>
+    <canvas id="globe" aria-label="Globus: Länder nach Börsenentwicklung, deine Aktien als Punkte"></canvas>
+    <div class="w-hud">
+      <div class="w-title"><h1 id="wHello">Hallo</h1><p id="wSub">lädt …</p></div>
+      <div class="w-cards" id="wCards"></div>
+      <div class="w-ctl">
+        <div class="w-seg" id="wReg"><button data-r="welt" aria-pressed="true">🌍 Welt</button><button data-r="amerika" aria-pressed="false">Nordamerika</button><button data-r="europa" aria-pressed="false">Europa</button><button data-r="asien" aria-pressed="false">Asien</button><button data-r="sued" aria-pressed="false">Südamerika</button></div>
+        <div class="w-row"><div class="w-seg" id="wPer"><button data-p="d" aria-pressed="true">Heute</button><button data-p="w" aria-pressed="false" title="1 Woche">Woche</button><button data-p="m" aria-pressed="false" title="1 Monat">Monat</button><button data-p="ytd" aria-pressed="false" title="seit Jahresanfang">Jahr</button></div>
+        <div class="w-seg" id="wShow"><button data-s="alle" aria-pressed="true">Alle</button><button data-s="depot" aria-pressed="false">Depot</button></div>
+        <button class="w-tgl" id="wLinks" aria-pressed="false" hidden title="Welche Depotwerte bewegen sich gleich?">🧵 Fäden</button></div>
+      </div>
+    </div>
+    <div class="w-legend" id="wLeg"></div>
+    <div class="w-links"><a href="#aktien">Alle Aktien →</a><a href="#heatmap">Branchen-Heatmap →</a></div>
+    <aside class="w-panel" id="wPanel" hidden></aside>
+    <div class="w-tip" id="wTip" hidden></div>
+    <p class="w-hint">Ziehen zum Drehen · Zoomen mit zwei Fingern oder Mausrad · Land oder Punkt antippen</p>
+  </section>
+
+  <section class="page" id="aktien" hidden>
     <div class="hello"><h1 id="hello">Hallo</h1><p id="helloSub"></p></div>
     <div class="kp4" id="kp4"></div>
     <div class="hor" role="tablist" aria-label="Zeitraum der Analyse">
@@ -78,6 +97,7 @@
     <h1>Markt-Update</h1>
     <div class="hero" id="hero"></div>
     <h2>Markt</h2><div id="cockpitM" class="ck-mobile"></div>
+    <p class="hm-link"><a href="#heatmap">Branchen-Heatmap öffnen →</a></p>
     <h2>Meldungen</h2>
     <ul class="alerts" id="alertList"></ul>
     <h2>Termine</h2>
@@ -102,11 +122,11 @@
 </div>
 
 <nav class="tabbar">
+  <a href="#welt" data-page="welt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Welt</span></a>
   <a href="#aktien" data-page="aktien"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-10"/><path d="M15 5h5v5"/></svg><span>Aktien</span></a>
   <a href="#chancen" data-page="chancen"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg><span>Chancen</span></a>
   <a href="#news" data-page="news"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>News</span><i id="newsDot" hidden></i></a>
   <a href="#ausblick" data-page="ausblick"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.5"/></svg><span>Markt</span></a>
-  <a href="#heatmap" data-page="heatmap"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="10" height="11" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="11" width="6" height="10" rx="1.5"/><rect x="3" y="16" width="10" height="5" rx="1.5"/></svg><span>Heatmap</span></a>
   <a href="#analyse" data-page="analyse"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analyse</span></a>
 </nav>
 
@@ -118,6 +138,7 @@
 </article>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="app.js?v=2611242325"></script>
+<script src="app.js?v=2611291500"></script>
+<script src="world.js?v=2611291500"></script>
 </body>
 </html>

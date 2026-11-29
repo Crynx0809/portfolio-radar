@@ -31,9 +31,9 @@
   const REPO = 'Crynx0809/portfolio-radar';
 
   /* ---------- Navigation ---------- */
-  const PAGES = ['aktien', 'chancen', 'news', 'ausblick', 'heatmap', 'analyse'];
+  const PAGES = ['welt', 'aktien', 'chancen', 'news', 'ausblick', 'heatmap', 'analyse'];
   function show(page, first) {
-    if (!PAGES.includes(page)) page = 'aktien';
+    if (!PAGES.includes(page)) page = 'welt';
     PAGES.forEach((p) => { $('#' + p).hidden = p !== page; });
     document.body.dataset.page = page;
     document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.page === page));
@@ -41,6 +41,7 @@
     anim((g) => g.from('#' + page + ' > *', {y: 14, opacity: 0, duration: .45, stagger: .05, ease: 'power2.out', clearProps: 'all'}));
     if (page === 'aktien' && !first) staggerRows();
     if (page === 'heatmap') heatShow();
+    if (window.WORLD) window.WORLD.active(page === 'welt');
   }
   window.addEventListener('hashchange', () => {
     const h = location.hash.slice(1).split('/');
@@ -478,6 +479,8 @@
     const logS = false; // linear wie im Profi-Chart
     const tf = (v) => logS ? Math.log(v) : v;
     let tlo = tf(lo), thi = tf(hi); const pad = (thi - tlo) * .09; tlo -= pad; thi += pad;
+    const VOL = L ? null : volOf(r, c), VP = L ? null : (PRICES[r.ticker] || {}).vp;
+    if (VOL) tlo -= (thi - tlo) * .17; // Platz unten für die Volumenbalken
     const y = (v) => PT + (thi - tf(v)) / (thi - tlo) * (H - PT - PB);
     const fmt = (v) => num(v, v >= 1000 ? 0 : v >= 100 ? 1 : 2);
     const x0 = x(n - 1), xr = W - PR;
@@ -487,8 +490,26 @@
       <defs>${arrow('G', '#3ddc5a')}${arrow('R', '#ff3b3b')}${arrow('g', '#3ddc5a')}${arrow('r', '#ff3b3b')}</defs>
       <rect width="${W}" height="${H}" fill="#131722"/>`;
     if (sz) s += `<text x="${PL + (sz.inline ? 74 : 6)}" y="13" font-size="8.5" fill="#9598a1">${esc(r.name)} · ${L ? '1W · Wochenkerzen' : '1T · Tageskerzen'} · ${esc((r.tv_symbol || '').split(':')[0])}</text>`;
-    // Kerzen (weiß/grau, schlank)
     const bw = Math.max(.6, Math.min(5, cw * .62));
+    // Volumenprofil: waagerechte Balken = Volumen je Kursbereich (letztes Jahr), am letzten Kurs verankert
+    if (VP && VP.bins && VP.bins.length) {
+      const nb = VP.bins.length, st = (VP.hi - VP.lo) / nb, maxW = Math.min(150, (x0 - PL) * .3);
+      s += '<g class="vp">' + VP.bins.map((b, i) => {
+        const a = VP.lo + i * st, z = a + st; if (z < lo || a > hi || !b) return '';
+        const y1 = y(Math.min(z, hi)), y2 = y(Math.max(a, lo)), w = b / 1000 * maxW, poc = VP.poc >= a && VP.poc < z, va = a >= VP.val - 1e-9 && z <= VP.vah + 1e-9;
+        return `<rect x="${(x0 + cw / 2 - w).toFixed(1)}" y="${(y1 + .4).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(.6, y2 - y1 - .8).toFixed(1)}" fill="${poc ? '#f5b041' : '#9598a1'}" fill-opacity="${poc ? .55 : va ? .26 : .14}"/>`;
+      }).join('') + `<line x1="${PL}" x2="${x0 + cw / 2}" y1="${y(VP.poc).toFixed(1)}" y2="${y(VP.poc).toFixed(1)}" stroke="#f5b041" stroke-opacity=".55" stroke-width=".8" stroke-dasharray="3 3"/><text x="${PL + 4}" y="${(y(VP.poc) - 3).toFixed(1)}" font-size="8" font-weight="700" fill="#f5b041" fill-opacity=".85">POC ${fmt(VP.poc)}</text></g>`;
+    }
+    // Handelsvolumen unten: grün = Plustag, rot = Minustag; heller Balken = mehr als doppelt so viel wie üblich
+    if (VOL) {
+      const vb = H - PB, vh = (H - PT - PB) * .14, mx = Math.max(...VOL.filter((v) => v > 0)) || 1;
+      const avg = VOL.slice(-21, -1).filter((v) => v > 0); const av = avg.length ? avg.reduce((a, b) => a + b, 0) / avg.length : 0;
+      s += '<g class="vol">' + VOL.map((v, i) => {
+        if (!v) return ''; const k = c[i], upk = k[4] >= (i ? c[i - 1][4] : k[1]), hgt = Math.max(.6, v / mx * vh), spike = av && i >= n - 30 && v > av * 2;
+        return `<rect x="${(x(i) - Math.max(.5, bw / 2)).toFixed(1)}" y="${(vb - hgt).toFixed(1)}" width="${Math.max(1, bw).toFixed(1)}" height="${hgt.toFixed(1)}" fill="${upk ? '#26a69a' : '#ef5350'}" fill-opacity="${spike ? .85 : .42}"/>`;
+      }).join('') + `<text x="${PL + 4}" y="${(vb - vh - 3).toFixed(1)}" font-size="7.5" fill="#787b86">Volumen</text></g>`;
+    }
+    // Kerzen (weiß/grau, schlank)
     s += '<g class="cdl">' + c.map((k, i) => {
       const upk = k[4] >= k[1], col = upk ? '#e6e8ee' : '#8a8e99', yo = y(k[1]), yc = y(k[4]);
       return `<line x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${y(k[2]).toFixed(1)}" y2="${y(k[3]).toFixed(1)}" stroke="${col}" stroke-width="${Math.max(.6, Math.min(1, cw * .3))}"/>` +
@@ -630,6 +651,77 @@
       d.setMonth(d.getMonth() + 1);
     }
     return s + '</svg>';
+  }
+
+  /* ---------- Volumen ---------- */
+  // Volumen je Kerze (gleiche Reihenfolge wie c), null wenn es keine Volumendaten gibt
+  function volOf(r, c) {
+    const q = PRICES[r.ticker] || {}; if (!q.vol || !q.vol.length) return null;
+    const m = new Map(q.vol); let hit = 0;
+    const v = c.map((k) => { const x = m.get(k[0]) || 0; if (x) hit++; return x; });
+    return hit >= 20 ? v : null;
+  }
+  const vnum = (v) => v >= 1e9 ? num(v / 1e9, 1) + ' Mrd.' : v >= 1e6 ? num(v / 1e6, 1) + ' Mio.' : v >= 1e3 ? num(v / 1e3, 0) + ' Tsd.' : num(v, 0);
+  // Wie stark ist ein Kursbereich im Volumenprofil? (1 = Durchschnitt)
+  function vpStrength(vp, a, b) {
+    if (!vp || !vp.bins) return null;
+    const nb = vp.bins.length, st = (vp.hi - vp.lo) / nb, nz = vp.bins.filter((x) => x > 0), mean = nz.reduce((s, x) => s + x, 0) / (nz.length || 1);
+    let sum = 0, w = 0;
+    for (let i = 0; i < nb; i++) { const lo = vp.lo + i * st, hi = lo + st, ov = Math.min(hi, Math.max(a, b)) - Math.max(lo, Math.min(a, b));
+      if (ov > 0 || (a === b && a >= lo && a < hi)) { const k = ov > 0 ? ov / st : 1; sum += vp.bins[i] * k; w += k; } }
+    return w && mean ? sum / w / mean : null;
+  }
+  // stärkster Volumen-Knoten in einem Kursbereich
+  function vpNode(vp, a, b) {
+    if (!vp || !vp.bins) return null;
+    const nb = vp.bins.length, st = (vp.hi - vp.lo) / nb; let best = null;
+    for (let i = 0; i < nb; i++) { const m = vp.lo + (i + .5) * st; if (m >= a && m <= b && (!best || vp.bins[i] > best.v)) best = {v: vp.bins[i], p: m, lo: vp.lo + i * st}; }
+    return best;
+  }
+  function volInfo(r) {
+    const q = PRICES[r.ticker] || {}, vp = q.vp, vs = q.vstat;
+    if (!vp && !vs) return null;
+    const out = [], p = r.price;
+    if (vp && r.entry_low != null && r.entry_high != null) {
+      const z = vpStrength(vp, r.entry_low, r.entry_high);
+      if (z != null) {
+        if (z >= 1.25) out.push({c: 'g', k: 'zone', t: `Einstiegszone liegt auf einem Volumen-Knoten (${num(z, 1)}× Ø) – hier wurde viel gehandelt, das stützt meist.`});
+        else if (z >= .75) out.push({c: 'a', k: 'zone', t: `Einstiegszone hat durchschnittliches Volumen (${num(z, 1)}× Ø) – normale Unterstützung.`});
+        else { const nd = vpNode(vp, r.entry_low * .85, r.entry_low);
+          out.push({c: 'r', k: 'zone', t: `Wenig Volumen in der Einstiegszone (${num(z, 1)}× Ø) – der Kurs kann hier schnell durchrutschen.${nd && nd.p < r.entry_low * .99 ? ' Nächster dicker Bereich darunter bei ca. ' + money(nd.p, r) + '.' : ''}`}); }
+      }
+      if (r.stop != null) {
+        const sz = vpStrength(vp, r.stop, r.stop), under = vpStrength(vp, r.stop, Math.min(r.entry_low, r.stop * 1.04));
+        if (sz != null && sz >= 1.3) out.push({c: 'a', k: 'stop', t: `Stop ${money(r.stop, r)} liegt mitten in einem dicken Volumenbereich – dort pendelt der Kurs oft hin und her.`});
+        else if (under != null && under >= 1.2) out.push({c: 'g', k: 'stop', t: `Stop liegt unter einem Volumen-Knoten – gut geschützt.`});
+      }
+    }
+    if (vp && p != null) {
+      // dicke Volumen-Knoten direkt unter und über dem Kurs = Unterstützung / Widerstand
+      const nb = vp.bins.length, stp = (vp.hi - vp.lo) / nb, nz = vp.bins.filter((x) => x > 0), mean = nz.reduce((a, b) => a + b, 0) / (nz.length || 1);
+      const nodes = vp.bins.map((b, i) => ({b, p: vp.lo + (i + .5) * stp})).filter((x, i, a) => x.b >= mean * 1.15 && x.b >= ((a[i - 1] || {}).b || 0) && x.b >= ((a[i + 1] || {}).b || 0));
+      const sup = nodes.filter((x) => x.p < p * .99).pop(), res = nodes.find((x) => x.p > p * 1.01);
+      if (sup || res) out.push({c: 'a', k: 'nodes', t: [sup ? `Volumen-Unterstützung bei ca. ${money(sup.p, r)} (${num((sup.p / p - 1) * 100, 0)} %)` : 'Keine Volumen-Unterstützung in der Nähe darunter', res ? `Widerstand bei ca. ${money(res.p, r)} (+${num((res.p / p - 1) * 100, 0)} %)` : 'darüber kaum Volumen-Widerstand'].join(' · ') + '.'});
+      const far = Math.abs(vp.poc / p - 1) > .25;
+      if (p > vp.vah) out.push({c: 'g', k: 'va', t: `Kurs über der Value Area (70 % des Jahresvolumens bis ${money(vp.vah, r)}) – Ausbruchsbereich; ${money(vp.vah, r)} ist jetzt Unterstützung.`});
+      else if (p < vp.val) out.push({c: 'r', k: 'va', t: `Kurs unter der Value Area (ab ${money(vp.val, r)}) – Schwäche; ${money(vp.val, r)} wirkt jetzt als Widerstand.`});
+      else if (far) { /* POC weit weg – nichts dazu */ }
+      else if (vp.poc > p * 1.02) out.push({c: 'g', k: 'poc', t: `Meistgehandelter Kurs (POC) ${money(vp.poc, r)} liegt ${num((vp.poc / p - 1) * 100, 0)} % über dem Kurs – wirkt oft wie ein Magnet.`});
+      else if (vp.poc < p * .98) out.push({c: 'a', k: 'poc', t: `POC ${money(vp.poc, r)} liegt unter dem Kurs – wichtige Auffangzone bei Rücksetzern.`});
+      else out.push({c: 'a', k: 'poc', t: `Kurs steht direkt am POC ${money(vp.poc, r)} – Entscheidungsbereich.`});
+    }
+    if (vs && vs.ud20 != null) {
+      if (vs.ud20 >= 1.25) out.push({c: 'g', k: 'ud', t: `Kaufdruck: an Plustagen ${num(vs.ud20, 1)}× so viel Volumen wie an Minustagen (20 Tage) – Akkumulation.`});
+      else if (vs.ud20 <= .8) out.push({c: 'r', k: 'ud', t: `Verkaufsdruck: an Minustagen ${num(1 / vs.ud20, 1)}× so viel Volumen wie an Plustagen (20 Tage) – Distribution.`});
+      else out.push({c: 'a', k: 'ud', t: `Kauf- und Verkaufsvolumen etwa ausgeglichen (20 Tage).`});
+    }
+    return {out, vp, vs, q};
+  }
+  function volHTML(r) {
+    const I = volInfo(r); if (!I || !I.out.length) return '';
+    const {vs, q} = I, today = vs && q.market_open && vs.date === new Date().toISOString().slice(0, 10);
+    return `<div class="volc"><div class="volc-h"><b>📊 Volumen</b>${vs ? `<span>${today ? 'heute bisher' : 'letzter Tag'} ${vnum(vs.last)} · Ø 20 T ${vnum(vs.avg20)}${vs.rvol != null ? ` · <i class="${vs.rvol >= 1.5 ? 'hi' : vs.rvol < .7 ? 'lo' : ''}">${num(vs.rvol, 1)}×</i>` : ''}</span>` : ''}</div>
+      <ul>${I.out.map((o) => `<li class="${o.c}">${esc(o.t)}</li>`).join('')}</ul></div>`;
   }
 
   /* ---------- Detail-Sheet ---------- */
@@ -826,7 +918,7 @@
     const gr = new Set(P.piv.concat(P.hi || []).filter((p) => p.l).map((p) => deg2(p.l)).concat(P.path.filter((w) => w.l).map((w) => deg2(w.l))));
     const G = [['w x y sehr groß', 3], ['[ ] groß', 2], ['( ) mittel', 1], ['klein', 0]].filter((g) => gr.has(g[1]));
     return `<div class="lgd"><div class="legend">${G.map((g) => `<span style="--lc:${DEGC2[g[1]]}">Wellen ${g[0]}</span>`).join('')}${P.auto ? '<span style="--lc:#c9b8ff">noch keine Zählung</span>' : ''}
-      <span style="--lc:#3ddc5a">Hauptszenario ${P.prob} %</span><span style="--lc:#e8e8e8">gepunktet = Alternative ${P.alt ? P.alt.prob + ' %' : ''}</span><span style="--lc:#1a3a8f">${P.L ? 'Langfristiger Einstieg' : 'Einstiegszone'}</span><span style="--lc:#3ddc5a">grüne Linien = Marken nach oben · Ziel</span><span style="--lc:#ff3b3b">rote Linie = ${P.L ? 'Absicherung' : 'Stop'}</span><span style="--lc:#c147e9">E = Quartalszahlen</span></div>
+      <span style="--lc:#3ddc5a">Hauptszenario ${P.prob} %</span><span style="--lc:#e8e8e8">gepunktet = Alternative ${P.alt ? P.alt.prob + ' %' : ''}</span><span style="--lc:#1a3a8f">${P.L ? 'Langfristiger Einstieg' : 'Einstiegszone'}</span><span style="--lc:#3ddc5a">grüne Linien = Marken nach oben · Ziel</span><span style="--lc:#ff3b3b">rote Linie = ${P.L ? 'Absicherung' : 'Stop'}</span><span style="--lc:#c147e9">E = Quartalszahlen</span>${!P.L && (PRICES[r.ticker] || {}).vp ? '<span style="--lc:#26a69a">Balken unten = Handelsvolumen</span><span style="--lc:#f5b041">Profil = Volumen je Kurs · POC = meistgehandelter Kurs</span>' : ''}</div>
       <p class="ew-note">Zeitpunkte aus der Länge der bisherigen Wellen geschätzt${P.e.path ? '' : ' (automatisch)'} – keine festen Termine.${P.probEst ? ` Wahrscheinlichkeit geschätzt (noch nicht von der Abendanalyse festgelegt)${P.why.length ? ': ' + esc(P.why.join(', ')) : ''}.` : ''}</p></div>`;
   }
   // Vollbild für den Wellen-Chart (dreh das Handy quer für mehr Platz)
@@ -914,6 +1006,7 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
         <div><small>Kurzes Ziel (Swing)</small><b class="up">${num(r.target_low)}–${money(r.target_high, r)}</b></div>
         <div><small>Chance : Risiko</small><b style="color:${k == null ? 'inherit' : k >= 2 ? 'var(--up)' : 'var(--warn)'}">${k == null ? '—' : '1 : ' + num(k, 1)}</b></div>
       </div>
+      ${volHTML(r)}
       ${planMem(r, 'kurz')}${realityHTML(r, 'kurz')}
       <div class="when">${r.entry_eta_text && r.status !== 'zone' && r.status !== 'trend' ? `<span>${esc(r.entry_eta_text)}</span>` : ''}${r.horizon_text ? `<span>${esc(r.horizon_text)}</span>` : ''}${r.next_event ? `<span>${esc(r.next_event)}${r.next_event_date ? ' · ' + dShort(r.next_event_date) : ''}</span>` : ''}</div>
       <details class="more"><summary>Wellenanalyse</summary>
@@ -1548,7 +1641,7 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
   /* ---------- Start ---------- */
   (async () => {
     const h = location.hash.slice(1).split('/');
-    show(h[0] || 'aktien', true);
+    show(h[0] || 'welt', true);
     try {
       const [stocks, news, events, alerts, run] = await Promise.all(['stocks', 'news', 'events', 'alerts', 'run'].map(load));
       let prices = null; try { prices = await load('prices'); } catch (e) { /* ohne Kerzen weiter */ }
@@ -1573,6 +1666,11 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
       wireFilters(); renderHello(); renderList(); renderNews(news); renderAusblick(run, alerts, events); loadWishes();
       renderCockpit(events); renderAnalyse(); renderChancen();
       setTimeout(() => popups(alerts, watch), 700);
+      // Schnittstelle für den Globus (world.js)
+      window.RADAR = {stocks: STOCKS, prices: PRICES, market: MARKET, alerts: ALERTS, events, watch, STATUS, esc, num, pct, money, cur, distText,
+        buyable: () => STOCKS.filter((r) => decide(r, HOR).col === 'g').map((r) => r.ticker),
+        openStock: (t) => { location.hash = 'aktien'; setTimeout(() => openSheet(t), 80); }, go: (p) => { location.hash = p; }};
+      document.dispatchEvent(new Event('radar:data'));
       if (h[0] === 'aktien' && h[1]) openSheet(decodeURIComponent(h[1]));
       else renderTodo();
       anim((g) => g.from('.brand img', {rotate: -90, scale: .6, opacity: 0, duration: .8, ease: 'back.out(1.7)'}));

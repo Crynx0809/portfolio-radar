@@ -51,7 +51,7 @@ TV = {"AMD": "NASDAQ:AMD", "GOOGL": "NASDAQ:GOOGL", "AMZN": "NASDAQ:AMZN", "APLD
 
 def tradingview():
     body = json.dumps({"symbols": {"tickers": list(TV.values()), "query": {"types": []}},
-                       "columns": ["close", "change", "open", "high", "low", "currency"]}).encode()
+                       "columns": ["close", "change", "open", "high", "low", "currency", "volume"]}).encode()
     req = urllib.request.Request("https://scanner.tradingview.com/global/scan", data=body,
                                  headers={**UA, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -61,7 +61,8 @@ def tradingview():
     for t, sym in TV.items():
         d = by_sym.get(sym)
         if d and d[0] is not None:
-            out[t] = {"close": d[0], "chg_pct": (d[1] / 100) if d[1] is not None else None, "open": d[2], "high": d[3], "low": d[4]}
+            out[t] = {"close": d[0], "chg_pct": (d[1] / 100) if d[1] is not None else None, "open": d[2], "high": d[3], "low": d[4],
+                      "volume": d[6] if len(d) > 6 else None}
     return out
 
 def get(url):
@@ -73,25 +74,88 @@ def yahoo(sym):
     d = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1y&interval=1d"))
     res = d["chart"]["result"][0]
     ts, q = res["timestamp"], res["indicators"]["quote"][0]
-    rows = []
+    rows, vols = [], {}
+    qv = q.get("volume") or []
     for i, t in enumerate(ts):
         c = q["close"][i]
         if c is None:
             continue
         day = datetime.datetime.utcfromtimestamp(t + res["meta"].get("gmtoffset", 0)).strftime("%Y-%m-%d")
         rows.append([day, round(q["open"][i] or c, 4), round(q["high"][i] or c, 4), round(q["low"][i] or c, 4), round(c, 4)])
+        if i < len(qv) and qv[i] is not None:
+            vols[day] = int(qv[i])
     live = res["meta"].get("regularMarketPrice")
-    return rows, live, res["meta"].get("regularMarketTime")
+    return rows, live, res["meta"].get("regularMarketTime"), vols
 
 def stooq(sym):
     text = get(f"https://stooq.com/q/d/l/?s={sym}&i=d")
-    rows = []
+    rows, vols = [], {}
     for r in csv.DictReader(io.StringIO(text)):
         try:
             rows.append([r["Date"], float(r["Open"]), float(r["High"]), float(r["Low"]), float(r["Close"])])
+            if r.get("Volume"):
+                vols[r["Date"]] = int(float(r["Volume"]))
         except (KeyError, ValueError):
             pass
-    return rows[-260:], None, None
+    return rows[-260:], None, None, vols
+
+
+def volume_profile(rows, vols, nb=40):
+    """Volumenprofil: wie viel bei welchem Kurs gehandelt wurde (Volumen je Kerze gleichmäßig über Hoch–Tief verteilt).
+    poc = Kurs mit dem meisten Volumen, val/vah = Grenzen der Value Area (70 % des Volumens)."""
+    rs = [r for r in rows if vols.get(r[0])]
+    if len(rs) < 40:
+        return None
+    lo, hi = min(r[3] for r in rs), max(r[2] for r in rs)
+    if hi <= lo:
+        return None
+    step = (hi - lo) / nb
+    b = [0.0] * nb
+    for r in rs:
+        v, l, h = vols[r[0]], r[3], r[2]
+        if h - l < step * 1e-3:
+            b[min(nb - 1, int((r[4] - lo) / step))] += v
+            continue
+        i0, i1 = max(0, int((l - lo) / step)), min(nb - 1, int((h - lo) / step))
+        for i in range(i0, i1 + 1):
+            a, z = lo + i * step, lo + (i + 1) * step
+            b[i] += v * (min(z, h) - max(a, l)) / (h - l)
+    tot = sum(b)
+    poc = max(range(nb), key=lambda i: b[i])
+    i0 = i1 = poc
+    acc = b[poc]
+    while acc < tot * 0.7 and (i0 > 0 or i1 < nb - 1):
+        dn = b[i0 - 1] if i0 > 0 else -1
+        up = b[i1 + 1] if i1 < nb - 1 else -1
+        if up >= dn:
+            i1 += 1; acc += up
+        else:
+            i0 -= 1; acc += dn
+    mx = max(b)
+    r4 = lambda x: round(x, 4)
+    return {"from": rs[0][0], "lo": r4(lo), "hi": r4(hi), "bins": [round(x / mx * 1000) for x in b],
+            "poc": r4(lo + (poc + .5) * step), "val": r4(lo + i0 * step), "vah": r4(lo + (i1 + 1) * step)}
+
+
+def volume_stats(rows, vols):
+    """Volumen-Kennzahlen: Ø 20/50 Tage, letzter Tag im Verhältnis (rvol), Kauf- vs. Verkaufsvolumen der letzten 20 Tage (ud20)."""
+    rs = [r for r in rows if vols.get(r[0])]
+    if len(rs) < 25:
+        return None
+    v = [vols[r[0]] for r in rs]
+    base = v[-21:-1]
+    avg20 = sum(base) / len(base)
+    avg50 = sum(v[-51:-1]) / len(v[-51:-1])
+    up = dn = 0
+    for k in range(len(rs) - 20, len(rs)):
+        if rs[k][4] > rs[k - 1][4]:
+            up += v[k]
+        elif rs[k][4] < rs[k - 1][4]:
+            dn += v[k]
+    return {"date": rs[-1][0], "last": v[-1], "avg20": round(avg20), "avg50": round(avg50),
+            "rvol": round(v[-1] / avg20, 2) if avg20 else None, "trend": round(avg20 / avg50, 2) if avg50 else None,
+            "ud20": round(up / dn, 2) if dn else None}
+
 
 try:
     TVQ = tradingview()
@@ -100,10 +164,10 @@ except Exception as e:  # noqa
     print("TradingView nicht erreichbar:", e)
 out = {"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "stocks": {}, "errors": {}}
 for t, (ysym, ssym, ccy) in TICKERS.items():
-    rows, live, live_ts, src = [], None, None, None
+    rows, live, live_ts, src, vols = [], None, None, None, {}
     for name, fn, sym in (("yahoo", yahoo, ysym), ("stooq", stooq, ssym)):
         try:
-            rows, live, live_ts = fn(sym)
+            rows, live, live_ts, vols = fn(sym)
             if rows:
                 src = name
                 break
@@ -121,6 +185,8 @@ for t, (ysym, ssym, ccy) in TICKERS.items():
         elif abs(tvq["close"] - rows[-1][4]) > 1e-9 and tvq.get("open"):
             rows.append([today, tvq["open"], tvq["high"], tvq["low"], tvq["close"]])
         src = "tradingview"
+        if tvq.get("volume") and rows[-1][0] == today:
+            vols[today] = max(int(tvq["volume"]), vols.get(today, 0))
     closes = [r[4] for r in rows]
     last, prev = rows[-1], rows[-2] if len(rows) > 1 else rows[-1]
     year = rows[-252:]
@@ -130,6 +196,9 @@ for t, (ysym, ssym, ccy) in TICKERS.items():
         "high_52w": max(r[2] for r in year), "low_52w": min(r[3] for r in year),
         "live_price": live, "market_open": bool(live_ts and (time.time() - live_ts) < 1200), "live_time": datetime.datetime.utcfromtimestamp(live_ts).isoformat() + "Z" if live_ts else None,
         "ohlc": rows[-130:],  # ca. 6 Monate Tageskerzen: [Datum, Open, High, Low, Close]
+        "vol": [[r[0], vols[r[0]]] for r in rows[-252:] if vols.get(r[0])],  # Handelsvolumen je Tag (Stück), 1 Jahr
+        "vp": volume_profile(rows[-250:], vols),
+        "vstat": volume_stats(rows, vols),
     }
 os.makedirs("data", exist_ok=True)
 json.dump(out, open("data/prices.json", "w"), separators=(",", ":"))

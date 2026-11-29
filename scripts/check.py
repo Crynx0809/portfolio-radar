@@ -3,7 +3,7 @@ python3 scripts/check.py [pfad/zu/stocks.json]      (Standard: data/stocks.json)
 FEHLER (Exit-Code 1) müssen behoben werden. HINWEISE müssen in der Abendanalyse begründet oder angepasst werden.
 Fehler:   NaN/fehlende Marken, entry_low > entry_high, target_low > target_high, stop ≥ entry_low, Kurs ≠ prices.json-Kurs.
 Hinweise: status passt nicht zum Kurs, Ziel fast erreicht bei Zone weit darunter (Ziel gehört zur laufenden Bewegung), Kurs schon unter dem Stop, CRV unter 1:2, Realitäts-Check EV < 0 oder Stop im Rauschen
-          (stop_atr < 1, aus data/edge.json), Stop nach einem Stop-Bruch gesenkt ohne stop_reset_reason."""
+          (stop_atr < 1, aus data/edge.json), Einstiegszone auf dünnem Volumen (Volumenprofil), Stop nach einem Stop-Bruch gesenkt ohne stop_reset_reason."""
 import json, math, sys
 
 path = sys.argv[1] if len(sys.argv) > 1 else "data/stocks.json"
@@ -54,6 +54,15 @@ for r in S:
         warn.append(f"{t}: Realitäts-Check EV {e['ev_r']:+.2f} R (Ziel zuerst {e['p_win']:.0%}, nötig {e['be']:.0%}) – begründen oder anpassen")
     if e.get("stop_atr") is not None and e["stop_atr"] < 1:
         warn.append(f"{t}: Stop im Rauschen (stop_atr {e['stop_atr']:.2f} < 1) – Stop weiter weg oder begründen")
+    vp = q.get("vp")
+    if vp and vp.get("bins"):  # Volumenprofil: liegt die Zone auf dünnem Volumen?
+        nb, b = len(vp["bins"]), vp["bins"]
+        step = (vp["hi"] - vp["lo"]) / nb
+        nz = [x for x in b if x > 0]
+        mean = sum(nz) / len(nz) if nz else 0
+        zs = [b[i] for i in range(nb) if vp["lo"] + (i + 1) * step > lo and vp["lo"] + i * step < hi]
+        if mean and zs and sum(zs) / len(zs) < 0.75 * mean:
+            warn.append(f"{t}: Einstiegszone {lo}–{hi} liegt auf dünnem Volumen ({sum(zs) / len(zs) / mean:.1f}× Ø) – Kurs kann durchrutschen; Zone/Stop an einen Volumen-Knoten legen oder begründen")
     hs = sorted([x for x in T.get("signals", []) if x.get("ticker") == t], key=lambda x: x["issued_day"])
     stopped = [x for x in hs if x.get("outcome") == "stop"]
     if stopped and (stopped[-1].get("stop") or 0) > st and not r.get("stop_reset_reason"):

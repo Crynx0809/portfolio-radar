@@ -16,7 +16,7 @@ Zwei Ebenen: **kurz** = Wochen bis Monate (Tageskerzen, data/daily.json + prices
 - **(B) Website** (öffentlich, ohne Euro-Beträge): Repo `Crynx0809/portfolio-radar` (add_repo, access `push`; dann
   `git clone --depth 1 https://github.com/Crynx0809/portfolio-radar /home/claude/portfolio-radar`).
   Vor dem Schreiben `git pull`. Dann `python3 scripts/export_public.py <Ordner mit stocks/news/events/alerts/run.json>`,
-  committen, pushen. index.html, app.js, app.css, logo.svg, data/prices.json, data/market.json, data/kpis.json, data/signals.json,
+  committen, pushen. index.html, app.js, world.js, app.css, logo.svg, data/world.json, data/prices.json, data/market.json, data/kpis.json, data/signals.json,
   data/track.json, data/fund.json, data/screen.json, die Skripte in scripts/ (außer TICKERS/TV in fetch_prices.py für neue Werte) und den Workflow nicht ändern.
   market.json/kpis.json (Markt-Cockpit, Kennzahlen) und signals.json/track.json (Trefferquote) schreibt die Action selbst.
   In der Abendanalyse darf data/track.json gelesen werden: auffällige Muster (z. B. Stops in einer Phase/Branche gehäuft) kurz in der
@@ -30,6 +30,10 @@ Die GitHub Action „Kurse laden“ schreibt `data/prices.json` werktags um ca. 
 Aktueller Kurs = TradingView (Screener-Abfrage, `source: "tradingview"`), Tageskerzen = Yahoo Finance (Ersatz Stooq).
 Pro Ticker: `date`, `close`, `prev_close`, `chg_pct`, `high_52w`, `low_52w`, `tv_symbol`, `ohlc` (~130 Tageskerzen
 `[Datum, Open, High, Low, Close]`).
+Seit 29.11.26 zusätzlich Handelsvolumen: `vol` (`[[Datum, Stück], …]`, 1 Jahr), `vstat` (`avg20`, `avg50`, `last`, `rvol` = letzter Tag ÷ Ø 20 T,
+`trend` = Ø20 ÷ Ø50, `ud20` = Volumen an Plustagen ÷ an Minustagen, 20 T) und `vp` (Volumenprofil des letzten Jahres: `bins` 0–1000
+von `lo` bis `hi`, `poc` = meistgehandelter Kurs, `val`/`vah` = Value Area mit 70 % des Volumens). `market.json` hat dazu `world`
+(Leitindex je Land für den Globus auf der Startseite).
 
 **Vor jeder Analyse frische Kurse holen:** in `data/refresh.txt` eine Zeile mit der aktuellen Uhrzeit schreiben, committen
 („Kursabruf anstoßen“), pushen. Das startet die Action. Dann 2–4 Min. warten und `git pull`, bis `generated_at` jünger als
@@ -39,6 +43,17 @@ Pro Ticker: `date`, `close`, `prev_close`, `chg_pct`, `high_52w`, `low_52w`, `tv
 
 Für Datensatz `prices` im Dashboard: aus prices.json eine Liste machen
 `[{ticker, ...alle Felder..., ohlc: letzte 90 Kerzen}]`, als `prices_rows.json` hochladen, `datasets/prices` aktualisieren.
+
+## Volumen in der Analyse (seit 29.11.26)
+
+- **Zonen an Volumen-Knoten:** Eine Einstiegszone auf einem dicken Bereich des Volumenprofils (viele Käufer früher dort) hält eher;
+  auf dünnem Volumen rutscht der Kurs oft durch. check.py meldet „Zone auf dünnem Volumen“ – in der Abendanalyse Zone/Stop an den
+  nächsten Knoten legen oder begründen. Stop knapp **unter** einen Knoten, nicht mitten hinein. POC/VAH über dem Kurs = realistische
+  Zwischenziele bzw. Widerstand; Kurs über VAH = Ausbruch, VAH wird Unterstützung.
+- **Volumen bestätigt Bewegungen:** Ausbruch über die Bestätigungsmarke mit rvol ≥ 1,5 zählt mehr als ohne; eine echte Welle 3 hat
+  meist das höchste Volumen, Welle 5 oft weniger (Divergenz = Warnzeichen). ud20 > 1,25 = Akkumulation, < 0,8 = Distribution.
+- Kurz in wave_primary bzw. plan erwähnen, wenn das Volumen die Zählung stützt oder ihr widerspricht. Keine eigenen Volumenzahlen aus
+  dem Web übernehmen – nur prices.json.
 
 ## Werte (stocks.json)
 
