@@ -10,15 +10,12 @@ Zwei Ebenen: **kurz** = Wochen bis Monate (Tageskerzen, data/daily.json + prices
 
 ## Ziele
 
-- **(A) Claude-Dashboard** (privat, mit Euro-Beträgen): https://claude.ai/artifact/7Du3sPVoJhEK7hTyJpq7c9
-  Datensätze im Store: `datasets/stocks`, `news`, `events`, `alerts`, `run`, `prices`. Jeder hat `source.url` = `/_blob/<id>`.
-  Lesen: ArtifactData `get`/`list` (Tool per ToolSearch `select:ArtifactData` laden), Dateien mit Artifact `read`, `path` = `<id>`.
-  Schreiben: neue Datei mit Artifact `publish`, `asset: true`, `file_path`; dann ArtifactData `batch` mit je einem `update`
-  (`source: {kind:"file", url:"/_blob/<neue id>", name}`, `updated: {at, by}`), jedes mit `if_version`; danach die ersetzten alten
-  Assets löschen (Artifact `delete`, `path` = alte id). Die `files`-Sammlung (index.html, core.js, core.css) nie ändern.
-- **(B) Website** (öffentlich, ohne Euro-Beträge): Repo `Crynx0809/portfolio-radar` (add_repo, access `push`; dann
+Einziges Ziel ist die **Website** (crynx0809.github.io/portfolio-radar, auch als App installiert). Das frühere private
+Claude-Dashboard wird seit 29.11.26 nicht mehr gebraucht und nicht mehr aktualisiert – nicht lesen, nicht schreiben.
+- **Website**: Repo `Crynx0809/portfolio-radar` (add_repo, access `push`; dann
   `git clone --depth 1 https://github.com/Crynx0809/portfolio-radar /home/claude/portfolio-radar`).
-  Vor dem Schreiben `git pull`. Dann `python3 scripts/export_public.py <Ordner mit stocks/news/events/alerts/run.json>`,
+  Die Daten liegen direkt im Repo: data/stocks.json, news.json, events.json, alerts.json, run.json – dort lesen und direkt bearbeiten.
+  Vor dem Schreiben `git pull`, dann
   committen, pushen. index.html, app.js, world.js, app.css, logo.svg, data/world.json, data/prices.json, data/market.json, data/kpis.json, data/signals.json,
   data/track.json, data/fund.json, data/screen.json, die Skripte in scripts/ (außer TICKERS/TV in fetch_prices.py für neue Werte) und den Workflow nicht ändern.
   market.json/kpis.json (Markt-Cockpit, Kennzahlen) und signals.json/track.json (Trefferquote) schreibt die Action selbst.
@@ -44,8 +41,6 @@ von `lo` bis `hi`, `poc` = meistgehandelter Kurs, `val`/`vah` = Value Area mit 7
 `errors.tradingview_missing` nennt Werte ohne TradingView-Kurs (dann gilt der Yahoo-Kurs). Fehlt ein Ticker ganz, in
 `scripts/fetch_prices.py` (TICKERS und TV) ergänzen, pushen, Action abwarten.
 
-Für Datensatz `prices` im Dashboard: aus prices.json eine Liste machen
-`[{ticker, ...alle Felder..., ohlc: letzte 90 Kerzen}]`, als `prices_rows.json` hochladen, `datasets/prices` aktualisieren.
 
 ## Volumen in der Analyse (seit 29.11.26)
 
@@ -99,7 +94,7 @@ täglich von der Action aktualisiert): `lt_view` („bullisch“|„neutral“|�
 `lt_consensus` und `lt_analysts` (aus data/fund.json: targetMeanPrice, numberOfAnalystOpinions).
 `lt_entry_low`/`lt_entry_high` (optional): langfristige Kaufzone, wenn vorher ein größerer Rücksetzer erwartet wird (z. B. Welle (4)).
 Fehlt sie, gilt der erste Punkt von ew.lang.path ±3 %, wenn er > 3 % unter dem Kurs liegt, sonst „Kauf zum Kurs“.
-`lt_until`: nur noch fürs Claude-Dashboard – grobe Angabe, wann das große Ziel erreicht sein dürfte (z. B. „Aug. 2028“), geschätzt aus der
+`lt_until`: grobe Angabe, wann das große Ziel erreicht sein dürfte (z. B. „Aug. 2028“), geschätzt aus der
 Dauer vergleichbarer früherer großer Wellen, nicht pauschal „+18 Monate“. Die Website berechnet den Zeitpunkt selbst aus ew.lang.
 - Ermittlung: große Welle höheren Grades (Impuls/Korrektur im Wochenchart), Fibonacci-Retracements/-Extensions; `scripts/longterm.py`
   liefert einen groben Vorschlag, der immer geprüft wird. Bedingung: lt_stop < Kurs < lt_target_low ≤ lt_target_high.
@@ -216,12 +211,12 @@ nötige Trefferquote be = 1/(1+CRV), stop_atr = Stop-Abstand / typische Schwanku
 
 ## Ablauf Abendanalyse (~22:30)
 
-1. Daten lesen (A), Repo klonen (B), prices.json prüfen, offene Aktien-Wünsche prüfen (siehe oben).
+1. Repo klonen, Daten in data/ lesen, prices.json prüfen, offene Aktien-Wünsche prüfen (siehe oben).
 2. Kurse übernehmen. News, Analystenänderungen, Termine und Makro per WebSearch/WebFetch.
 3. Wellenanalyse aller Werte aus den Kerzen (kleines Python-Skript: Wendepunkte, Fibonacci). Zählungen konsistent halten,
    außer der Kurs hat sie widerlegt (dann sagen). Immer eine Alternative. Ehrlich bei Unsicherheit. Technische Szenarien, keine
    persönlichen Kaufaufträge.
-4. Zeitraum je Wert (horizon.py), alle Dateien schreiben, prüfen, (A) und (B) aktualisieren, Datensatz `prices` aktualisieren.
+4. Zeitraum je Wert (horizon.py), alle Dateien in data/ schreiben, prüfen (check.py), committen, pushen.
 5. run.json: kind „Abendanalyse“, next_update „morgen ca. 14:15 Uhr (News-Check)“ (freitags „Montag ca. 14:15 Uhr (News-Check)“).
 6. Push-Benachrichtigung nur bei neuer oder geänderter „hoch“-Meldung (PushNotification per ToolSearch laden), kurz, mit Link
    crynx0809.github.io/portfolio-radar.
@@ -233,5 +228,5 @@ Schnell (unter ~25 Tool-Aufrufe). Zuerst frische Kurse anstoßen (siehe oben). K
 Zonen, Stops und Bestätigungsmarken vergleichen. Wichtige News seit dem letzten Update suchen (Werte mit Meldungen/Wächter-Ereignissen und große Bewegungen zuerst). Nur bei Relevantem
 news/alerts ergänzen; Wellenanalyse und Zonen nicht ändern. run.json immer aktualisieren (kind „News-Check 14:15“ bzw.
 „News-Check 17:45“; next_update „heute ca. 17:45 Uhr (News-Check)“ bzw. „heute ca. 22:30 Uhr (Abendanalyse)“; ohne Relevantes:
-headline „Keine wichtigen neuen Meldungen seit dem letzten Update.“). Datensatz `prices` aktualisieren. (A) und (B) aktualisieren.
+headline „Keine wichtigen neuen Meldungen seit dem letzten Update.“). Geänderte Dateien in data/ committen und pushen.
 Push nur bei neuer „hoch“-Meldung. 1–3 Zeilen Zusammenfassung.
