@@ -1,5 +1,15 @@
 [
  {
+  "id": "n_20261130_1745_rally",
+  "date": "2026-11-30",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Chip-, KI- und Cybersecurity-Werte ziehen an, Nvidia bleibt zurück – Alphabet +5 %, Zscaler +8 %, Micron +6,5 %",
+  "summary": "Am Nachmittag (17:48 Uhr) Nasdaq leicht im Plus. Stark: Coherent +8,5 %, Zscaler +8,1 %, CrowdStrike +7,6 %, Applied Digital +7,1 %, Micron +6,5 %, Rocket Lab +5,8 %, Alphabet +5,3 %, GE Vernova +4,6 %. Nvidia −0,4 % (Morgan Stanley macht Broadcom zum Top-Chipwert; CEO Huang diese Woche vor dem Kongress). Cybersecurity profitiert laut Berichten von der Debatte um KI-Agenten-Sicherheit. Fed-Zinserhöhung am 9.12. gilt als fast sicher. Kursangaben vorläufig (Intraday).",
+  "url": "https://www.newsbeep.com/us/934505/"
+ },
+ {
   "id": "n_20261127_2245_close",
   "date": "2026-11-27",
   "ticker": "Markt",
@@ -288,15 +298,5 @@
   "headline": "Anthropic-Börsengang zu 83 $ je Aktie (über der Spanne 70–78 $) – Nasdaq-100-Futures ca. +2 %, Alphabet vorbörslich ca. +4 %",
   "summary": "Größter Börsengang bisher: rund 81 Mrd. $ Emissionsvolumen, Bewertung ca. 1,5 Bio. $, Handelsstart heute an der Nasdaq (Kürzel ANT). Alphabet und Amazon sind große Anteilseigner und steigen vorbörslich ca. 3–4 % bzw. 2–3 %; Chipwerte (AMD, Marvell, Micron) ebenfalls deutlich fester. Vorbörsliche Kurse, Eröffnung abwarten.",
   "url": "https://blockonomi.com/todays-market-movers-anthropic-ipo-pricing-lifts-alphabet-amazon-and-ai-stocks-before-the-bell/"
- },
- {
-  "id": "2026-11-19-wmt-q3",
-  "date": "2026-11-19",
-  "ticker": "WMT",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Walmart über Erwartung und hebt die Gewinnprognose an",
-  "summary": "Q3-Umsatz 188,8 Mrd. $ (+5,2 %, erwartet ca. 187,3 Mrd. $); Jahresprognose für den Gewinn je Aktie auf 2,84–2,89 $ angehoben. Kursreaktion zum Börsenstart beobachten.",
-  "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262313137-us-pre-market-anthropic-tradingkey"
  }
 ]

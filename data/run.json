@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-11-30T14:30:00+01:00",
-  "kind": "News-Check 14:15",
-  "headline": "Keine wichtigen neuen Meldungen seit dem letzten Update.",
-  "market": "Vor US-Start freundlich: Nasdaq-100-Futures ca. +0,7 bis +0,8 %, S&P 500 +0,4 %, Dow +0,2 %; Micron (+4 %) und AMD (+2 %) vorbörslich fester, Nvidia ca. −1 % vor den Anhörungen von CEO Huang im Kongress (Di./Do.). Markt preist eine Fed-Zinserhöhung nächste Woche voll ein; Freitag US-Arbeitsmarktbericht. Europa: Siemens Energy +2,7 %, Xiaomi −3,9 %. Kein Stop unterschritten; Alphabet bleibt am knappsten (ca. 5 % über 262 $). Kurse: TradingView, Abruf 14:19 Uhr (US-Werte noch Freitags-Schluss).",
-  "next_update": "heute ca. 17:45 Uhr (News-Check)"
+  "updated_at": "2026-11-30T17:55:00+01:00",
+  "kind": "News-Check 17:45",
+  "headline": "US-Sitzung freundlich: Chip-, KI- und Cybersecurity-Werte stark (Zscaler +8 %, Micron +6,5 %, Alphabet +5 %), Nvidia hinkt hinterher.",
+  "market": "Nasdaq ca. +0,6 %, S&P 500 +0,4 %, Dow knapp im Plus (Stand Vormittag US-Zeit). Alphabet +5,3 % entfernt sich vom Stop 262 $ (jetzt ca. 10 % Abstand). Kein Stop unterschritten. Walmart −3,2 %, Xiaomi −3,9 %. Fed-Entscheid 9.12. (Zinserhöhung eingepreist), Freitag US-Arbeitsmarktbericht, Marvell-Zahlen diese Woche. Kurse: TradingView, Abruf 17:48 Uhr (Intraday).",
+  "next_update": "heute ca. 22:30 Uhr (Abendanalyse)"
  }
 ]
