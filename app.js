@@ -687,13 +687,20 @@
     const L = lv === 'lang', q = PRICES[r.ticker] || {}, vp = vpOf(r, L), vs = q.vstat;
     if (!vp && !vs) return null;
     const out = [], p = r.price, Z = zoneOfLv(r, L), ST = L ? r.lt_stop : r.stop, ZN = L ? 'Langfrist-Kaufzone' : 'Einstiegszone', YR = L ? '5 Jahre' : 'Jahres';
+    let sup = null, res = null, dn = .75, upx = 1.3;
+    if (vp && p != null) {
+      // dicke Volumen-Knoten direkt unter und über dem Kurs = Unterstützung / Widerstand
+      const nb = vp.bins.length, stp = (vp.hi - vp.lo) / nb, nz = vp.bins.filter((x, i) => x > 0 && Math.abs(vp.lo + (i + .5) * stp - p) <= p * (L ? .5 : .25)), mean = nz.reduce((a, b) => a + b, 0) / (nz.length || 1);
+      const nodes = vp.bins.map((b, i) => ({b, p: vp.lo + (i + .5) * stp})).filter((x, i, a) => x.b >= mean * 1.15 && x.b >= ((a[i - 1] || {}).b || 0) && x.b >= ((a[i + 1] || {}).b || 0));
+      dn = L ? .5 : .75; upx = L ? 2 : 1.3; sup = nodes.filter((x) => x.p < p * .99 && x.p > p * dn).pop(); res = nodes.find((x) => x.p > p * 1.01 && x.p < p * upx);
+    }
     if (vp && Z) {
       const z = vpStrength(vp, Z[0], Z[1], p);
       if (z != null) {
         if (z >= 1.25) out.push({c: 'g', k: 'zone', t: `${ZN} liegt auf einem Volumen-Knoten (${num(z, 1)}× üblich) – hier wurde viel gehandelt, das stützt meist.`});
         else if (z >= .7) out.push({c: 'a', k: 'zone', t: `${ZN} hat durchschnittliches Volumen (${num(z, 1)}× üblich) – normale Unterstützung.`});
-        else { const nd = vpNode(vp, Z[0] * (L ? .75 : .85), Z[0]);
-          out.push({c: 'r', k: 'zone', t: `⚠ Vorsicht: Die ${ZN} könnte ungefähr hier liegen, aber dort wurde wenig gehandelt (${num(z, 1)}× üblich) – der Kurs kann durchrutschen. Eher kleiner kaufen.${nd && nd.p < Z[0] * .99 ? ' Nächster dicker Bereich darunter bei ca. ' + money(nd.p, r) + '.' : ''}`}); }
+        else { const nd = sup && sup.p < Z[0] * .99 ? sup : null;
+          out.push({c: 'r', k: 'zone', t: `⚠ Vorsicht: Die ${ZN} könnte ungefähr hier liegen, aber dort wurde wenig gehandelt (${num(z, 1)}× üblich) – der Kurs kann durchrutschen. Eher kleiner kaufen.${nd ? ' Nächster dicker Bereich darunter bei ca. ' + money(nd.p, r) + '.' : ' Darunter gibt es auch kaum einen dicken Bereich – der Stop ist hier besonders wichtig.'}`}); }
       }
       if (ST != null) {
         const sz = vpStrength(vp, ST, ST, p), under = vpStrength(vp, ST, Math.min(Z[0], ST * 1.04), p);
@@ -702,10 +709,6 @@
       }
     }
     if (vp && p != null) {
-      // dicke Volumen-Knoten direkt unter und über dem Kurs = Unterstützung / Widerstand
-      const nb = vp.bins.length, stp = (vp.hi - vp.lo) / nb, nz = vp.bins.filter((x) => x > 0), mean = nz.reduce((a, b) => a + b, 0) / (nz.length || 1);
-      const nodes = vp.bins.map((b, i) => ({b, p: vp.lo + (i + .5) * stp})).filter((x, i, a) => x.b >= mean * 1.15 && x.b >= ((a[i - 1] || {}).b || 0) && x.b >= ((a[i + 1] || {}).b || 0));
-      const dn = L ? .5 : .75, upx = L ? 2 : 1.3, sup = nodes.filter((x) => x.p < p * .99 && x.p > p * dn).pop(), res = nodes.find((x) => x.p > p * 1.01 && x.p < p * upx);
       out.push({c: 'a', k: 'nodes', t: [sup ? `Volumen-Unterstützung bei ca. ${money(sup.p, r)} (${num((sup.p / p - 1) * 100, 0)} %)` : `Bis −${L ? 50 : 25} % keine starke Volumen-Unterstützung`, res ? `Widerstand bei ca. ${money(res.p, r)} (+${num((res.p / p - 1) * 100, 0)} %)` : `bis +${L ? 100 : 30} % kaum Volumen-Widerstand`].join(' · ') + '.'});
       const far = Math.abs(vp.poc / p - 1) > (L ? .5 : .25);
       if (p > vp.vah) out.push({c: 'g', k: 'va', t: `Kurs über der Value Area (70 % des ${YR}volumens bis ${money(vp.vah, r)}) – Ausbruchsbereich; ${money(vp.vah, r)} ist jetzt Unterstützung.`});
@@ -859,7 +862,7 @@
     else when = `Kurs unter der Zone – erst zurück über ${c(z[0])} abwarten.`;
     if (vc && vc.thin && z && !down) when += ' ⚠ Vorsicht: In der Zone wurde wenig gehandelt – der Kurs kann durchrutschen. Kleiner kaufen und den Stop nicht verschieben.';
     // 4. Halten? Absicherung und Ausstieg – wie lange, entscheidet jeder selbst über Stop/Ziel
-    const hold = stale ? `Wer schon drin ist: Ziel ${num(tg[0])}–${c(tg[1])} fast erreicht – Teilgewinne sichern oder Stop nachziehen. Neue Käufe erst mit neuem Ziel.` : hard ? 'Kein neuer Einstieg – bestehende Position nach dem Plan unter „Was tun?“ behandeln.' : `Stop ${c(st)}${L ? ' (Wochenschluss)' : ''} · Ziel ${num(tg[0])}–${c(tg[1])}` + (conf && z && conf > z[1] ? ` · Schluss über ${c(conf)} → Stop auf Einstand ziehen` : '');
+    const hold = stale ? `Wer schon drin ist: Ziel ${num(tg[0])}–${c(tg[1])} fast erreicht – Teilgewinne sichern oder Stop nachziehen. Neue Käufe erst mit neuem Ziel.` : hard ? 'Kein neuer Einstieg – wer schon drin ist, folgt dem Plan unter „Was tun?“.' : `Stop ${c(st)}${L ? ' (Wochenschluss)' : ''} · Ziel ${num(tg[0])}–${c(tg[1])}` + (conf && z && conf > z[1] ? ` · Schluss über ${c(conf)} → Stop auf Einstand ziehen` : '');
     // Fazit
     let col, fz;
     if (hard) { col = 'r'; fz = 'Finger weg'; }
