@@ -19,6 +19,7 @@ def load(p, d):
 S = load(path, [])
 P = load("data/prices.json", {}).get("stocks", {})
 E = load("data/edge.json", {}).get("stocks", {})
+WVP = load("data/weekly.json", {}).get("vp", {})
 T = load("data/track.json", {})
 err, warn = [], []
 bad = lambda v: v is None or (isinstance(v, float) and math.isnan(v))  # noqa
@@ -63,6 +64,15 @@ for r in S:
         zs = [b[i] for i in range(nb) if vp["lo"] + (i + 1) * step > lo and vp["lo"] + i * step < hi]
         if mean and zs and sum(zs) / len(zs) < 0.7 * mean:
             warn.append(f"{t}: Einstiegszone {lo}–{hi} liegt auf dünnem Volumen ({sum(zs) / len(zs) / mean:.1f}× Ø) – Kurs kann durchrutschen; Zone/Stop an einen Volumen-Knoten legen oder begründen")
+    wvp = WVP.get(t)
+    zl = (r.get("lt_entry_low"), r.get("lt_entry_high"))
+    if wvp and wvp.get("bins") and None not in zl:  # langfristige Kaufzone im Wochen-Volumenprofil (5 Jahre)
+        nb, b = len(wvp["bins"]), wvp["bins"]
+        step = (wvp["hi"] - wvp["lo"]) / nb
+        nz = [b[i] for i in range(nb) if b[i] > 0 and abs(wvp["lo"] + (i + .5) * step - px) <= px * .25]
+        zs = [b[i] for i in range(nb) if wvp["lo"] + (i + 1) * step > zl[0] and wvp["lo"] + i * step < zl[1]]
+        if nz and zs and sum(zs) / len(zs) < 0.7 * sum(nz) / len(nz):
+            warn.append(f"{t}: Langfrist-Kaufzone {zl[0]}–{zl[1]} liegt auf dünnem Wochen-Volumen – begründen oder an einen Volumen-Knoten legen")
     hs = sorted([x for x in T.get("signals", []) if x.get("ticker") == t], key=lambda x: x["issued_day"])
     stopped = [x for x in hs if x.get("outcome") == "stop"]
     if stopped and (stopped[-1].get("stop") or 0) > st and not r.get("stop_reset_reason"):

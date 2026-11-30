@@ -862,3 +862,4 @@ body.w-open .w-legend, body.w-open .w-hint { display: none; }
   body.w-open .w-ctl { display: none; }
 }
 @media (max-width: 399px) { .w-title { display: none; } .badge { white-space: nowrap; } .w-hud { top: calc(64px + env(safe-area-inset-top)); } }
+.vthin { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; color: #ff9b6b; background: rgba(255,110,60,.14); vertical-align: 2px; white-space: nowrap; cursor: help; }

@@ -26,7 +26,7 @@
   const load = async (n) => { const r = await fetch('data/' + n + '.json?v=' + Date.now()); if (!r.ok) throw new Error(n); return r.json(); };
 
   let HOR = (() => { try { return localStorage.getItem('radar-hor') || 'kurz'; } catch (e) { return 'kurz'; } })();
-  let WEEKLY = null, DAILY = null;
+  let WEEKLY = null, DAILY = null, WVOL = {}, WVP = {};
   let EDGE = {}, STOCKS = [], PRICES = {}, SEARCH = '', KPIS = {}, MARKET = null, TRACK = null, FUND = {}, SCREEN = null;
   const REPO = 'Crynx0809/portfolio-radar';
 
@@ -102,6 +102,8 @@
       <span class="s" style="left:${x(r.stop)}%"></span>
       <span class="k" style="left:${x(r.price)}%"></span></div>`;
   }
+  // Hinweis in Liste/Tabelle: Zone liegt auf wenig Volumen → vorsichtig sein
+  const vthin = (r) => { const v = volCheck(r, HOR === 'lang'); return v && v.thin ? `<span class="vthin" title="In der Zone wurde wenig gehandelt (${num(v.s, 1)}× üblich) – der Kurs kann durchrutschen. Vorsichtig, eher kleiner kaufen.">⚠ wenig Volumen</span>` : ''; };
   function distText(r) {
     if (r.price > r.entry_high) return 'noch ' + pct(r.entry_high / r.price - 1).replace('−', '') + ' darüber';
     if (r.price < r.entry_low) return r.entry_type === 'Ausbruch' ? 'Ausbruch ab ' + num(r.entry_low) : pct(r.price / r.entry_low - 1).replace('−', '') + ' darunter';
@@ -169,7 +171,7 @@
         const s = STATUS[r.status] || {l: r.status, c: 'var(--dim)'}, q = PRICES[r.ticker] || {}, w = W(r), sc = SC[r.ticker], k = crvOf(r), L = ltState(r);
         const lv = (r.ew || {}).lang, wt = waveTxt(lv);
         return `<tr class="go${r.ticker === SEL ? ' sel' : ''}" data-t="${esc(r.ticker)}" tabindex="0">
-          <td><div class="nm"><i class="dot" style="background:${HOR === 'lang' ? L[1] : s.c}"></i><div><b>${esc(r.name)}</b> <span class="tk">${esc(r.ticker)}</span>${r.alert === 'hoch' ? '<span class="hot" title="Dringend"></span>' : ''}${noisy(edgeOf(r)) ? '<span class="noise" title="Stop kleiner als eine normale Schwankung">Stop im Rauschen</span>' : ''}<small>${esc(landOf(r))} · ${esc(r.sector || '')}</small></div></div></td>
+          <td><div class="nm"><i class="dot" style="background:${HOR === 'lang' ? L[1] : s.c}"></i><div><b>${esc(r.name)}</b> <span class="tk">${esc(r.ticker)}</span>${r.alert === 'hoch' ? '<span class="hot" title="Dringend"></span>' : ''}${noisy(edgeOf(r)) ? '<span class="noise" title="Stop kleiner als eine normale Schwankung">Stop im Rauschen</span>' : ''}${vthin(r)}<small>${esc(landOf(r))} · ${esc(r.sector || '')}</small></div></div></td>
           <td class="n"><b class="mono">${money(r.price, r)}</b></td>
           <td class="n wide ${q.chg_pct == null ? '' : q.chg_pct >= 0 ? 'up' : 'down'}">${q.chg_pct == null ? '' : pct(q.chg_pct)}</td>
           <td class="n"><span class="wk ${w == null ? '' : w >= 0 ? 'up' : 'down'}">${w == null ? '—' : pct(w)}</span>${bar(w)}</td>
@@ -240,9 +242,9 @@
         <div><div class="p" data-v="${r.price}" data-cur="${cur(r)}">${money(r.price, r)}</div>
           <div class="c ${chg == null ? '' : chg >= 0 ? 'up' : 'down'}">${chg == null ? '' : pct(chg)}</div></div>
         ${HOR === 'lang' && r.lt_target_low != null ? `<div class="meta"><span class="pill" style="--sc:${(LTV[r.lt_view] || [, 'var(--muted)'])[1]}">${(LTV[r.lt_view] || ['—'])[0]}</span>
-          <span class="zone"><em>Ziel ~${esc(ltUntil(r))}</em> ${num(r.lt_target_low)}–${money(r.lt_target_high, r)} · <b class="up">${pct(r.lt_target_low / r.price - 1)}</b></span></div>
+          <span class="zone"><em>Ziel ~${esc(ltUntil(r))}</em> ${num(r.lt_target_low)}–${money(r.lt_target_high, r)} · <b class="up">${pct(r.lt_target_low / r.price - 1)}</b></span>${vthin(r)}</div>
         ${ltBar(r)}` : `<div class="meta"><span class="pill" style="--sc:${s.c}">${s.l}</span>
-          <span class="zone"><em>Zone</em> ${num(r.entry_low)}–${money(r.entry_high, r)}</span>${noisy(edgeOf(r)) ? '<span class="noise">Stop im Rauschen</span>' : ''}</div>
+          <span class="zone"><em>Zone</em> ${num(r.entry_low)}–${money(r.entry_high, r)}</span>${noisy(edgeOf(r)) ? '<span class="noise">Stop im Rauschen</span>' : ''}${vthin(r)}</div>
         ${rowBar(r)}`}</li>`;
     }).join('') || (qy ? `<li class="empty">„${esc(SEARCH.trim())}“ ist noch nicht dabei.<br><button class="wish-btn" id="wishFromSearch">＋ „${esc(SEARCH.trim())}“ wünschen</button></li>` : '<li class="empty">Keine Werte.</li>');
     const wf = $('#wishFromSearch'); if (wf) wf.onclick = () => openWish(SEARCH.trim());
@@ -472,7 +474,7 @@
     const logS = false; // linear wie im Profi-Chart
     const tf = (v) => logS ? Math.log(v) : v;
     let tlo = tf(lo), thi = tf(hi); const pad = (thi - tlo) * .09; tlo -= pad; thi += pad;
-    const VOL = L ? null : volOf(r, c), VP = L ? null : (PRICES[r.ticker] || {}).vp;
+    const VOL = volOf(r, c, L), VP = vpOf(r, L);
     if (VOL) tlo -= (thi - tlo) * .17; // Platz unten für die Volumenbalken
     const y = (v) => PT + (thi - tf(v)) / (thi - tlo) * (H - PT - PB);
     const fmt = (v) => num(v, v >= 1000 ? 0 : v >= 100 ? 1 : 2);
@@ -648,11 +650,20 @@
 
   /* ---------- Volumen ---------- */
   // Volumen je Kerze (gleiche Reihenfolge wie c), null wenn es keine Volumendaten gibt
-  function volOf(r, c) {
-    const q = PRICES[r.ticker] || {}; if (!q.vol || !q.vol.length) return null;
-    const m = new Map(q.vol); let hit = 0;
+  function volOf(r, c, L) {
+    const src = L ? WVOL[r.ticker] : (PRICES[r.ticker] || {}).vol; if (!src || !src.length) return null;
+    const m = new Map(src); let hit = 0;
     const v = c.map((k) => { const x = m.get(k[0]) || 0; if (x) hit++; return x; });
     return hit >= 20 ? v : null;
+  }
+  const vpOf = (r, L) => (L ? WVP[r.ticker] : (PRICES[r.ticker] || {}).vp) || null;
+  // Zone/Stop je Ebene: kurz = Einstiegszone/Stop, lang = langfristige Kaufzone/Absicherung
+  const zoneOfLv = (r, L) => L ? ltZone(r) : (r.entry_low != null && r.entry_high != null ? [r.entry_low, r.entry_high] : null);
+  // Kurzurteil fürs Volumen in der Zone (Liste, Score, Fazit): thin = Vorsicht, strong = stützt
+  function volCheck(r, L) {
+    const vp = vpOf(r, L), z = zoneOfLv(r, L); if (!vp || !z) return null;
+    const s = vpStrength(vp, z[0], z[1], r.price); if (s == null) return null;
+    return {s, thin: s < .7, strong: s >= 1.25};
   }
   const vnum = (v) => v >= 1e9 ? num(v / 1e9, 1) + ' Mrd.' : v >= 1e6 ? num(v / 1e6, 1) + ' Mio.' : v >= 1e3 ? num(v / 1e3, 0) + ' Tsd.' : num(v, 0);
   // Wie stark ist ein Kursbereich im Volumenprofil? (1 = Durchschnitt der Kursbereiche ±25 % um den aktuellen Kurs)
@@ -672,32 +683,32 @@
     for (let i = 0; i < nb; i++) { const m = vp.lo + (i + .5) * st; if (m >= a && m <= b && (!best || vp.bins[i] > best.v)) best = {v: vp.bins[i], p: m, lo: vp.lo + i * st}; }
     return best;
   }
-  function volInfo(r) {
-    const q = PRICES[r.ticker] || {}, vp = q.vp, vs = q.vstat;
+  function volInfo(r, lv) {
+    const L = lv === 'lang', q = PRICES[r.ticker] || {}, vp = vpOf(r, L), vs = q.vstat;
     if (!vp && !vs) return null;
-    const out = [], p = r.price;
-    if (vp && r.entry_low != null && r.entry_high != null) {
-      const z = vpStrength(vp, r.entry_low, r.entry_high, p);
+    const out = [], p = r.price, Z = zoneOfLv(r, L), ST = L ? r.lt_stop : r.stop, ZN = L ? 'Langfrist-Kaufzone' : 'Einstiegszone', YR = L ? '5 Jahre' : 'Jahres';
+    if (vp && Z) {
+      const z = vpStrength(vp, Z[0], Z[1], p);
       if (z != null) {
-        if (z >= 1.25) out.push({c: 'g', k: 'zone', t: `Einstiegszone liegt auf einem Volumen-Knoten (${num(z, 1)}× üblich) – hier wurde viel gehandelt, das stützt meist.`});
-        else if (z >= .7) out.push({c: 'a', k: 'zone', t: `Einstiegszone hat durchschnittliches Volumen (${num(z, 1)}× üblich) – normale Unterstützung.`});
-        else { const nd = vpNode(vp, r.entry_low * .85, r.entry_low);
-          out.push({c: 'r', k: 'zone', t: `Wenig Volumen in der Einstiegszone (${num(z, 1)}× üblich) – der Kurs kann hier schnell durchrutschen.${nd && nd.p < r.entry_low * .99 ? ' Nächster dicker Bereich darunter bei ca. ' + money(nd.p, r) + '.' : ''}`}); }
+        if (z >= 1.25) out.push({c: 'g', k: 'zone', t: `${ZN} liegt auf einem Volumen-Knoten (${num(z, 1)}× üblich) – hier wurde viel gehandelt, das stützt meist.`});
+        else if (z >= .7) out.push({c: 'a', k: 'zone', t: `${ZN} hat durchschnittliches Volumen (${num(z, 1)}× üblich) – normale Unterstützung.`});
+        else { const nd = vpNode(vp, Z[0] * (L ? .75 : .85), Z[0]);
+          out.push({c: 'r', k: 'zone', t: `⚠ Vorsicht: Die ${ZN} könnte ungefähr hier liegen, aber dort wurde wenig gehandelt (${num(z, 1)}× üblich) – der Kurs kann durchrutschen. Eher kleiner kaufen.${nd && nd.p < Z[0] * .99 ? ' Nächster dicker Bereich darunter bei ca. ' + money(nd.p, r) + '.' : ''}`}); }
       }
-      if (r.stop != null) {
-        const sz = vpStrength(vp, r.stop, r.stop, p), under = vpStrength(vp, r.stop, Math.min(r.entry_low, r.stop * 1.04), p);
-        if (sz != null && sz >= 1.3) out.push({c: 'a', k: 'stop', t: `Stop ${money(r.stop, r)} liegt mitten in einem dicken Volumenbereich – dort pendelt der Kurs oft hin und her.`});
-        else if (under != null && under >= 1.2) out.push({c: 'g', k: 'stop', t: `Stop liegt unter einem Volumen-Knoten – gut geschützt.`});
+      if (ST != null) {
+        const sz = vpStrength(vp, ST, ST, p), under = vpStrength(vp, ST, Math.min(Z[0], ST * 1.04), p);
+        if (sz != null && sz >= 1.3) out.push({c: 'a', k: 'stop', t: `${L ? 'Absicherung' : 'Stop'} ${money(ST, r)} liegt mitten in einem dicken Volumenbereich – dort pendelt der Kurs oft hin und her.`});
+        else if (under != null && under >= 1.2) out.push({c: 'g', k: 'stop', t: `${L ? 'Absicherung' : 'Stop'} liegt unter einem Volumen-Knoten – gut geschützt.`});
       }
     }
     if (vp && p != null) {
       // dicke Volumen-Knoten direkt unter und über dem Kurs = Unterstützung / Widerstand
       const nb = vp.bins.length, stp = (vp.hi - vp.lo) / nb, nz = vp.bins.filter((x) => x > 0), mean = nz.reduce((a, b) => a + b, 0) / (nz.length || 1);
       const nodes = vp.bins.map((b, i) => ({b, p: vp.lo + (i + .5) * stp})).filter((x, i, a) => x.b >= mean * 1.15 && x.b >= ((a[i - 1] || {}).b || 0) && x.b >= ((a[i + 1] || {}).b || 0));
-      const sup = nodes.filter((x) => x.p < p * .99 && x.p > p * .75).pop(), res = nodes.find((x) => x.p > p * 1.01 && x.p < p * 1.3);
-      out.push({c: 'a', k: 'nodes', t: [sup ? `Volumen-Unterstützung bei ca. ${money(sup.p, r)} (${num((sup.p / p - 1) * 100, 0)} %)` : 'Bis −25 % keine starke Volumen-Unterstützung', res ? `Widerstand bei ca. ${money(res.p, r)} (+${num((res.p / p - 1) * 100, 0)} %)` : 'bis +30 % kaum Volumen-Widerstand'].join(' · ') + '.'});
-      const far = Math.abs(vp.poc / p - 1) > .25;
-      if (p > vp.vah) out.push({c: 'g', k: 'va', t: `Kurs über der Value Area (70 % des Jahresvolumens bis ${money(vp.vah, r)}) – Ausbruchsbereich; ${money(vp.vah, r)} ist jetzt Unterstützung.`});
+      const dn = L ? .5 : .75, upx = L ? 2 : 1.3, sup = nodes.filter((x) => x.p < p * .99 && x.p > p * dn).pop(), res = nodes.find((x) => x.p > p * 1.01 && x.p < p * upx);
+      out.push({c: 'a', k: 'nodes', t: [sup ? `Volumen-Unterstützung bei ca. ${money(sup.p, r)} (${num((sup.p / p - 1) * 100, 0)} %)` : `Bis −${L ? 50 : 25} % keine starke Volumen-Unterstützung`, res ? `Widerstand bei ca. ${money(res.p, r)} (+${num((res.p / p - 1) * 100, 0)} %)` : `bis +${L ? 100 : 30} % kaum Volumen-Widerstand`].join(' · ') + '.'});
+      const far = Math.abs(vp.poc / p - 1) > (L ? .5 : .25);
+      if (p > vp.vah) out.push({c: 'g', k: 'va', t: `Kurs über der Value Area (70 % des ${YR}volumens bis ${money(vp.vah, r)}) – Ausbruchsbereich; ${money(vp.vah, r)} ist jetzt Unterstützung.`});
       else if (p < vp.val) out.push({c: 'r', k: 'va', t: `Kurs unter der Value Area (ab ${money(vp.val, r)}) – Schwäche; ${money(vp.val, r)} wirkt jetzt als Widerstand.`});
       else if (far) { /* POC weit weg – nichts dazu */ }
       else if (vp.poc > p * 1.02) out.push({c: 'g', k: 'poc', t: `Meistgehandelter Kurs (POC) ${money(vp.poc, r)} liegt ${num((vp.poc / p - 1) * 100, 0)} % über dem Kurs – wirkt oft wie ein Magnet.`});
@@ -711,10 +722,10 @@
     }
     return {out, vp, vs, q};
   }
-  function volHTML(r) {
-    const I = volInfo(r); if (!I || !I.out.length) return '';
+  function volHTML(r, lv) {
+    const I = volInfo(r, lv); if (!I || !I.out.length) return '';
     const {vs, q} = I, today = vs && q.market_open && vs.date === new Date().toISOString().slice(0, 10);
-    return `<div class="volc"><div class="volc-h"><b>📊 Volumen</b>${vs ? `<span>${today ? 'heute bisher' : 'letzter Tag'} ${vnum(vs.last)} · Ø 20 T ${vnum(vs.avg20)}${vs.rvol != null ? ` · <i class="${vs.rvol >= 1.5 ? 'hi' : vs.rvol < .7 ? 'lo' : ''}">${num(vs.rvol, 1)}×</i>` : ''}</span>` : ''}</div>
+    return `<div class="volc"><div class="volc-h"><b>📊 Volumen${lv === 'lang' ? ' · Wochenchart 5 Jahre' : ''}</b>${vs ? `<span>${today ? 'heute bisher' : 'letzter Tag'} ${vnum(vs.last)} · Ø 20 T ${vnum(vs.avg20)}${vs.rvol != null ? ` · <i class="${vs.rvol >= 1.5 ? 'hi' : vs.rvol < .7 ? 'lo' : ''}">${num(vs.rvol, 1)}×</i>` : ''}</span>` : ''}</div>
       <ul>${I.out.map((o) => `<li class="${o.c}">${esc(o.t)}</li>`).join('')}</ul></div>`;
   }
 
@@ -828,6 +839,9 @@
     if (soon) { lvl = Math.max(0, lvl - 1); why2.push(dd === 0 ? 'Zahlen heute' : dd === 1 ? 'Zahlen morgen' : `Zahlen in ${dd} Tagen`); }
     if (e.few) { lvl = Math.max(0, lvl - 1); why2.push('wenig Daten'); }
     if (L && r.lt_view === 'spekulativ' && lvl > 0) { lvl -= 1; why2.push('spekulativ'); }
+    const vc = volCheck(r, L);
+    if (vc && vc.thin) { lvl = Math.max(0, lvl - 1); why2.push('wenig Volumen in der Zone'); }
+    if (vc && vc.strong) ok.push('Zone auf Volumen-Knoten');
     const size = ['kleiner', 'halber', 'normaler'][lvl];
     // 3. Wann? Die Zone IST der Einstieg (gestaffelte Kauforders) – nicht erst auf eine Bestätigung warten,
     //    denn die liegt meist schon nahe am Ziel (schlechtes Chance:Risiko). Die Bestätigungsmarke dient nur zum Stop-Nachziehen.
@@ -843,6 +857,7 @@
     else if (above && stale) when = `Zone ${num(z[0])}–${c(z[1])} bleibt der Nachkaufbereich – Kauforders erst, wenn ein neues Ziel feststeht.`;
     else if (above) when = `Kauforders in die Zone ${num(z[0])}–${c(z[1])} legen (${stag}; noch ${pct(gap).replace('−', '')} entfernt) – nicht hinterherkaufen.`;
     else when = `Kurs unter der Zone – erst zurück über ${c(z[0])} abwarten.`;
+    if (vc && vc.thin && z && !down) when += ' ⚠ Vorsicht: In der Zone wurde wenig gehandelt – der Kurs kann durchrutschen. Kleiner kaufen und den Stop nicht verschieben.';
     // 4. Halten? Absicherung und Ausstieg – wie lange, entscheidet jeder selbst über Stop/Ziel
     const hold = stale ? `Wer schon drin ist: Ziel ${num(tg[0])}–${c(tg[1])} fast erreicht – Teilgewinne sichern oder Stop nachziehen. Neue Käufe erst mit neuem Ziel.` : hard ? 'Kein neuer Einstieg – bestehende Position nach dem Plan unter „Was tun?“ behandeln.' : `Stop ${c(st)}${L ? ' (Wochenschluss)' : ''} · Ziel ${num(tg[0])}–${c(tg[1])}` + (conf && z && conf > z[1] ? ` · Schluss über ${c(conf)} → Stop auf Einstand ziehen` : '');
     // Fazit
@@ -851,8 +866,8 @@
     else if (stale) { col = 'a'; fz = 'Beobachten – Ziel fast erreicht, Plan braucht ein neues Ziel'; }
     else if (tight) { col = 'a'; fz = 'Beobachten – Stop zu eng, so nicht handeln'; }
     else if (knapp) { col = 'a'; fz = 'Beobachten – Setup lohnt sich historisch nur knapp'; }
-    else if (inZ && !brk) { col = 'g'; fz = `Kaufen in der Zone mit ${size} Position`; }
-    else { col = 'a'; fz = brk ? `Vormerken: Kauf erst beim Ausbruch über ${c(r.entry_low)}` : `Vormerken: Kauforder in die Zone mit ${size} Position`; }
+    else if (inZ && !brk) { col = 'g'; fz = `Kaufen in der Zone mit ${size} Position${vc && vc.thin ? ' – Vorsicht, wenig Volumen' : ''}`; }
+    else { col = 'a'; fz = brk ? `Vormerken: Kauf erst beim Ausbruch über ${c(r.entry_low)}` : `Vormerken: Kauforder in die Zone mit ${size} Position${vc && vc.thin ? ' – Vorsicht, wenig Volumen' : ''}`; }
     return {col, fz, a1: pass ? '✓ ' + ok.join(' · ') : '✗ ' + no.join(' · '), a2: `${['Kleine', 'Halbe', 'Normale'][lvl]} Position (Score ${S == null ? '—' : S}${why2.length ? ', ' + why2.join(', ') : ''})`, a3: when, a4: hold};
   }
   function decideHTML(r, lv) {
@@ -863,7 +878,7 @@
       <div class="dec-q"><b>Wie viel?</b><span>${esc(d.a2)}</span></div>
       <div class="dec-q"><b>Einstieg</b><span>${esc(d.a3)}</span></div>
       <div class="dec-q"><b>Halten</b><span>${esc(d.a4)}</span></div>
-      <small>Regel-Fazit aus Zone, Realitäts-Check und Score – keine Anlageberatung.</small></div>`;
+      <small>Regel-Fazit aus Zone, Volumen, Realitäts-Check und Score – keine Anlageberatung.</small></div>`;
   }
   function ltHTML(r) {
     if (r.lt_target_low == null) return '';
@@ -912,7 +927,7 @@
     const gr = new Set(P.piv.concat(P.hi || []).filter((p) => p.l).map((p) => deg2(p.l)).concat(P.path.filter((w) => w.l).map((w) => deg2(w.l))));
     const G = [['w x y sehr groß', 3], ['[ ] groß', 2], ['( ) mittel', 1], ['klein', 0]].filter((g) => gr.has(g[1]));
     return `<div class="lgd"><div class="legend">${G.map((g) => `<span style="--lc:${DEGC2[g[1]]}">Wellen ${g[0]}</span>`).join('')}${P.auto ? '<span style="--lc:#c9b8ff">noch keine Zählung</span>' : ''}
-      <span style="--lc:#3ddc5a">Hauptszenario ${P.prob} %</span><span style="--lc:#e8e8e8">gepunktet = Alternative ${P.alt ? P.alt.prob + ' %' : ''}</span><span style="--lc:#1a3a8f">${P.L ? 'Langfristiger Einstieg' : 'Einstiegszone'}</span><span style="--lc:#3ddc5a">grüne Linien = Marken nach oben · Ziel</span><span style="--lc:#ff3b3b">rote Linie = ${P.L ? 'Absicherung' : 'Stop'}</span><span style="--lc:#c147e9">E = Quartalszahlen</span>${!P.L && (PRICES[r.ticker] || {}).vp ? '<span style="--lc:#26a69a">Balken unten = Handelsvolumen</span><span style="--lc:#f5b041">Profil = Volumen je Kurs · POC = meistgehandelter Kurs</span>' : ''}</div>
+      <span style="--lc:#3ddc5a">Hauptszenario ${P.prob} %</span><span style="--lc:#e8e8e8">gepunktet = Alternative ${P.alt ? P.alt.prob + ' %' : ''}</span><span style="--lc:#1a3a8f">${P.L ? 'Langfristiger Einstieg' : 'Einstiegszone'}</span><span style="--lc:#3ddc5a">grüne Linien = Marken nach oben · Ziel</span><span style="--lc:#ff3b3b">rote Linie = ${P.L ? 'Absicherung' : 'Stop'}</span><span style="--lc:#c147e9">E = Quartalszahlen</span>${vpOf(r, P.L) ? '<span style="--lc:#26a69a">Balken unten = Handelsvolumen</span><span style="--lc:#f5b041">Profil = Volumen je Kurs · POC = meistgehandelter Kurs</span>' : ''}</div>
       <p class="ew-note">Zeitpunkte aus der Länge der bisherigen Wellen geschätzt${P.e.path ? '' : ' (automatisch)'} – keine festen Termine.${P.probEst ? ` Wahrscheinlichkeit geschätzt (noch nicht von der Abendanalyse festgelegt)${P.why.length ? ': ' + esc(P.why.join(', ')) : ''}.` : ''}</p></div>`;
   }
   // Vollbild für den Wellen-Chart (dreh das Handy quer für mehr Platz)
@@ -943,7 +958,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && FS) fsClose(); });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && FS && innerWidth < 900) fsClose(); });
   function ensure(h) {
-    if (h === 'lang' && !WEEKLY) return load('weekly').then((w) => { WEEKLY = (w && w.stocks) || {}; return true; }).catch(() => { WEEKLY = {}; return true; });
+    if (h === 'lang' && !WEEKLY) return load('weekly').then((w) => { WEEKLY = (w && w.stocks) || {}; WVOL = (w && w.vol) || {}; WVP = (w && w.vp) || {}; return true; }).catch(() => { WEEKLY = {}; return true; });
     if (h === 'kurz' && !DAILY) return load('daily').then((w) => { DAILY = (w && w.stocks) || {}; return true; }).catch(() => { DAILY = {}; return true; });
     return Promise.resolve(false);
   }
@@ -980,6 +995,7 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
       <div class="chart"><button class="fs-btn" data-fs="lang" aria-label="Vollbild">⛶ Vollbild</button>${ewChart(r, 'lang', deskSz())}
         ${legend(r, 'lang')}</div>
       ${decideHTML(r, 'lang')}
+      ${volHTML(r, 'lang')}
       ${ltHTML(r)}
       <p class="foot">Technisches Szenario auf Wochenbasis, keine Anlageberatung.</p></div>
 ` : `      <div class="dpane" data-pane="ov">
@@ -999,7 +1015,7 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
         <div><small>Kurzes Ziel (Swing)</small><b class="up">${num(r.target_low)}–${money(r.target_high, r)}</b></div>
         <div><small>Chance : Risiko</small><b style="color:${k == null ? 'inherit' : k >= 2 ? 'var(--up)' : 'var(--warn)'}">${k == null ? '—' : '1 : ' + num(k, 1)}</b></div>
       </div>
-      ${volHTML(r)}
+      ${volHTML(r, 'kurz')}
       ${planMem(r, 'kurz')}${realityHTML(r, 'kurz')}
       <div class="when">${r.entry_eta_text && r.status !== 'zone' && r.status !== 'trend' ? `<span>${esc(r.entry_eta_text)}</span>` : ''}${r.horizon_text ? `<span>${esc(r.horizon_text)}</span>` : ''}${r.next_event ? `<span>${esc(r.next_event)}${r.next_event_date ? ' · ' + dShort(r.next_event_date) : ''}</span>` : ''}</div>
       <details class="more"><summary>Wellenanalyse</summary>
@@ -1320,6 +1336,11 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
       add('tech', E.ev_r > .2 ? 10 : E.ev_r < 0 ? -12 : 0, E.ev_r > .2 ? 'Setup historisch tragfähig (EV ' + evTxt(E.ev_r) + ')' : E.ev_r < 0 ? 'Setup historisch im Minus (EV ' + evTxt(E.ev_r) + ')' : '');
       if (noisy(E)) add('tech', -6, 'Stop liegt im Rauschen (kleiner als eine normale Schwankung)');
     }
+    // Volumen: liegt die Zone auf viel oder wenig Handel? Kauf- oder Verkaufsdruck?
+    const vc = volCheck(r, HOR === 'lang');
+    if (vc) add('tech', vc.strong ? 8 : vc.thin ? -10 : 0, vc.strong ? 'Zone liegt auf einem Volumen-Knoten (stützt)' : vc.thin ? 'Wenig Volumen in der Zone – Kurs kann durchrutschen' : '');
+    const vs0 = (PRICES[r.ticker] || {}).vstat;
+    if (vs0 && vs0.ud20 != null) add('tech', vs0.ud20 >= 1.25 ? 5 : vs0.ud20 <= .8 ? -5 : 0, vs0.ud20 >= 1.25 ? 'Kaufdruck im Volumen (20 Tage)' : vs0.ud20 <= .8 ? 'Verkaufsdruck im Volumen (20 Tage)' : '');
     // Fundament
     if (has(f.revenueGrowth)) add('fund', f.revenueGrowth > .15 ? 15 : f.revenueGrowth > .05 ? 5 : f.revenueGrowth < 0 ? -15 : 0, f.revenueGrowth > .15 ? 'Umsatz wächst stark (' + pc(f.revenueGrowth, 0) + ')' : f.revenueGrowth < 0 ? 'Umsatz schrumpft (' + pc(f.revenueGrowth, 0) + ')' : '');
     if (has(f.earningsGrowth)) add('fund', f.earningsGrowth > .15 ? 10 : f.earningsGrowth < 0 ? -10 : 0, f.earningsGrowth > .15 ? 'Gewinn wächst (' + pc(f.earningsGrowth, 0) + ')' : f.earningsGrowth < 0 ? 'Gewinn rückläufig (' + pc(f.earningsGrowth, 0) + ')' : '');
@@ -1658,7 +1679,7 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
       const nh = alerts.filter((a) => a.level === 'hoch').length;
       if (nh) { const b = $('#hotBadge'); b.hidden = false; b.textContent = nh + ' dringend'; b.style.cursor = 'pointer'; b.onclick = () => { location.hash = 'ausblick'; }; }
       document.body.dataset.hor = HOR; document.querySelectorAll('.hor button[data-h]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.h === HOR))); $('#horNote').textContent = HORTXT[HOR];
-      if (HOR === 'lang') { try { WEEKLY = ((await load('weekly')) || {}).stocks || {}; } catch (e) { WEEKLY = {}; } }
+      if (HOR === 'lang') { try { const w = (await load('weekly')) || {}; WEEKLY = w.stocks || {}; WVOL = w.vol || {}; WVP = w.vp || {}; } catch (e) { WEEKLY = {}; } }
       wireFilters(); renderHello(); renderList(); renderNews(news); renderAusblick(run, alerts, events); loadWishes();
       renderCockpit(events); renderAnalyse(); renderChancen();
       setTimeout(() => popups(alerts, watch), 700);

@@ -50,6 +50,10 @@ von `lo` bis `hi`, `poc` = meistgehandelter Kurs, `val`/`vah` = Value Area mit 7
   Zwischenziele bzw. Widerstand; Kurs über VAH = Ausbruch, VAH wird Unterstützung.
 - **Volumen bestätigt Bewegungen:** Ausbruch über die Bestätigungsmarke mit rvol ≥ 1,5 zählt mehr als ohne; eine echte Welle 3 hat
   meist das höchste Volumen, Welle 5 oft weniger (Divergenz = Warnzeichen). ud20 > 1,25 = Akkumulation, < 0,8 = Distribution.
+- **Auch langfristig:** data/weekly.json hat `vol` (Wochenvolumen) und `vp` (Volumenprofil 5 Jahre). Langfrist-Kaufzone
+  (lt_entry_*) und lt_stop genauso an Volumen-Knoten ausrichten; check.py meldet dünne Langfrist-Zonen.
+- Die Website rechnet das Volumen in Score, Fazit („Heute kaufbar“, Positionsgröße) und Liste ein: Zone auf dünnem Volumen = Hinweis
+  „⚠ wenig Volumen“, kleinere Position. Liegt eine Zone trotzdem bewusst dort (z. B. Fibonacci + Wellenziel), in plan begründen.
 - Kurz in wave_primary bzw. plan erwähnen, wenn das Volumen die Zählung stützt oder ihr widerspricht. Keine eigenen Volumenzahlen aus
   dem Web übernehmen – nur prices.json.
 
