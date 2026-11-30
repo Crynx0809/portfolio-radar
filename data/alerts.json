@@ -1,30 +1,51 @@
 [
  {
-  "id": "a_20261127_2245_ftnt",
-  "at": "2026-11-27T22:45:00+01:00",
+  "id": "a_20261130_2245_mrvl",
+  "at": "2026-11-30T22:45:00+01:00",
+  "ticker": "MRVL",
+  "level": "mittel",
+  "text": "Marvell legt am 1.12. nach US-Börsenschluss Q3-Zahlen vor (nicht am 3.12. wie bisher angenommen) – erste Zahlen seit dem Lumentum-Deal. Kurs 144,9 $; Stop 119 $ per Schluss, Ziel 170–180 $, über 155 $ Stop auf Einstand. Sprünge von ±10 % sind üblich; Coherent bewegt sich oft mit."
+ },
+ {
+  "id": "a_20261130_2245_crwd",
+  "at": "2026-11-30T22:45:00+01:00",
+  "ticker": "CRWD",
+  "level": "mittel",
+  "text": "CrowdStrike +8,3 % auf 235,2 $ vor den Q3-Zahlen am 1.12. abends – Bestätigungsmarke 245 $ nah. Über der Zone 200–212 $ nicht hinterherkaufen. Zscaler (+8,8 %) folgt wegen der Übernahme dem CRWD-Kurs."
+ },
+ {
+  "id": "a_20261130_2245_googl",
+  "at": "2026-11-30T22:45:00+01:00",
+  "ticker": "GOOGL",
+  "level": "mittel",
+  "text": "Alphabet +7,3 % auf 295,2 $ – Stop 262 $ jetzt 11 % entfernt, Bestätigungsmarke 301 $ nah. Status „boden“ (über der Zone 271–280 $): nicht hinterherkaufen; Schluss über 301 $ → Stop auf Einstand."
+ },
+ {
+  "id": "a_20261130_2245_cohr",
+  "at": "2026-11-30T22:45:00+01:00",
+  "ticker": "COHR",
+  "level": "mittel",
+  "text": "Coherent +8,4 % auf 242,6 $ – altes Ziel 240–265 $ erreicht. Wer in der Zone 162–175 $ kaufte: Teilgewinne 246–265 $, Rest mit Stop auf Einstand. Neues Ziel für Käufe in der Zone: Welle 3 bei 290–320 $."
+ },
+ {
+  "id": "a_20261130_2245_ftnt",
+  "at": "2026-11-30T22:45:00+01:00",
   "ticker": "FTNT",
-  "level": "hoch",
-  "text": "Fortinet schließt bei 139,5 $ knapp über der Bestätigungsmarke 139,4 $ – Welle 4 vermutlich bei 120,5 $ beendet. Plan: Stop auf Einstand ziehen (mindestens unter 124 $), halten, Ziel 160–180 $. Der Ausbruch ist sehr knapp: Schluss unter 132 $ würde ihn wieder in Frage stellen."
+  "level": "mittel",
+  "text": "Fortinet bestätigt den Ausbruch: zweiter Schluss über 139,4 $ (144,4 $, +3,5 %). Stop auf Einstand (mindestens unter 124 $), Ziel 160–180 $."
  },
  {
-  "id": "a_20261127_2245_novo",
-  "at": "2026-11-27T22:45:00+01:00",
+  "id": "a_20261130_2245_novo",
+  "at": "2026-11-30T22:45:00+01:00",
   "ticker": "NOVO-B",
-  "level": "hoch",
-  "text": "Novo Nordisk schließt bei 37,64 € über der Bestätigungsmarke 37,5 €. Plan: Stop auf Einstand ziehen (mindestens unter 34,8 €), halten, Ziel 40–42 €."
+  "level": "mittel",
+  "text": "Novo Nordisk schließt mit 37,35 € wieder knapp unter der Bestätigung 37,5 € – der Ausbruch vom Freitag ist nicht bestätigt. Stop mindestens unter 34,8 €, Ziel 40–42 €."
  },
  {
-  "id": "a_20261127_2245_depot",
-  "at": "2026-11-27T22:45:00+01:00",
-  "ticker": "Depot",
+  "id": "a_20261130_2245_zone",
+  "at": "2026-11-30T22:45:00+01:00",
+  "ticker": "Markt",
   "level": "mittel",
-  "text": "Wochenschluss mit Erholung: AMD 424,5 $ (+4,6 %, Stop 365 $ jetzt 14 % entfernt), Marvell 140,5 $ (+7,3 %) über der Zone 128–136 $ – Zahlen am 3.12., Amazon 254,1 $ in der Zone. Alphabet 275,0 $ bleibt am knappsten (5 % über dem Stop 262 $). Alle Stops intakt."
- },
- {
-  "id": "a_20261127_2245_watch",
-  "at": "2026-11-27T22:45:00+01:00",
-  "ticker": "Watchlist",
-  "level": "mittel",
-  "text": "Neue Pläne nach Boden-Signalen: Caterpillar, MercadoLibre, Meta, Robinhood, Cameco, Alibaba und Rocket Lab haben ihre Marken überschritten, ohne die alten tiefen Zonen zu erreichen – jetzt „boden“ mit neuen Rücksetzer-Zonen knapp unter dem Kurs (z. B. Meta 598–612 $, Stop 565 $, Ziel 695–720 $). Nike: Zone 32,5–33,8 $ am 20.11. getroffen, seitdem +13 %. Micron und TSMC in ihren Zonen, Exxon an der Unterkante 160 $."
+  "text": "In der Einstiegszone: Bank of America (48,6 $), Exxon (161,5 $), Siemens Energy (121,4 €), ServiceNow (90,7 $), Zoetis (81,4 $), Nvidia (152,6 $), Xiaomi (26,7 HK$). Über ihre Zonen gelaufen (nicht hinterherkaufen): Alphabet, GE Vernova, Applied Digital, Hims & Hers, Celanese."
  }
 ]

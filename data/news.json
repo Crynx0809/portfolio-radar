@@ -1,13 +1,43 @@
 [
  {
-  "id": "n_20261130_1745_rally",
+  "id": "n_20261130_2245_close",
   "date": "2026-11-30",
   "ticker": "Markt",
   "impact": "hoch",
   "direction": "positiv",
-  "headline": "Chip-, KI- und Cybersecurity-Werte ziehen an, Nvidia bleibt zurück – Alphabet +5 %, Zscaler +8 %, Micron +6,5 %",
-  "summary": "Am Nachmittag (17:48 Uhr) Nasdaq leicht im Plus. Stark: Coherent +8,5 %, Zscaler +8,1 %, CrowdStrike +7,6 %, Applied Digital +7,1 %, Micron +6,5 %, Rocket Lab +5,8 %, Alphabet +5,3 %, GE Vernova +4,6 %. Nvidia −0,4 % (Morgan Stanley macht Broadcom zum Top-Chipwert; CEO Huang diese Woche vor dem Kongress). Cybersecurity profitiert laut Berichten von der Debatte um KI-Agenten-Sicherheit. Fed-Zinserhöhung am 9.12. gilt als fast sicher. Kursangaben vorläufig (Intraday).",
-  "url": "https://www.newsbeep.com/us/934505/"
+  "headline": "KI- und Chipwerte tragen den Monatsschluss: Nasdaq 100 +1,3 %, S&P 500 +0,6 %, Halbleiter +2,1 % – DAX −0,3 %",
+  "summary": "Schlusskurse 30.11.: Nasdaq 100 +1,3 %, S&P 500 +0,6 %, Halbleiter-ETF +2,1 %, VIX −7,8 % auf 22,0. Stärkste Werte der Liste: Zscaler +8,8 %, Coherent +8,4 %, CrowdStrike +8,3 %, Alphabet +7,3 %, Applied Digital +6,9 %, Micron +6,7 %, Rocket Lab +6,7 %, Moderna +6,6 %, GE Vernova +5,6 %. Schwächer: Xiaomi −3,9 %, Adobe −3,6 %, Ferrari −2,8 %, Nike −2,8 %, Walmart −2,3 %. Ölpreis im November rund −20 % (OPEC+ ohne Einigung für 2027). Für den November bleibt trotz der starken Woche ein Minus (Nasdaq 100 ca. −8 %). Diese Woche: Marvell und CrowdStrike (1.12. abends), US-Arbeitsmarktbericht (4.12.).",
+  "url": "https://www.zacks.com/stock/news/3036955/stock-market-news-for-nov-30-2026"
+ },
+ {
+  "id": "n_20261130_2245_googl",
+  "date": "2026-11-30",
+  "ticker": "GOOGL",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Alphabet +7,3 % auf 295 $ – bester Tag seit Juli",
+  "summary": "Elon Musk sagte, Google wolle mehr Rechenleistung von SpaceX beziehen; Jefferies sieht Google mit „Gemini Neon“ an der KI-Spitze. Die Aktie hat sich vom Tief 264 $ (20.11.) deutlich gelöst, Stop 262 $ jetzt 11 % entfernt; Bestätigungsmarke 301 $ in Reichweite.",
+  "url": "https://www.gurufocus.com/news/9230403/alphabet-googl-jumps-56-as-jefferies-says-gemini-neon-puts-google-at-ai-front"
+ },
+ {
+  "id": "n_20261130_2245_cyber",
+  "date": "2026-11-30",
+  "ticker": "CRWD",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Cybersecurity-Rally: CrowdStrike +8,3 %, Zscaler +8,8 %, Fortinet +3,5 %",
+  "summary": "Sicherheitswerte breit gefragt, laut Berichten u. a. wegen der Debatte um die Sicherheit von KI-Agenten (Auslöser nicht eindeutig bestätigt). Zscaler folgt wegen der Übernahme (1,135 CRWD-Aktien je ZS) dem CrowdStrike-Kurs. CrowdStrike legt am 1.12. nach US-Börsenschluss Q3-Zahlen vor; Fortinet bestätigt mit dem zweiten Schluss über 139,4 $ den Ausbruch.",
+  "url": "https://www.cnbc.com/investingclub/2026/11/30/whats-behind-the-surge-in-cybersecurity-stocks-plus-chip-names-extend-their-rebound.html"
+ },
+ {
+  "id": "n_20261130_2245_mrna",
+  "date": "2026-11-30",
+  "ticker": "MRNA",
+  "impact": "mittel",
+  "direction": "positiv",
+  "headline": "Moderna +6,6 % – Start einer Ebola-Impfstoffstudie in Uganda",
+  "summary": "Moderna hat eine Studie mit einem mRNA-Ebola-Impfstoff in Uganda begonnen. Kurs 243,8 $, Bestätigungsmarke 254,5 $ nah, Zone 180–200 $ weit darunter.",
+  "url": "https://www.gurufocus.com/news/9230408/moderna-mrna-starts-ebola-vaccine-trial-in-uganda-as-shares-rise-2"
  },
  {
   "id": "n_20261127_2245_close",
@@ -248,55 +278,5 @@
   "headline": "AMD vorbörslich erneut ca. −7 % – zwei Tage zusammen rund −14 %",
   "summary": "Nach dem Short-Bericht von Hunterbrook (China-Bezug) und −7,7 % am Donnerstag fällt AMD vor Börsenstart um weitere ~7 %. Damit läge die Aktie zur Eröffnung etwa in der Zukaufzone 450–472 $; Stop 398 $ ist weit entfernt. Marvell, Broadcom und Micron vorbörslich je ca. −3,5 bis −5,5 %.",
   "url": "https://247wallst.com/investing/2026/11/20/amd-stock-drops-another-7-0-before-the-bell-and-taiwan-semiconductor-slides-4-2-as-nasdaq-futures-fall-1-6-after-asias-chip-selloff/"
- },
- {
-  "id": "2026-11-19-markt-wende",
-  "date": "2026-11-19",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Wende nach dem Anthropic-Debüt: Dow −2,2 %, Nasdaq −2,25 %, S&P 500 ca. −2 % – Chipwerte geben Gewinne ab",
-  "summary": "Anthropic (ANT) eröffnete rund 34 % über dem Ausgabepreis 83 $ und schloss +17 %. Der Gesamtmarkt drehte nach einem festen Start auf Tagestief; Chip- und KI-Werte gaben ihre Gewinne ab. S&P 500 und Nasdaq 100 liegen jetzt unter der 200-Tage-Linie. Im Depot: AMD −7,7 %, Marvell −4,9 %, Amazon −3,9 %, SAP −3,6 %, Alphabet −3,5 %.",
-  "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-november-19-dow-sp-500-nasdaq-anthropic-ipo-live-141306032.html"
- },
- {
-  "id": "2026-11-19-baba-stop",
-  "date": "2026-11-19",
-  "ticker": "BABA",
-  "impact": "mittel",
-  "direction": "negativ",
-  "headline": "Alibaba trotz Cloud-Wachstum (+53 %) im Minus: Schluss 83,3 $ (−1,3 %) unter dem Stop 84 $",
-  "summary": "Nach den Q2-Zahlen zunächst ca. +4 % vorbörslich (Hoch 88,2 $), dann Abverkauf mit dem Markt. Neuer Plan erst in 74–78 $.",
-  "url": ""
- },
- {
-  "id": "2026-11-19-amd-hunterbrook",
-  "date": "2026-11-19",
-  "ticker": "AMD",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "AMD schließt −7,7 % bei 489,2 $ (Tief 470,6 $): Leerverkäufer Hunterbrook wettet gegen die Aktie (China-Bezug)",
-  "summary": "Hunterbrook Capital hat eine Short-Position offengelegt und verweist auf China-Verbindungen und Risiken durch Exportkontrollen. AMD drehte von +4 % vorbörslich auf −7,7 % zum Schluss. Für Lenns Position: Stop 398 $ weit entfernt, Zukaufzone 450–472 $ unverändert.",
-  "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-november-19-dow-sp-500-nasdaq-anthropic-ipo-live-141306032.html"
- },
- {
-  "id": "2026-11-19-krankenversicherer-audits",
-  "date": "2026-11-19",
-  "ticker": "MOH",
-  "impact": "mittel",
-  "direction": "negativ",
-  "headline": "Krankenversicherer weiter unter Druck: Pläne für mehr Medicare-Advantage-Prüfungen – Molina −3,8 %, UnitedHealth bis −5 %",
-  "summary": "Ein Vorschlag der US-Regierung, Medicare-Advantage-Abrechnungen stärker zu prüfen, und neue Rufe nach „Medicare for All“ belasten die Branche erneut. UnitedHealth steuert auf rund −18 % in fünf Tagen zu; Molina fällt weiter unter den Stop.",
-  "url": "https://www.marketscreener.com/news/anthropic-s-ipo-revives-ai-sentiment-as-healthcare-stocks-tumble-ce785ed2dd8af725"
- },
- {
-  "id": "2026-11-19-anthropic-ipo",
-  "date": "2026-11-19",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Anthropic-Börsengang zu 83 $ je Aktie (über der Spanne 70–78 $) – Nasdaq-100-Futures ca. +2 %, Alphabet vorbörslich ca. +4 %",
-  "summary": "Größter Börsengang bisher: rund 81 Mrd. $ Emissionsvolumen, Bewertung ca. 1,5 Bio. $, Handelsstart heute an der Nasdaq (Kürzel ANT). Alphabet und Amazon sind große Anteilseigner und steigen vorbörslich ca. 3–4 % bzw. 2–3 %; Chipwerte (AMD, Marvell, Micron) ebenfalls deutlich fester. Vorbörsliche Kurse, Eröffnung abwarten.",
-  "url": "https://blockonomi.com/todays-market-movers-anthropic-ipo-pricing-lifts-alphabet-amazon-and-ai-stocks-before-the-bell/"
  }
 ]

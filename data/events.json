@@ -1,21 +1,15 @@
 [
  {
-  "id": "e_opec_20261129",
-  "date": "2026-11-29",
-  "ticker": "Markt",
-  "event": "OPEC+-Treffen (Ölpreis wichtig für Exxon)"
- },
- {
   "id": "e_crwd_20261201",
   "date": "2026-12-01",
   "ticker": "CRWD",
-  "event": "Q3-Zahlen (Anfang Dez., unbestätigt)"
+  "event": "Q3-Zahlen (1.12. nach US-Börsenschluss, Telefonkonferenz 23 Uhr MEZ)"
  },
  {
   "id": "e_mrvl_20261203",
-  "date": "2026-12-03",
+  "date": "2026-12-01",
   "ticker": "MRVL",
-  "event": "Q3-Zahlen (Anfang Dez., unbestätigt)"
+  "event": "Q3-Zahlen (1.12. nach US-Börsenschluss, Telefonkonferenz 22:30 Uhr MEZ)"
  },
  {
   "id": "e_jobs_20261204",
