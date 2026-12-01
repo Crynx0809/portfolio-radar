@@ -1,5 +1,19 @@
 [
  {
+  "id": "a_20261201_1745_trigger",
+  "at": "2026-12-01T17:50:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Über der Bestätigungsmarke (Kurse 17:46 Uhr, Schluss abwarten): Meta 650,5 $ (Marke 648,5 $), Rocket Lab 57,6 $ (55,1 $), Coherent 262,9 $ (246 $), Vistra 130,2 $ (128 $). Robinhood 74,75 $ knapp unter 75,5 $. Bei Schluss darüber: Plan bestätigt, Stop auf Einstand – nicht hinterherkaufen."
+ },
+ {
+  "id": "a_20261201_1745_zone",
+  "at": "2026-12-01T17:50:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (17:46 Uhr): Amazon 256,4 $ (Zone 248–258 $, Stop 228 $), Airbus 190,7 € (Zone 186–192 €, Stop 178 €), Nike 35,66 $ (Zone 35–36 $, Stop 32,4 $). AMD dagegen +7,3 % auf 459 $ – weit über der Zone 380–400 $, Bestätigungsmarke 478 $."
+ },
+ {
   "id": "a_20261201_1415_hood",
   "at": "2026-12-01T14:20:00+01:00",
   "ticker": "HOOD",
