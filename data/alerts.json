@@ -1,5 +1,19 @@
 [
  {
+  "id": "a_20261201_1415_hood",
+  "at": "2026-12-01T14:20:00+01:00",
+  "ticker": "HOOD",
+  "level": "mittel",
+  "text": "Robinhood vorbörslich fast +8 % (Bericht über Wochenend-Handel) – Richtung Bestätigungsmarke 75,5 $. Ein Schluss darüber bestätigt den Plan; ein Einstieg in der Zone 62–64,5 $ ist damit vorerst außer Reichweite – nicht hinterherkaufen."
+ },
+ {
+  "id": "a_20261201_1415_zone",
+  "at": "2026-12-01T14:20:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (Kurse 14:17 Uhr): SAP 189,3 € (Zone 185–190 €, Stop 178 €), Xiaomi 25,66 HK$ (−4,0 %, unteres Ende der Zone 25,5–26,8 HK$, Stop 24,4 HK$ – genau beobachten), Siemens Energy 126,5 € (+4,2 %, jetzt über der Zone 118–123 €)."
+ },
+ {
   "id": "a_20261130_2245_mrvl",
   "at": "2026-11-30T22:45:00+01:00",
   "ticker": "MRVL",
