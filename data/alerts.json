@@ -1,17 +1,31 @@
 [
  {
-  "id": "a_20261201_1745_trigger",
-  "at": "2026-12-01T17:50:00+01:00",
+  "id": "a_20261201_2245_trigger",
+  "at": "2026-12-01T22:45:00+01:00",
   "ticker": "Markt",
   "level": "mittel",
-  "text": "Über der Bestätigungsmarke (Kurse 17:46 Uhr, Schluss abwarten): Meta 650,5 $ (Marke 648,5 $), Rocket Lab 57,6 $ (55,1 $), Coherent 262,9 $ (246 $), Vistra 130,2 $ (128 $). Robinhood 74,75 $ knapp unter 75,5 $. Bei Schluss darüber: Plan bestätigt, Stop auf Einstand – nicht hinterherkaufen."
+  "text": "Per Schluss über der Bestätigungsmarke: Coherent 265,9 $ (246 $), Vistra 131,0 $ (128 $), Cameco 66,53 $ (66,1 $), Rocket Lab 58,2 $ (55,1 $). Wer in der Zone kaufte: Stop auf Einstand. Knapp darunter geschlossen: Meta 648,0 $ (648,5 $), Alphabet 300,0 $ (301 $), Robinhood 73,8 $ (75,5 $). Nicht hinterherkaufen."
  },
  {
-  "id": "a_20261201_1745_zone",
-  "at": "2026-12-01T17:50:00+01:00",
+  "id": "a_20261201_2245_ziel",
+  "at": "2026-12-01T22:45:00+01:00",
   "ticker": "Markt",
   "level": "mittel",
-  "text": "In der Einstiegszone (17:46 Uhr): Amazon 256,4 $ (Zone 248–258 $, Stop 228 $), Airbus 190,7 € (Zone 186–192 €, Stop 178 €), Nike 35,66 $ (Zone 35–36 $, Stop 32,4 $). AMD dagegen +7,3 % auf 459 $ – weit über der Zone 380–400 $, Bestätigungsmarke 478 $."
+  "text": "Ziel erreicht bzw. nah: Rocket Lab 58,2 $ im Ziel 58–62 $ (Teilgewinne; neues Ziel für Käufe in 46–48 $: 66–70 $), Caterpillar 590 $ nahe 600–620 $ (neues Ziel 680–720 $), Robinhood 73,8 $ nahe 76–80 $ (neues Ziel 84–88 $)."
+ },
+ {
+  "id": "a_20261201_2245_zone",
+  "at": "2026-12-01T22:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (Schluss): Intuitive Surgical 416,5 $ (400–420 $, Stop 385 $), Airbus 190,4 € (186–192 €, Stop 178 €), Nike 35,36 $ (35–36 $, Stop 32,4 $), SAP 189,8 €, Exxon 162,1 $, Bank of America 48,7 $, ServiceNow 90,6 $, Zoetis 79,0 $. Xiaomi 25,66 HK$ am unteren Zonenrand – Stop 24,4 HK$ genau beobachten."
+ },
+ {
+  "id": "a_20261201_2245_mrvl",
+  "at": "2026-12-01T22:45:00+01:00",
+  "ticker": "MRVL",
+  "level": "mittel",
+  "text": "Marvell-Zahlen: Rekordumsatz 3,155 Mrd. $, Q4-Prognose 3,9 Mrd. $ über der Schätzung; Aktie nachbörslich leicht schwächer. Schluss 153,7 $ knapp unter 155 $ – über 155 $ Stop auf Einstand, Stop 119 $, Ziel 170–180 $."
  },
  {
   "id": "a_20261201_1415_hood",
@@ -26,20 +40,6 @@
   "ticker": "Markt",
   "level": "mittel",
   "text": "In der Einstiegszone (Kurse 14:17 Uhr): SAP 189,3 € (Zone 185–190 €, Stop 178 €), Xiaomi 25,66 HK$ (−4,0 %, unteres Ende der Zone 25,5–26,8 HK$, Stop 24,4 HK$ – genau beobachten), Siemens Energy 126,5 € (+4,2 %, jetzt über der Zone 118–123 €)."
- },
- {
-  "id": "a_20261130_2245_mrvl",
-  "at": "2026-11-30T22:45:00+01:00",
-  "ticker": "MRVL",
-  "level": "mittel",
-  "text": "Marvell legt am 1.12. nach US-Börsenschluss Q3-Zahlen vor (nicht am 3.12. wie bisher angenommen) – erste Zahlen seit dem Lumentum-Deal. Kurs 144,9 $; Stop 119 $ per Schluss, Ziel 170–180 $, über 155 $ Stop auf Einstand. Sprünge von ±10 % sind üblich; Coherent bewegt sich oft mit."
- },
- {
-  "id": "a_20261130_2245_crwd",
-  "at": "2026-11-30T22:45:00+01:00",
-  "ticker": "CRWD",
-  "level": "mittel",
-  "text": "CrowdStrike +8,3 % auf 235,2 $ vor den Q3-Zahlen am 1.12. abends – Bestätigungsmarke 245 $ nah. Über der Zone 200–212 $ nicht hinterherkaufen. Zscaler (+8,8 %) folgt wegen der Übernahme dem CRWD-Kurs."
  },
  {
   "id": "a_20261130_2245_googl",

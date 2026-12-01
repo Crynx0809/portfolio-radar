@@ -1,17 +1,5 @@
 [
  {
-  "id": "e_crwd_20261201",
-  "date": "2026-12-01",
-  "ticker": "CRWD",
-  "event": "Q3-Zahlen (1.12. nach US-Börsenschluss, Telefonkonferenz 23 Uhr MEZ)"
- },
- {
-  "id": "e_mrvl_20261203",
-  "date": "2026-12-01",
-  "ticker": "MRVL",
-  "event": "Q3-Zahlen (1.12. nach US-Börsenschluss, Telefonkonferenz 22:30 Uhr MEZ)"
- },
- {
   "id": "e_jobs_20261204",
   "date": "2026-12-04",
   "ticker": "Markt",
