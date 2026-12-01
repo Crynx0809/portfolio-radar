@@ -5884,14 +5884,9 @@
   "stop": 96,
   "invalidation": 88.68,
   "trigger": 121.7,
-  "target_low": 120,
-  "target_high": 128,
+  "target_low": 128,
+  "target_high": 138,
   "waves": [
-   {
-    "d": "2026-05-28",
-    "p": 92.35,
-    "l": "1"
-   },
    {
     "d": "2026-06-30",
     "p": 76.83,
@@ -5906,18 +5901,28 @@
     "d": "2026-10-01",
     "p": 88.68,
     "l": "4"
+   },
+   {
+    "d": "2026-11-09",
+    "p": 115.29,
+    "l": "i"
+   },
+   {
+    "d": "2026-11-20",
+    "p": 99.22,
+    "l": "ii"
    }
   ],
-  "wave_primary": "Fünf Wellen aufwärts vom Tief 66,22 $ (2.4.): 1 bis 92,35 $, 2 bis 76,83 $, 3 bis 108,38 $ (27.8.), 4 bis 88,68 $ (1.10.). Welle 5 läuft (heute 113,5 $) und erreicht ihr Mindestziel (~115 $). Danach Rücksetzer in 100–104 $ als Einstieg; Ziel danach 120–128 $.",
+  "wave_primary": "Fünf Wellen aufwärts vom Tief 66,22 $ (2.4.): 1 bis 92,35 $ (28.5.), 2 bis 76,83 $ (30.6.), 3 bis 108,38 $ (27.8.), 4 bis 88,68 $ (1.10.). Welle 5 dehnt sich: i bis 115,29 $ (9.11.), ii bis 99,22 $ (20.11., genau in der Zone), jetzt iii mit neuem Hoch 117,36 $. Volumen stützt das (rvol 1,35, ud20 1,85 = Akkumulation). Ziel der Welle 5: 128–138 $ (1,618 × Welle 1 ab 88,68 $ ≈ 131 $).",
   "wave_alt": "Welle 5 dehnt sich aus: Schluss über 121,70 $ (Februar-Hoch) → direkt 125–135 $ ohne Rücksetzer.",
-  "plan": "Kosmetik-Konzern im Umbau (Kostensenkung, Erholung in Asien). Klarer Aufwärtstrend – aber nicht nach +70 % hinterherkaufen. Hinweis 1.12.: Die Zone 100–104 $ wurde am 20.11. getroffen (Tief 99,2 $, Stop 96 $ hielt); Käufe von dort zielen weiter auf 120–128 $ – Teilgewinne ab 120 $.",
-  "news_brief": "Starke Erholung seit März (66 → 113 $); heute +6,5 % auf den höchsten Stand seit Februar.",
+  "plan": "Kosmetik-Konzern im Umbau (Kostensenkung, Erholung in Asien). Klarer Aufwärtstrend – aber nicht nach +75 % hinterherkaufen. Die Zone 100–104 $ wurde am 20.11. getroffen (Tief 99,22 $, Stop 96 $ hielt); der Anstieg von dort nähert sich dem alten Ziel 120–128 $. Neues Ziel für Käufe in der Zone: 128–138 $ (Welle 5). Zone liegt knapp unter dem Value-Area-Hoch (106 $) des Volumenprofils.",
+  "news_brief": "Starke Erholung seit März (66 → 117 $); am 1.12. +1,3 % auf den höchsten Stand seit Februar.",
   "next_event": "Q2-Zahlen",
   "next_event_date": "2027-02-03",
-  "action": "Nach +4,2 % auf 108,1 $ über der Zone 100–104 $ – nicht hinterherkaufen. Kauf gestaffelt in 100–104 $, Stop 96 $, Ziel 120–128 $; über 121,7 $ Stop auf Einstand.",
-  "if_up": "Schluss über 121,70 $ → Ausbruch, Ziel 125–135 $.",
+  "action": "Kurs 116,5 $ deutlich über der Zone 100–104 $ – nicht hinterherkaufen. Kauf nur gestaffelt in 100–104 $, Stop 96 $, Ziel 128–138 $; über 121,7 $ Stop auf Einstand.",
+  "if_up": "Schluss über 121,70 $ (Februar-Hoch) → Welle 5 bestätigt, Ziel 128–138 $; wer am 20.11. in der Zone kaufte: Teilgewinne ab 120–128 $.",
   "if_wait": "104–121,7 $: halten bzw. nicht hinterherkaufen.",
-  "if_down": "Schluss unter 96 $ → Trend geschwächt; unter 88,68 $ ist die Zählung falsch.",
+  "if_down": "Rücksetzer in 100–104 $ (Value-Area-Hoch 106 $ darüber) = Kaufzone; Schluss unter 96 $ → Trend geschwächt; unter 88,68 $ ist die Zählung falsch.",
   "pros": [
    "Klarer Aufwärtstrend mit höheren Tiefs",
    "Über der 50- und 200-Tage-Linie",
@@ -5995,12 +6000,12 @@
   "range_low": 66.22,
   "range_high": 121.64,
   "chg_note": "+1,3 % am 1.12.",
-  "updated_at": "2026-12-01T22:45:00+01:00",
+  "updated_at": "2026-12-01T23:00:00+01:00",
   "lt_consensus": 113.98,
   "lt_analysts": 27,
   "horizon_weeks_low": 2,
   "horizon_weeks_high": 4,
-  "horizon_end": "2026-12-29",
+  "horizon_end": "2026-12-31",
   "horizon_text": "Ziel in ca. 2–4 Wochen (bis ca. Ende Dez.)",
   "entry_eta_text": ""
  },
