@@ -1,6 +1,6 @@
 # Portfolio Radar – Anleitung für die automatischen Läufe
 
-Gilt für die geplanten Claude-Läufe „Abendanalyse“ (~22:30), „News-Check 14:15“ und „News-Check 17:45“.
+Gilt für die geplanten Claude-Läufe „Morgen-Update“ (~8:30), „Abendanalyse“ (~22:05, direkt nach US-Börsenschluss), „News-Check 14:15“ und „News-Check 17:45“.
 Alle Texte für Lenn auf Deutsch, klar und konkret. Lenn lernt Trading; seine Regel: Chance:Risiko mindestens 1:2.
 **Keine Depot-Unterscheidung (seit 29.11.26, Lenns Wunsch):** Alle Aktien werden gleich behandelt – es gibt kein „Depot“ und keine
 „Watchlist“ mehr, keine Positionswerte (position_eur weglassen bzw. beim nächsten Schreiben entfernen), keine Sonderregeln, keine
@@ -213,7 +213,7 @@ nötige Trefferquote be = 1/(1+CRV), stop_atr = Stop-Abstand / typische Schwanku
   EV des ursprünglichen Plans zum Vergleich.
 - Die Werte sind historische Häufigkeiten, keine Vorhersage. Bei few = true (n_eff < 20) nur als grobe Orientierung nutzen.
 
-## Ablauf Abendanalyse (~22:30)
+## Ablauf Abendanalyse (~22:05, direkt nach US-Börsenschluss um 22:00)
 
 1. Repo klonen, Daten in data/ lesen, prices.json prüfen, offene Aktien-Wünsche prüfen (siehe oben).
 2. Kurse übernehmen. News, Analystenänderungen, Termine und Makro per WebSearch/WebFetch.
@@ -221,16 +221,31 @@ nötige Trefferquote be = 1/(1+CRV), stop_atr = Stop-Abstand / typische Schwanku
    außer der Kurs hat sie widerlegt (dann sagen). Immer eine Alternative. Ehrlich bei Unsicherheit. Technische Szenarien, keine
    persönlichen Kaufaufträge.
 4. Zeitraum je Wert (horizon.py), alle Dateien in data/ schreiben, prüfen (check.py), committen, pushen.
-5. run.json: kind „Abendanalyse“, next_update „morgen ca. 14:15 Uhr (News-Check)“ (freitags „Montag ca. 14:15 Uhr (News-Check)“).
+5. run.json: kind „Abendanalyse“, next_update „morgen ca. 8:30 Uhr (Morgen-Update)“ (freitags „Montag ca. 8:30 Uhr (Morgen-Update)“).
 6. Push-Benachrichtigung nur bei neuer oder geänderter „hoch“-Meldung (PushNotification per ToolSearch laden), kurz, mit Link
    crynx0809.github.io/portfolio-radar.
 7. Zusammenfassung (3–6 Zeilen): wichtigste Bewegungen, Statuswechsel, neue Meldungen, Aktualität der Kurse, Unbestätigtes.
+
+## Ablauf Morgen-Update (~8:30) – was ist über Nacht passiert?
+
+Schnell (unter ~30 Tool-Aufrufe). Zweck: Lenn soll vor Xetra-Start (9:00) wissen, was seit der Abendanalyse passiert ist.
+1. Frische Kurse anstoßen (siehe oben) und prices.json/market.json lesen. Hinweis: um 8:30 handeln Xetra und US-Börsen nicht –
+   die Schlusskurse von gestern bleiben gültig; Bewegungen über Nacht kommen aus den News.
+2. Per WebSearch/WebFetch prüfen, nur was nach ~22:00 Uhr kam: Quartalszahlen nachbörslich (USA) und vorbörslich (Europa) von Werten
+   aus stocks.json, große Kurssprünge nachbörslich, Asien-Sitzung (Nikkei, Hang Seng, KOSPI, Taiwan – wichtig für Halbleiter, 1810, BABA),
+   US-Futures, Makro über Nacht (Zinsen, Notenbanken, Politik), Analysten-Hoch-/Herabstufungen von heute früh.
+3. Nur bei Relevantem: news/alerts ergänzen und bei betroffenen Werten action/if_* und alert anpassen (z. B. Zahlen-Schock nachbörslich →
+   „hoch“-Meldung mit Bedeutung für Zone/Stop). Wellenanalyse und Zonen nicht neu berechnen – das macht die Abendanalyse.
+4. run.json: kind „Morgen-Update“, headline = ein Satz „über Nacht“ (z. B. „Asien fest, US-Futures +0,4 %; NVDA nachbörslich −6 % nach
+   Zahlen“), market kurz, next_update „heute ca. 14:15 Uhr (News-Check)“ (wenn die News-Checks abgeschaltet sind: „heute ca. 22:05 Uhr
+   (Abendanalyse)“); ohne Relevantes headline „Ruhige Nacht – keine wichtigen neuen Meldungen.“
+5. check.py, committen, pushen. Push-Benachrichtigung nur bei neuer „hoch“-Meldung. 1–3 Zeilen Zusammenfassung.
 
 ## Ablauf News-Checks (~14:15 und ~17:45)
 
 Schnell (unter ~25 Tool-Aufrufe). Zuerst frische Kurse anstoßen (siehe oben). Kurse aus prices.json für alle Werte übernehmen (price, price_date, chg_note) und mit
 Zonen, Stops und Bestätigungsmarken vergleichen. Wichtige News seit dem letzten Update suchen (Werte mit Meldungen/Wächter-Ereignissen und große Bewegungen zuerst). Nur bei Relevantem
 news/alerts ergänzen; Wellenanalyse und Zonen nicht ändern. run.json immer aktualisieren (kind „News-Check 14:15“ bzw.
-„News-Check 17:45“; next_update „heute ca. 17:45 Uhr (News-Check)“ bzw. „heute ca. 22:30 Uhr (Abendanalyse)“; ohne Relevantes:
+„News-Check 17:45“; next_update „heute ca. 17:45 Uhr (News-Check)“ bzw. „heute ca. 22:05 Uhr (Abendanalyse)“; ohne Relevantes:
 headline „Keine wichtigen neuen Meldungen seit dem letzten Update.“). Geänderte Dateien in data/ committen und pushen.
 Push nur bei neuer „hoch“-Meldung. 1–3 Zeilen Zusammenfassung.
