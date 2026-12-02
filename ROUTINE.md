@@ -209,7 +209,7 @@ Sonstige Dateien: news.json `[{id,date,ticker,impact,direction,headline,summary,
 bewegen kann (Zahlen mit Kursreaktion > ~5 %, Prognoseänderung, Übernahme/Fusion, große Analystenänderung, Zins-/Inflations-
 oder Makro-Schock, Index > ~1,5 %). Vorschauen, Routine-Meldungen und „Termin heute“ nicht als News aufnehmen (gehören in events.json).
 Lieber wenige echte News als viele;
-events.json `[{id,date,ticker,event}]` (nur kommende, ~3 Monate); alerts.json `[{id,at,ticker,level,text}]` („hoch“ = Lenn muss evtl.
+events.json `[{id,date,ticker,event}]` (nur kommende, ~3 Monate; Markt-Termine mit ticker „Markt“ – Fed/EZB-Entscheide, Inflation, Arbeitsmarkt, BIP, große Zahlen wie Nvidia. Die Abendanalyse prüft, dass die Termine des nächsten Handelstags vollständig drin sind: Der Tagesbericht zeigt sie als „Ausblick morgen“); alerts.json `[{id,at,ticker,level,text}]` („hoch“ = Lenn muss evtl.
 bald handeln: Stop/Invalidierung gebrochen, Zahlen-Schock >8 %, Übernahme/Prognose, große Analystenänderung, Ausbruch über Bestätigung,
 Wert mit Umkehrsignal in der Zone; „mittel“ = genau beobachten); run.json `[{id:"latest",updated_at,kind,headline,market,next_update}]`.
 

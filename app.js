@@ -27,7 +27,7 @@
 
   let HOR = (() => { try { return localStorage.getItem('radar-hor') || 'kurz'; } catch (e) { return 'kurz'; } })();
   let WEEKLY = null, DAILY = null, WVOL = {}, WVP = {};
-  let EARN = {}, RUN0 = {}, EDGE = {}, STOCKS = [], PRICES = {}, SEARCH = '', KPIS = {}, MARKET = null, TRACK = null, FUND = {}, SCREEN = null;
+  let NEWS = [], EARN = {}, RUN0 = {}, EDGE = {}, STOCKS = [], PRICES = {}, SEARCH = '', KPIS = {}, MARKET = null, TRACK = null, FUND = {}, SCREEN = null;
   const REPO = 'Crynx0809/portfolio-radar';
 
   /* ---------- Navigation ---------- */
@@ -1715,6 +1715,7 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
 .pr-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
 .pr-chart { margin: 6px 0; border-radius: 8px; overflow: hidden; break-inside: avoid; } .pr-chart svg { display: block; width: 100%; height: auto; }
 .pr-if { list-style: none; margin-left: 0 !important; }
+.pr-news li { margin: 4px 0 6px; font-size: 9.8pt; } .pr-later { font-size: 9pt; color: #4b5563; }
 .pr-f { margin-top: 12px !important; padding-top: 6px; border-top: 1px solid #e5e7eb; font-size: 8pt; color: #6b7280; }`;
   function pdfWin() {
     const w = window.open('', '_blank');
@@ -1792,6 +1793,28 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
     const short = (fz) => fz.split(' – ')[0].replace('Kaufen in der Zone mit ', 'Kaufen · ').replace('Vormerken: Kauforder in die Zone mit ', 'Vormerken · ').replace(' Position', '');
     const html = `<div class="pr">
       <div class="pr-h"><div><h1>LLM Radar <span>Tagesbericht</span></h1><p>${new Date().toLocaleDateString('de-DE', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}</p></div><div class="pr-p"><small>Stand ${pdfDate()}</small></div></div>
+      ${(() => {
+        // 1) Wichtigste News des Tages: neuester Nachrichtentag, „hoch“ zuerst, Markt-Themen vor Einzelwerten, max. 6
+        const days = [...new Set(NEWS.map((n) => n.date))].sort();
+        const d0 = days[days.length - 1];
+        const top = NEWS.filter((n) => n.date === d0 || n.date === days[days.length - 2] && NEWS.filter((x) => x.date === d0).length < 3)
+          .sort((a, b) => (a.impact === 'hoch' ? 0 : 1) - (b.impact === 'hoch' ? 0 : 1) || (a.ticker === 'Markt' ? 0 : 1) - (b.ticker === 'Markt' ? 0 : 1) || b.date.localeCompare(a.date)).slice(0, 6);
+        const cut = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + ' …' : t; };
+        const dirc = (d) => d === 'positiv' ? 'up' : d === 'negativ' ? 'dn' : '';
+        const newsH = `<h2>📰 Die wichtigsten News${d0 ? ' vom ' + new Date(d0 + 'T12:00:00').toLocaleDateString('de-DE', {weekday: 'long', day: 'numeric', month: 'long'}) : ''}</h2>` +
+          (top.length ? `<ul class="pr-news">${top.map((n) => `<li><b class="${dirc(n.direction)}">${esc(n.ticker && n.ticker !== 'Markt' ? n.ticker + ': ' : '')}${esc(n.headline)}</b><br>${esc(cut(n.summary, 260))}</li>`).join('')}</ul>` : '<p>Keine wichtigen Meldungen.</p>');
+        // 2) Ausblick morgen: nur Termine/News (Notenbank, Konjunkturdaten, Quartalszahlen) am nächsten Handelstag
+        const nx = new Date(); nx.setDate(nx.getDate() + 1); while (nx.getDay() === 0 || nx.getDay() === 6) nx.setDate(nx.getDate() + 1);
+        const nd = nx.toISOString().slice(0, 10), evs = (window.__events || []);
+        const tm = evs.filter((e) => e.date === nd).sort((a, b) => (a.ticker === 'Markt' ? 0 : 1) - (b.ticker === 'Markt' ? 0 : 1));
+        STOCKS.forEach((r) => { const e = earnOf(r); if (e && e.next === nd && !tm.some((x) => x.ticker === r.ticker)) tm.push({ticker: r.ticker, event: 'Quartalszahlen' + (e.react_avg ? ` (üblicher Kurssprung ±${num(e.react_avg * 100, 0)} %)` : '')}); });
+        const later = evs.filter((e) => e.date > nd).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
+        const wd = nx.toLocaleDateString('de-DE', {weekday: 'long', day: 'numeric', month: 'long'});
+        const outH = `<h2>🔭 Ausblick ${nx.getDay() === 1 && new Date().getDay() >= 5 ? 'Montag' : 'morgen'} (${wd})</h2>` +
+          (tm.length ? `<ul>${tm.map((e) => `<li><b>${esc(e.ticker === 'Markt' ? 'Markt' : e.ticker)}:</b> ${esc(e.event)}</li>`).join('')}</ul>` : '<p>Keine wichtigen Termine.</p>') +
+          (later.length ? `<p class="pr-later"><b>Danach:</b> ${later.map((e) => `${dShort(e.date)} ${esc(e.ticker === 'Markt' ? '' : e.ticker + ' ')}${esc(e.event)}`).join(' · ')}</p>` : '');
+        return newsH + outH;
+      })()}
       <h2>Markt</h2><p><b>${esc(RUN0.kind || 'Update')}:</b> ${esc(RUN0.headline || '')}</p>${RUN0.market ? `<p>${esc(RUN0.market)}</p>` : ''}
       ${usa ? `<p><b>Sektoren USA:</b> ${secs(usa)}</p>` : ''}${eu ? `<p><b>Sektoren Europa:</b> ${secs(eu)}</p>` : ''}
       <h2>🟢 Heute kaufbar (${buy.length})</h2>
@@ -1817,7 +1840,7 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
       PRICES = (prices && prices.stocks) || {};
       const opt = async (n) => { try { return await load(n); } catch (e) { return null; } };
       const [market, kpis, track, fund, screen, watch, edge, earn] = await Promise.all(['market', 'kpis', 'track', 'fund', 'screen', 'watch', 'edge', 'earnings'].map(opt));
-      EARN = (earn && earn.stocks) || {}; RUN0 = run[0] || {};
+      EARN = (earn && earn.stocks) || {}; RUN0 = run[0] || {}; NEWS = news || [];
       EDGE = (edge && edge.stocks) || {};
       MARKET = market; KPIS = (kpis && kpis.stocks) || {}; TRACK = track; FUND = (fund && fund.stocks) || {}; SCREEN = screen;
       window.__events = events;
