@@ -56,6 +56,13 @@ von `lo` bis `hi`, `poc` = meistgehandelter Kurs, `val`/`vah` = Value Area mit 7
 `scripts/fetch_prices.py` (TICKERS und TV) ergänzen, pushen, Action abwarten.
 
 
+## Earnings-Vorschau (data/earnings.json, seit 2.12.26)
+
+scripts/earnings.py schreibt je Aktie: nächster Zahlen-Termin (next, days), Analysten-Erwartung Gewinn je Aktie fürs laufende Quartal
+(est, chg30 = Änderung in 30 Tagen, ups/downs), die letzten 4 Quartale (über/unter Erwartung) und die Kursreaktion um die letzten
+Zahlen-Termine (react, react_avg = Ø Sprung). Nutzen: Steht ein Wert ≤ 10 Tage vor Zahlen, in action/if_* und risk darauf eingehen
+(z. B. „Zahlen am 9.12., üblicher Sprung ±7 % – vorher nicht aufstocken“). Die Website zeigt den Kasten automatisch.
+
 ## Volumen in der Analyse (seit 29.11.26)
 
 - **Zonen an Volumen-Knoten:** Eine Einstiegszone auf einem dicken Bereich des Volumenprofils (viele Käufer früher dort) hält eher;

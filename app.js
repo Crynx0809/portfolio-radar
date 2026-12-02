@@ -27,7 +27,7 @@
 
   let HOR = (() => { try { return localStorage.getItem('radar-hor') || 'kurz'; } catch (e) { return 'kurz'; } })();
   let WEEKLY = null, DAILY = null, WVOL = {}, WVP = {};
-  let EDGE = {}, STOCKS = [], PRICES = {}, SEARCH = '', KPIS = {}, MARKET = null, TRACK = null, FUND = {}, SCREEN = null;
+  let EARN = {}, RUN0 = {}, EDGE = {}, STOCKS = [], PRICES = {}, SEARCH = '', KPIS = {}, MARKET = null, TRACK = null, FUND = {}, SCREEN = null;
   const REPO = 'Crynx0809/portfolio-radar';
 
   /* ---------- Navigation ---------- */
@@ -990,6 +990,7 @@
         <div class="c ${q.chg_pct >= 0 ? 'up' : 'down'}">${q.chg_pct != null ? pct(q.chg_pct) : esc(r.chg_note || '')}</div></div></div>
       <div class="sh-pills">${HOR === 'lang' && r.lt_view ? `<span class="pill" style="--sc:${(LTV[r.lt_view] || [, 'var(--muted)'])[1]}">${(LTV[r.lt_view] || ['—'])[0]}</span>` : `<span class="pill" style="--sc:${s.c}">${s.l}</span>`}
         ${HOR === 'lang' ? '' : r.alert === 'hoch' ? '<span class="pill" style="--sc:var(--down)">Dringend</span>' : r.alert === 'mittel' ? '<span class="pill" style="--sc:var(--warn)">Beobachten</span>' : ''}
+        <button class="pdf-btn" type="button" data-pdf="${esc(r.ticker)}" title="Bericht als PDF">📄 PDF</button>
         <span class="hz-sw" role="tablist" aria-label="Zeitraum"><button data-h="kurz" aria-selected="${HOR === 'kurz'}">⚡ Kurz</button><button data-h="lang" aria-selected="${HOR === 'lang'}">🧭 Lang</button></span></div>
       <div class="dtabs"><button data-p="ov">Überblick</button><button data-p="num">Zahlen</button><button data-p="calc">Rechner</button></div>
 ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pane="ov">
@@ -998,6 +999,7 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
       <div class="chart"><button class="fs-btn" data-fs="lang" aria-label="Vollbild">⛶ Vollbild</button>${ewChart(r, 'lang', deskSz())}
         ${legend(r, 'lang')}</div>
       ${decideHTML(r, 'lang')}
+      ${earnHTML(r)}
       ${volHTML(r, 'lang')}
       ${ltHTML(r)}
       <p class="foot">Technisches Szenario auf Wochenbasis, keine Anlageberatung.</p></div>
@@ -1007,6 +1009,7 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
       <div class="chart"><button class="fs-btn" data-fs="kurz" aria-label="Vollbild">⛶ Vollbild</button>${ewChart(r, 'kurz', deskSz())}
         ${legend(r, 'kurz')}</div>
       ${decideHTML(r, 'kurz')}
+      ${earnHTML(r)}
       <div class="ifs">
         ${r.if_up ? `<div class="if" style="--ic:var(--up)"><span class="ic">▲</span><div><b>Wenn es steigt</b>${esc(r.if_up)}</div></div>` : ''}
         ${r.if_wait ? `<div class="if" style="--ic:var(--warn)"><span class="ic">▶</span><div><b>Solange dazwischen</b>${esc(r.if_wait)}</div></div>` : ''}
@@ -1655,6 +1658,152 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
     });
     box.onmouseleave = () => { tip.hidden = true; };
   }
+
+  /* ---------- Earnings-Vorschau (data/earnings.json, scripts/earnings.py) ---------- */
+  const earnOf = (r) => EARN[r.ticker] || null;
+  const earnSoon = (e, max) => e && e.days != null && e.days >= 0 && e.days <= (max || 10);
+  function earnLines(r, e) {
+    const dd = e.days === 0 ? 'heute' : e.days === 1 ? 'morgen' : `in ${e.days} Tagen`;
+    const L = [];
+    L.push(['Wann', `${new Date(e.next + 'T12:00:00').toLocaleDateString('de-DE', {weekday: 'short', day: '2-digit', month: '2-digit'})} (${dd})`]);
+    if (e.est != null) {
+      const ch = e.chg30;
+      L.push(['Erwartung', `Gewinn je Aktie ca. ${num(e.est, 2)} ${cur(r)}` + (ch == null ? '' : Math.abs(ch) < .005 ? ' · Schätzungen zuletzt stabil' : ch > 0 ? ` · Analysten haben in 30 Tagen um ${num(ch * 100, 1)} % angehoben` : ` · Analysten haben in 30 Tagen um ${num(-ch * 100, 1)} % gesenkt`)]);
+    }
+    if (e.n) L.push(['Bisher', `${e.beats} von ${e.n} Quartalen über der Erwartung` + (e.beats === e.n ? ' – die Messlatte liegt hoch' : e.beats <= e.n / 2 ? ' – oft enttäuscht' : '')]);
+    const rs = (e.hist || []).filter((h) => h.react != null);
+    if (rs.length) L.push(['Kursreaktion', `zuletzt ${rs.map((h) => (h.react >= 0 ? '+' : '−') + num(Math.abs(h.react) * 100, 0) + ' %').join(', ')} · Ø ±${num(e.react_avg * 100, 0)} %`]);
+    const ra = e.react_avg || 0;
+    L.push(['Was heißt das', ra >= .1 ? `Sprünge um ±${num(ra * 100, 0)} % sind üblich – vor den Zahlen kleiner kaufen oder erst danach einsteigen; ein enger Stop kann über Nacht übersprungen werden.`
+      : ra >= .05 ? `Moderate Reaktionen (±${num(ra * 100, 0)} %) – Position vor den Zahlen nicht vergrößern.` : 'Reagiert meist ruhig auf Zahlen – kein besonderes Risiko.']);
+    return L;
+  }
+  function earnHTML(r) {
+    const e = earnOf(r); if (!earnSoon(e)) return '';
+    return `<div class="earn"><div class="earn-h"><b>📅 Quartalszahlen ${e.days === 0 ? 'heute' : e.days === 1 ? 'morgen' : 'in ' + e.days + ' Tagen'}</b><small>Earnings-Vorschau</small></div>
+      ${earnLines(r, e).map(([k, v]) => `<div class="earn-r"><span>${k}</span><p>${esc(v)}</p></div>`).join('')}
+      <small class="earn-f">Kursreaktion = größter Tagessprung rund um die letzten Zahlen-Termine (Näherung). Quelle: Yahoo Finance, TradingView.</small></div>`;
+  }
+
+  /* ---------- PDF-Berichte (Druckansicht → „Als PDF sichern“) ---------- */
+  const pdfDate = () => new Date().toLocaleString('de-DE', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+  // Bericht in einem eigenen Fenster öffnen (unabhängig vom App-Layout) und dort drucken bzw. als PDF sichern.
+  // Das Fenster wird beim Klick sofort geöffnet (sonst blockiert der Browser es als Pop-up) und danach befüllt.
+  const PR_CSS = `@page{size:A4;margin:12mm 12mm 14mm}html,body{background:#fff;margin:0}body{padding:14px}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+.ew2 .halo2{paint-order:stroke;stroke:#131722;stroke-width:3px;stroke-linejoin:round}
+.bar-x{position:sticky;top:0;display:flex;gap:8px;justify-content:flex-end;padding:8px 0 12px;background:#fff}
+.bar-x button{font:600 14px Inter,Arial,sans-serif;padding:10px 16px;border-radius:10px;border:0;background:#16181d;color:#fff;cursor:pointer}
+@media print{.bar-x{display:none}body{padding:0}}
+.pr { color: #16181d; font: 10.5pt/1.45 Inter, Arial, sans-serif; background: #fff; }
+.pr h1 { font-size: 20pt; margin: 0; letter-spacing: -.02em; } .pr h1 span { font-size: 12pt; color: #6b7280; font-weight: 600; margin-left: 6px; }
+.pr h2 { font-size: 11.5pt; margin: 12px 0 4px; padding-bottom: 3px; border-bottom: 1.5px solid #e5e7eb; }
+.pr p { margin: 3px 0; } .pr ul { margin: 3px 0 3px 16px; padding: 0; } .pr li { margin: 2px 0; }
+.pr .up { color: #15803d; } .pr .dn { color: #b91c1c; }
+.pr-h { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid #16181d; padding-bottom: 6px; margin-bottom: 10px; }
+.pr-h p { margin: 2px 0 0; color: #6b7280; font-size: 9.5pt; }
+.pr-p { text-align: right; } .pr-p b { display: block; font-size: 16pt; } .pr-p span { font-weight: 700; } .pr-p small { display: block; color: #6b7280; font-size: 8.5pt; }
+.pr-v { border: 2px solid var(--fc); border-left-width: 8px; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; break-inside: avoid; }
+.pr-v small { display: block; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em; color: #6b7280; font-weight: 700; }
+.pr-v b { display: block; font-size: 18pt; color: var(--fc); letter-spacing: -.01em; margin: 1px 0 4px; }
+.pr-v ul { margin-left: 16px; } .pr-v li { font-size: 10pt; }
+.pr-fz { font-size: 9.5pt; margin-bottom: 6px; } .pr-fz div { display: grid; grid-template-columns: 70px 1fr; gap: 6px; padding: 2px 0; } .pr-fz span { color: #6b7280; font-weight: 700; }
+.pr-lv, .pr-t { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0; } .pr-lv { break-inside: avoid; } .pr-t tr { break-inside: avoid; }
+.pr-lv th, .pr-t th { text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; border-bottom: 1px solid #d1d5db; padding: 4px 6px; }
+.pr-lv td, .pr-t td { padding: 4px 6px; border-bottom: 1px solid #f0f1f3; font-weight: 600; } .pr-lv td { font-size: 11pt; }
+.pr-t.sm td { font-weight: 500; font-size: 8.8pt; padding: 3px 6px; }
+.pr-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+.pr-chart { margin: 6px 0; border-radius: 8px; overflow: hidden; break-inside: avoid; } .pr-chart svg { display: block; width: 100%; height: auto; }
+.pr-if { list-style: none; margin-left: 0 !important; }
+.pr-f { margin-top: 12px !important; padding-top: 6px; border-top: 1px solid #e5e7eb; font-size: 8pt; color: #6b7280; }`;
+  function pdfWin() {
+    const w = window.open('', '_blank');
+    if (w) w.document.write('<!doctype html><meta charset="utf-8"><title>LLM Radar</title><body style="font:15px Inter,Arial,sans-serif;padding:30px;color:#333">Bericht wird erstellt …</body>');
+    return w;
+  }
+  function printIt(html, title, w) {
+    w = w || window.open('', '_blank');
+    if (!w) { alert('Bitte Pop-ups für diese Seite erlauben, damit der PDF-Bericht geöffnet werden kann.'); return; }
+    w.document.open();
+    w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>${PR_CSS}</style></head>
+      <body><div class="bar-x"><button onclick="window.print()">📄 Als PDF sichern / drucken</button></div>${html}
+      <script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500))<\/script></body></html>`);
+    w.document.close();
+  }
+  const fzCol = {g: '#1f9d55', a: '#c98a12', r: '#c93a3a'};
+  // Klare Einordnung fürs PDF: ein Etikett + bis zu 3 Gründe in einfachen Worten (regelbasiert aus Fazit, Volumen, Zahlen, Trend)
+  function verdict(r) {
+    const D = decide(r, 'kurz'), e = earnOf(r), V = volInfo(r, 'kurz'), E = edgeOf(r, 'kurz');
+    const lab = D.col === 'g' ? (D.a2.startsWith('Kleine') ? 'KAUFEN – kleine Position' : D.a2.startsWith('Halbe') ? 'KAUFEN – halbe Position' : 'KAUFEN')
+      : D.col === 'r' ? 'NICHT KAUFEN' : /^Vormerken/.test(D.fz) ? 'VORMERKEN – Kauforder in der Zone' : 'ABWARTEN';
+    const why = [];
+    const plain = (x) => x.replace(/EV ([−+][\d,]+ R) \(Ziel kommt zu selten zuerst\)/, 'In der Vergangenheit kam das Ziel bei diesem Plan zu selten vor dem Stop (Ergebnis im Schnitt $1)')
+      .replace(/^EV knapp unter 0 \((.+)\)$/, 'Der Plan hat sich in der Vergangenheit nur knapp nicht gelohnt ($1)')
+      .replace(/^Stop zu eng/, 'Der Stop liegt zu nah – normale Schwankungen würden ihn auslösen').replace(/^Abwärtstrend$/, 'Die Aktie ist im Abwärtstrend');
+    if (D.col === 'r' || D.col === 'a' && !/^Vormerken/.test(D.fz)) D.a1.replace(/^✗ /, '').split(' · ').slice(0, 2).forEach((x) => why.push(plain(x) + '.'));
+    else if (D.col === 'g') why.push(`Kurs steht in der Einstiegszone ${num(r.entry_low)}–${money(r.entry_high, r)}${E && E.ev_r != null ? `, und der Plan hat sich in der Vergangenheit gelohnt (EV ${evTxt(E.ev_r)})` : ''}.`);
+    else why.push(`Der Plan passt, aber der Kurs ist noch ${pct(r.entry_high / r.price - 1).replace('−', '')} über der Einstiegszone ${num(r.entry_low)}–${money(r.entry_high, r)} – nicht hinterherkaufen.`);
+    const st = (STATUS[r.status] || {}).l; if (st) why.push(`Chartbild: ${st}${r.bias ? ', Wellenbild ' + r.bias : ''}.`);
+    const vz = V && V.out.find((o) => o.k === 'zone' || o.k === 'ud'); if (vz) why.push('Volumen: ' + vz.t.replace(/^⚠ Vorsicht: /, ''));
+    if (earnSoon(e, 14)) why.push(`Quartalszahlen ${e.days === 0 ? 'heute' : e.days === 1 ? 'morgen' : 'in ' + e.days + ' Tagen'}${e.react_avg ? ` – üblicher Kurssprung ±${num(e.react_avg * 100, 0)} %` : ''}.`);
+    return {lab, col: D.col, why: why.slice(0, 4), D};
+  }
+  async function pdfStock(t, w) {
+    const r = STOCKS.find((x) => x.ticker === t); if (!r) return;
+    await ensure('kurz');
+    const D = decide(r, 'kurz'), k = crv(r), e = earnOf(r), q = PRICES[r.ticker] || {};
+    const V = volInfo(r, 'kurz'), vol = V ? V.out.filter((o) => ['zone', 'ud', 'nodes', 'va'].includes(o.k)).slice(0, 3) : [];
+    const ks = KPIS[r.ticker] || {}, m = new Date().getMonth() + 1, se = ks.season && ks.season[String(m)];
+    const MONN = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    const lt = r.lt_target_low != null ? `Großes Ziel ${num(r.lt_target_low)}–${money(r.lt_target_high, r)} (um ${ltUntil(r)}) · ${(() => { const z = ltZone(r); return z ? 'Kaufzone ' + num(z[0]) + '–' + money(z[1], r) : 'Einstieg ab Kurs'; })()} · Absicherung ${money(r.lt_stop, r)} (Wochenschluss)` : '';
+    const html = `<div class="pr">
+      <div class="pr-h"><div><h1>${esc(r.name)} <span>${esc(r.ticker)}</span></h1><p>${esc(r.sector || '')} · ${esc(r.tv_symbol || '')}</p></div>
+        <div class="pr-p"><b>${money(r.price, r)}</b><span class="${q.chg_pct >= 0 ? 'up' : 'dn'}">${q.chg_pct != null ? pct(q.chg_pct) : ''}</span><small>Stand ${pdfDate()}</small></div></div>
+      ${(() => { const Vd = verdict(r); return `<div class="pr-v" style="--fc:${fzCol[Vd.col]}"><small>Einordnung</small><b>${esc(Vd.lab)}</b><ul>${Vd.why.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>`; })()}
+      <div class="pr-fz"><div><span>Einstieg</span>${esc(D.col === 'r' ? 'Kein Kauf. Neu prüfen, ' + (r.if_up ? 'wenn: ' + r.if_up : 'wenn sich das Chartbild bessert.') : D.a3)}</div><div><span>Halten</span>${esc(D.a4)}</div><div><span>Größe</span>${esc(D.a2)}</div></div>
+      <table class="pr-lv"><tr><th>Einstiegszone</th><th>Stop</th><th>Ziel</th><th>Chance : Risiko</th><th>Stop auf Einstand ab</th></tr>
+        <tr><td>${num(r.entry_low)}–${money(r.entry_high, r)}</td><td class="dn">${money(r.stop, r)}</td><td class="up">${num(r.target_low)}–${money(r.target_high, r)}</td><td>${k == null ? '—' : '1 : ' + num(k, 1)}</td><td>${r.trigger ? money(r.trigger, r) : '—'}</td></tr></table>
+      <div class="pr-chart">${ewChart(r, 'kurz', {W: 720, H: 300, inline: 1})}</div>
+      <h2>Chartbild</h2>
+      <p><b>Welle / Bodenbildung:</b> ${esc(r.wave_primary || '')}</p>
+      <p><b>Alternative:</b> ${esc(r.wave_alt || '')}</p>
+      ${vol.length ? `<p><b>Volumen:</b> ${vol.map((o) => esc(o.t)).join(' ')}</p>` : ''}
+      ${se ? `<p><b>Saison (10 Jahre):</b> Im ${MONN[m - 1]} im Schnitt ${pct(se.avg)}, in ${Math.round(se.up * se.n)} von ${se.n} Jahren gestiegen.</p>` : ''}
+      <h2>Wenn – dann</h2>
+      <ul class="pr-if">${r.if_up ? `<li><b class="up">▲ Steigt:</b> ${esc(r.if_up)}</li>` : ''}${r.if_wait ? `<li><b>▶ Dazwischen:</b> ${esc(r.if_wait)}</li>` : ''}${r.if_down ? `<li><b class="dn">▼ Fällt:</b> ${esc(r.if_down)}</li>` : ''}</ul>
+      ${r.news_brief ? `<h2>Aktuelle Lage</h2><p>${esc(r.news_brief)}</p>` : ''}
+      ${e && earnSoon(e, 30) ? `<h2>Quartalszahlen</h2>${earnLines(r, e).map(([a, b]) => `<p><b>${a}:</b> ${esc(b)}</p>`).join('')}` : r.next_event ? `<h2>Nächster Termin</h2><p>${esc(r.next_event)}${r.next_event_date ? ' · ' + dShort(r.next_event_date) : ''}</p>` : ''}
+      ${lt ? `<h2>Langfristig</h2><p>${esc(lt)}</p>` : ''}
+      <p class="pr-f">LLM Radar · crynx0809.github.io/portfolio-radar · Kurse: TradingView · Technisches Szenario, keine Anlageberatung.</p></div>`;
+    printIt(html, `LLM Radar – ${r.ticker} – ${new Date().toISOString().slice(0, 10)}`, w);
+  }
+  async function pdfDay(w) {
+    await ensure('kurz');
+    let H = null; try { H = HEAT || await load('heat'); } catch (e) { /* ohne Heatmap */ }
+    const buy = STOCKS.filter((r) => decide(r, 'kurz').col === 'g').sort((a, b) => (scoreOf(b).total || 0) - (scoreOf(a).total || 0));
+    const hot = (ALERTS || []).filter((a) => a.level === 'hoch');
+    const soon = STOCKS.map((r) => ({r, e: earnOf(r)})).filter((x) => earnSoon(x.e, 7)).sort((a, b) => a.e.days - b.e.days);
+    const usa = H && H.markets && H.markets.usa, eu = H && H.markets && H.markets.europa;
+    const secs = (M) => { if (!M) return ''; const s2 = M.sectors.slice().sort((a, b) => b.f - a.f); const c = M.cur === 'EUR' ? '€' : '$';
+      const f = (x) => `${esc(x.g)} ${x.f >= 0 ? '+' : '−'}${num(Math.abs(x.f), 0)} Mrd. ${c}`;
+      return `Gesamt ${M.total.f >= 0 ? '+' : '−'}${num(Math.abs(M.total.f), 0)} Mrd. ${c} (${pct(M.total.c)}) · stark: ${s2.slice(0, 2).map(f).join(', ')} · schwach: ${s2.slice(-2).reverse().map(f).join(', ')}`; };
+    const rows = STOCKS.map((r) => ({r, d: decide(r, 'kurz')})).sort((a, b) => ({g: 0, a: 1, r: 2}[a.d.col] - {g: 0, a: 1, r: 2}[b.d.col]) || a.r.ticker.localeCompare(b.r.ticker));
+    const short = (fz) => fz.split(' – ')[0].replace('Kaufen in der Zone mit ', 'Kaufen · ').replace('Vormerken: Kauforder in die Zone mit ', 'Vormerken · ').replace(' Position', '');
+    const html = `<div class="pr">
+      <div class="pr-h"><div><h1>LLM Radar <span>Tagesbericht</span></h1><p>${new Date().toLocaleDateString('de-DE', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}</p></div><div class="pr-p"><small>Stand ${pdfDate()}</small></div></div>
+      <h2>Markt</h2><p><b>${esc(RUN0.kind || 'Update')}:</b> ${esc(RUN0.headline || '')}</p>${RUN0.market ? `<p>${esc(RUN0.market)}</p>` : ''}
+      ${usa ? `<p><b>Sektoren USA:</b> ${secs(usa)}</p>` : ''}${eu ? `<p><b>Sektoren Europa:</b> ${secs(eu)}</p>` : ''}
+      <h2>🟢 Heute kaufbar (${buy.length})</h2>
+      ${buy.length ? `<table class="pr-t"><tr><th>Aktie</th><th>Kurs</th><th>Einstiegszone</th><th>Stop</th><th>Ziel</th><th>Position</th></tr>${buy.map((r) => { const d = decide(r, 'kurz'); return `<tr><td><b>${esc(r.ticker)}</b> ${esc(r.name)}</td><td>${money(r.price, r)}</td><td>${num(r.entry_low)}–${money(r.entry_high, r)}</td><td>${money(r.stop, r)}</td><td>${num(r.target_low)}–${money(r.target_high, r)}</td><td>${esc(d.a2.split(' (')[0])}</td></tr>`; }).join('')}</table>` : '<p>Gerade nichts – abwarten.</p>'}
+      ${hot.length ? `<h2>⚠ Dringend</h2><ul>${hot.map((a) => `<li><b>${esc(a.ticker)}:</b> ${esc(a.text)}</li>`).join('')}</ul>` : ''}
+      ${soon.length ? `<h2>📅 Quartalszahlen in den nächsten 7 Tagen</h2><ul>${soon.map(({r, e}) => `<li><b>${esc(r.ticker)}</b> ${esc(r.name)} – ${e.days === 0 ? 'heute' : e.days === 1 ? 'morgen' : 'in ' + e.days + ' Tagen'}${e.react_avg ? ` · üblicher Sprung ±${num(e.react_avg * 100, 0)} %` : ''}</li>`).join('')}</ul>` : ''}
+      <h2>Alle Aktien</h2>
+      <table class="pr-t sm"><tr><th>Aktie</th><th>Kurs</th><th>Einordnung</th><th>Zone</th><th>Stop</th><th>Ziel</th></tr>${rows.map(({r, d}) => `<tr><td><b>${esc(r.ticker)}</b></td><td>${money(r.price, r)}</td><td><i class="pr-dot" style="background:${fzCol[d.col]}"></i>${esc(verdict(r).lab)}</td><td>${num(r.entry_low)}–${num(r.entry_high)}</td><td>${num(r.stop)}</td><td>${num(r.target_low)}–${num(r.target_high)}</td></tr>`).join('')}</table>
+      <p class="pr-f">LLM Radar · crynx0809.github.io/portfolio-radar · Kurse: TradingView · Technische Szenarien, keine Anlageberatung.</p></div>`;
+    printIt(html, `LLM Radar – Tagesbericht – ${new Date().toISOString().slice(0, 10)}`, w);
+  }
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-pdf]'); if (!b) return; ev.preventDefault(); const w = pdfWin(); b.dataset.pdf === '__day' ? pdfDay(w) : pdfStock(b.dataset.pdf, w); });
   /* ---------- Start ---------- */
   (async () => {
     const h = location.hash.slice(1).split('/');
@@ -1667,7 +1816,8 @@ ${HOR === 'lang' && r.lt_target_low != null ? `      <div class="dpane" data-pan
       let prices = null; try { prices = await load('prices'); } catch (e) { /* ohne Kerzen weiter */ }
       PRICES = (prices && prices.stocks) || {};
       const opt = async (n) => { try { return await load(n); } catch (e) { return null; } };
-      const [market, kpis, track, fund, screen, watch, edge] = await Promise.all(['market', 'kpis', 'track', 'fund', 'screen', 'watch', 'edge'].map(opt));
+      const [market, kpis, track, fund, screen, watch, edge, earn] = await Promise.all(['market', 'kpis', 'track', 'fund', 'screen', 'watch', 'edge', 'earnings'].map(opt));
+      EARN = (earn && earn.stocks) || {}; RUN0 = run[0] || {};
       EDGE = (edge && edge.stocks) || {};
       MARKET = market; KPIS = (kpis && kpis.stocks) || {}; TRACK = track; FUND = (fund && fund.stocks) || {}; SCREEN = screen;
       window.__events = events;

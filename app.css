@@ -863,3 +863,17 @@ body.w-open .w-legend, body.w-open .w-hint { display: none; }
 }
 @media (max-width: 399px) { .w-title { display: none; } .badge { white-space: nowrap; } .w-hud { top: calc(64px + env(safe-area-inset-top)); } }
 .vthin { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; color: #ff9b6b; background: rgba(255,110,60,.14); vertical-align: 2px; white-space: nowrap; cursor: help; }
+
+/* ===== Earnings-Vorschau ===== */
+.earn { margin: 10px 0 4px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(255,180,40,.45); background: var(--glass); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); grid-column: 1 / -1; }
+.earn-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; } .earn-h b { font-size: 15px; color: #ffd27a; } .earn-h small { color: var(--muted); }
+.earn-r { display: grid; grid-template-columns: 100px 1fr; gap: 8px; font-size: 13.5px; line-height: 1.4; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.06); }
+.earn-r span { color: var(--muted); font-weight: 600; } .earn-r p { margin: 0; }
+.earn-f { display: block; margin-top: 6px; font-size: 11px; color: var(--dim); }
+/* PDF-Knöpfe */
+.pdf-btn { font: 600 12.5px Inter, system-ui, sans-serif; color: var(--fg); padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line); background: rgba(255,255,255,.07); cursor: pointer; }
+.pdf-btn:hover { background: rgba(255,255,255,.14); }
+.pdf-day { display: block; margin: -6px 0 14px auto; font: 600 13px Inter, system-ui, sans-serif; color: var(--fg); padding: 8px 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--glass); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+

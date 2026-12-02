@@ -64,6 +64,7 @@ jobs:
           python scripts/fetch_fund.py || true
           python scripts/fetch_screen.py || true
           python scripts/fetch_heat.py || true
+          python scripts/earnings.py || true
           python scripts/edge.py || true
       - name: Dringende Meldungen vorher merken
         if: steps.when.outputs.run == 'true'
