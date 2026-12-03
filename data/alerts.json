@@ -1,5 +1,26 @@
 [
  {
+  "id": "a_20261203_0830_1810",
+  "at": "2026-12-03T10:30:00+01:00",
+  "ticker": "1810",
+  "level": "hoch",
+  "text": "Xiaomi: Tagestief 24,18 HK$ am 3.12. unter dem Stop 24,4 HK$, Schluss 24,44 HK$ knapp darüber (Speicherkosten, Aktien-Freigabe Lin Bin). Wer eine Stop-Order hatte, ist ausgestoppt; keine neuen Käufe. Nächster Schluss unter 24,4 HK$ → Boden gescheitert, Ziel 21–23 HK$."
+ },
+ {
+  "id": "a_20261203_0830_nvda",
+  "at": "2026-12-03T10:30:00+01:00",
+  "ticker": "NVDA",
+  "level": "mittel",
+  "text": "Nvidia 151,7 $ (−3,2 %) wieder in der Zone 145–152 $ nach Vorladung im China-Schmuggel-Verfahren. Heute Huang-Anhörung im Senat – wenn kaufen, nur gestaffelt und klein; Stop 136 $, Ziel 195–210 $."
+ },
+ {
+  "id": "a_20261203_0830_markt",
+  "at": "2026-12-03T10:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Über der Bestätigungsmarke (Schluss 2.12.): Fortinet, Novo Nordisk, Eli Lilly, JPMorgan, Visa, Costco, Walmart, Telekom, Cameco, Berkshire, Zscaler, Moderna, Vistra, Coherent – wer in der Zone kaufte: Stop auf Einstand, nicht hinterherkaufen. Airbus +6,4 % auf 202,6 € direkt unter 203 €. In der Zone: Nvidia, Celanese."
+ },
+ {
   "id": "a_20261201_2245_trigger",
   "at": "2026-12-01T22:45:00+01:00",
   "ticker": "Markt",

@@ -1,5 +1,25 @@
 [
  {
+  "id": "n_20261203_0830_nvda",
+  "date": "2026-12-02",
+  "ticker": "NVDA",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Nvidia −3,2 %: Justizministerium lädt Nvidia in Ermittlungen zu Chip-Schmuggel nach China vor",
+  "summary": "Nvidia soll als Zeugin (nicht als Beschuldigte) helfen, Chips zu verfolgen, die trotz Exportverbot nach China gelangten; in Taiwan wurde ein Mitarbeiter festgenommen. Jensen Huang sagt am 3.12. öffentlich vor dem US-Senat aus. Die Aktie schloss bei 151,7 $ wieder in der Einstiegszone 145–152 $; Chipwerte insgesamt schwächer (AMD −1,3 %, TSMC −2 %).",
+  "url": "https://www.fool.com/investing/2026/12/02/why-nvidia-stock-is-down-today/"
+ },
+ {
+  "id": "n_20261203_0830_1810",
+  "date": "2026-12-03",
+  "ticker": "1810",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Xiaomi fällt zwei Tage in Folge – Tagestief unter dem Stop 24,4 HK$",
+  "summary": "Xiaomi erhöht wegen stark gestiegener Speicherkosten die Preise für Smartphones und Tablets (Druck auf die Marge); im Dezember läuft eine Haltefrist für Aktien von Mitgründer Lin Bin aus. Am 2.12. −2,9 %, am 3.12. −1,9 % auf 24,44 HK$ (Tief 24,18 HK$).",
+  "url": "https://www.investing.com/news/stock-market-news/why-is-xiaomi-stock-sliding-today-93CH-5060386"
+ },
+ {
   "id": "n_20261201_2245_mrvl",
   "date": "2026-12-01",
   "ticker": "MRVL",

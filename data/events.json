@@ -1,5 +1,11 @@
 [
  {
+  "id": "e_nvda_20261203",
+  "date": "2026-12-03",
+  "ticker": "NVDA",
+  "event": "Jensen Huang sagt vor dem US-Senat aus (China-Exportkontrollen)"
+ },
+ {
   "id": "e_jobs_20261204",
   "date": "2026-12-04",
   "ticker": "Markt",

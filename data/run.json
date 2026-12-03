@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-01T23:00:00+01:00",
-  "kind": "Abendanalyse",
-  "headline": "Chip- und KI-Erholung hält bis Schluss: AMD +8,4 %, Coherent +9,6 %, Applied Digital +10 %, Rocket Lab +7 %. Coherent, Vistra, Cameco und Rocket Lab schließen über der Bestätigungsmarke; Rocket Lab im Ziel. Marvell mit starker Prognose, nachbörslich leicht schwächer. Kein Stop gebrochen.",
-  "market": "US-Börsen fester, Nasdaq vorn (Nvidia +2,7 %, Micron +6 %). JOLTS: 7,7 Mio. offene Stellen, kaum verändert. CrowdStrike hatte heute keine Zahlen (kamen schon am 23.11.). Fed-Entscheid am 9.12., Arbeitsmarktbericht am 4.12. Kurse: TradingView-Schlusskurse, Abruf 22:55 Uhr (unverändert zu 22:31 Uhr).",
-  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
+  "updated_at": "2026-12-03T10:30:00+01:00",
+  "kind": "Morgen-Update",
+  "headline": "Nikkei und KOSPI fester, Hang Seng schwächer; US-Futures leicht im Minus. Xiaomi rutscht im Tagesverlauf unter den Stop 24,4 HK$ (Schluss knapp darüber), Nvidia nach Vorladung im China-Schmuggel-Verfahren zurück in der Zone – heute Huang-Anhörung im Senat.",
+  "market": "Gestern (2.12.): S&P 500 ±0 %, Nasdaq 100 −0,6 % (Nvidia −3,2 %), DAX heute früh +0,3 %. Nachbörslich Salesforce ca. −10 %, Snowflake +7 % (beide nicht in der Liste). Airbus gestern +6,4 %, Siemens Energy nach Hochstufung weiter fester. Morgen US-Arbeitsmarktbericht, Fed-Entscheid am 9.12. Kurse: TradingView, Abruf 10:18 Uhr (Xetra läuft schon, US-Kurse = Schluss 2.12.).",
+  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
  }
 ]
