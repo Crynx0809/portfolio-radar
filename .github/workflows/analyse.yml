@@ -18,6 +18,7 @@ on:
         default: abend
 permissions:
   contents: write
+  actions: write
   issues: write
   id-token: write
 concurrency: { group: prices, cancel-in-progress: false }
@@ -38,7 +39,9 @@ jobs:
           case "${{ github.event_name }}" in
             workflow_dispatch) kind="${{ github.event.inputs.kind }}" ;;
             push) kind=$(tr -dc 'a-z' < data/bot_trigger.txt | head -c 10)
-                  case "$kind" in morgen|abend) ;; *) if [ "$hm" -ge 1500 ]; then kind=abend; else kind=morgen; fi ;; esac ;;
+                  case "$kind" in morgen|abend) ;; *) if [ "$hm" -ge 1500 ]; then kind=abend; else kind=morgen; fi ;; esac
+                  # Der Claude-Baustein startet nicht bei „push“ → als Knopfdruck (workflow_dispatch) an sich selbst weiterreichen
+                  run=false; echo "relay=true" >> "$GITHUB_OUTPUT" ;;
             schedule)
               if   [ "$hm" -ge 0815 ] && [ "$hm" -lt 1200 ]; then kind=morgen
               elif [ "$hm" -ge 2200 ]; then kind=abend
@@ -52,6 +55,11 @@ jobs:
           if [ "$HAS_TOKEN" != "true" ]; then run=false; echo "::warning::Secret CLAUDE_CODE_OAUTH_TOKEN fehlt – Analyse übersprungen."; fi
           echo "kind=$kind" >> "$GITHUB_OUTPUT"; echo "run=$run" >> "$GITHUB_OUTPUT"
           echo "Lauf: $kind · ausführen: $run · Berlin $(TZ=Europe/Berlin date '+%a %H:%M %z') · Anlass: ${{ github.event_name }}"
+      - name: Als Knopfdruck weiterreichen
+        if: steps.when.outputs.relay == 'true'
+        run: |
+          gh workflow run analyse.yml --ref "${{ github.ref_name }}" -f kind="${{ steps.when.outputs.kind }}"
+          echo "Weitergereicht als Knopfdruck: ${{ steps.when.outputs.kind }}"
       - uses: actions/setup-python@v5
         if: steps.when.outputs.run == 'true'
         with: { python-version: "3.12" }
