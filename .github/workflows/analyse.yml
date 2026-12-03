@@ -1,13 +1,14 @@
 name: Analyse-Bot (Claude)
 # Morgen-Update 8:30 und Abendanalyse 22:05 (Berliner Zeit) – läuft direkt in GitHub mit Lenns Claude-Abo
 # (Secret CLAUDE_CODE_OAUTH_TOKEN, erzeugt mit `claude setup-token`). Dadurch entstehen keine neuen Chats in der Claude-App.
-# GitHub-Zeitpläne laufen in UTC: je Lauf zwei Zeiten (Winter/Sommer); nur die zur aktuellen Berliner Zeit passende wird ausgeführt.
 on:
+  # GitHub startet Zeitpläne oft verspätet (teils Stunden) oder lässt sie ausfallen. Deshalb mehrere Startversuche je Fenster;
+  # der erste, der durchkommt, macht die Analyse, die übrigen sehen in data/run.json, dass sie schon gelaufen ist, und enden sofort.
   schedule:
-    - cron: "30 7 * * 1-5"   # 8:30 Winterzeit (MEZ)
-    - cron: "30 6 * * 1-5"   # 8:30 Sommerzeit (MESZ)
-    - cron: "5 21 * * 1-5"   # 22:05 Winterzeit
-    - cron: "5 20 * * 1-5"   # 22:05 Sommerzeit
+    - cron: "17,47 6,7,8,9 * * 1-5"   # Morgen-Fenster 8:15–11:59 Berliner Zeit (Winter + Sommer)
+    - cron: "7,37 20,21,22 * * 1-5"   # Abend-Fenster 22:00–23:59 Berliner Zeit (Winter + Sommer)
+  push:
+    paths: ["data/bot_trigger.txt"]   # zum Anstoßen von außen: Datei ändern (Inhalt „morgen“ oder „abend“)
   workflow_dispatch:
     inputs:
       kind:
@@ -28,23 +29,29 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
+      - uses: actions/checkout@v4
       - name: Welcher Lauf?
         id: when
         run: |
-          off=$(TZ=Europe/Berlin date +%z)   # +0100 Winter, +0200 Sommer
+          hm=$(TZ=Europe/Berlin date +%H%M); today=$(TZ=Europe/Berlin date +%F)
           kind=""; run=true
-          case "${{ github.event_name }}:${{ github.event.schedule }}" in
-            "schedule:30 7 * * 1-5") kind=morgen; [ "$off" = "+0100" ] || run=false ;;
-            "schedule:30 6 * * 1-5") kind=morgen; [ "$off" = "+0200" ] || run=false ;;
-            "schedule:5 21 * * 1-5") kind=abend;  [ "$off" = "+0100" ] || run=false ;;
-            "schedule:5 20 * * 1-5") kind=abend;  [ "$off" = "+0200" ] || run=false ;;
-            *) kind="${{ github.event.inputs.kind }}" ;;
+          case "${{ github.event_name }}" in
+            workflow_dispatch) kind="${{ github.event.inputs.kind }}" ;;
+            push) kind=$(tr -dc 'a-z' < data/bot_trigger.txt | head -c 10)
+                  case "$kind" in morgen|abend) ;; *) if [ "$hm" -ge 1500 ]; then kind=abend; else kind=morgen; fi ;; esac ;;
+            schedule)
+              if   [ "$hm" -ge 0815 ] && [ "$hm" -lt 1200 ]; then kind=morgen
+              elif [ "$hm" -ge 2200 ]; then kind=abend
+              else run=false; fi
+              # schon gelaufen? (run.json: kind und Datum von heute)
+              if [ "$run" = true ]; then
+                done=$(python3 -c "import json;r=json.load(open('data/run.json'))[0];k={'morgen':'Morgen-Update','abend':'Abendanalyse'}['$kind'];print('ja' if r.get('kind','').startswith(k) and r.get('updated_at','')[:10]=='$today' else 'nein')" 2>/dev/null || echo nein)
+                [ "$done" = ja ] && { run=false; echo "Heute schon gelaufen – übersprungen."; }
+              fi ;;
           esac
           if [ "$HAS_TOKEN" != "true" ]; then run=false; echo "::warning::Secret CLAUDE_CODE_OAUTH_TOKEN fehlt – Analyse übersprungen."; fi
           echo "kind=$kind" >> "$GITHUB_OUTPUT"; echo "run=$run" >> "$GITHUB_OUTPUT"
-          echo "Lauf: $kind · ausführen: $run · Berlin $(TZ=Europe/Berlin date '+%a %H:%M %z')"
-      - uses: actions/checkout@v4
-        if: steps.when.outputs.run == 'true'
+          echo "Lauf: $kind · ausführen: $run · Berlin $(TZ=Europe/Berlin date '+%a %H:%M %z') · Anlass: ${{ github.event_name }}"
       - uses: actions/setup-python@v5
         if: steps.when.outputs.run == 'true'
         with: { python-version: "3.12" }
