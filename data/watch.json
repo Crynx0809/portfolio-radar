@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T07:07:32+00:00",
+ "generated_at": "2026-12-04T10:35:49+00:00",
  "watched": [
   {
    "ticker": "AMD",
@@ -44,18 +44,10 @@
   {
    "ticker": "NOVO-B",
    "name": "Novo Nordisk B",
-   "price": 38.695,
+   "price": 38.345,
    "stop": 30,
    "trigger": 37.5,
-   "gap_to_stop": 0.2898
-  },
-  {
-   "ticker": "SAP",
-   "name": "SAP SE",
-   "price": 186.02,
-   "stop": 178,
-   "trigger": 217,
-   "gap_to_stop": 0.0451
+   "gap_to_stop": 0.2782
   },
   {
    "ticker": "LLY",
@@ -64,6 +56,22 @@
    "stop": 1130,
    "trigger": 1410,
    "gap_to_stop": 0.2309
+  },
+  {
+   "ticker": "RHM",
+   "name": "Rheinmetall",
+   "price": 792.2,
+   "stop": 560,
+   "trigger": 800,
+   "gap_to_stop": 0.4146
+  },
+  {
+   "ticker": "ALV",
+   "name": "Allianz",
+   "price": 468.6,
+   "stop": 398,
+   "trigger": 480,
+   "gap_to_stop": 0.1774
   },
   {
    "ticker": "JPM",
@@ -116,10 +124,10 @@
   {
    "ticker": "DTE",
    "name": "Deutsche Telekom",
-   "price": 27.09,
+   "price": 27.51,
    "stop": 24.4,
    "trigger": 27,
-   "gap_to_stop": 0.1102
+   "gap_to_stop": 0.1275
   },
   {
    "ticker": "CCJ",
@@ -132,10 +140,10 @@
   {
    "ticker": "AIR",
    "name": "Airbus",
-   "price": 202.85,
+   "price": 202.6,
    "stop": 178,
    "trigger": 203,
-   "gap_to_stop": 0.1396
+   "gap_to_stop": 0.1382
   },
   {
    "ticker": "BRK-B",
@@ -180,10 +188,10 @@
   {
    "ticker": "1810",
    "name": "Xiaomi",
-   "price": 23.92,
+   "price": 24.02,
    "stop": 24.4,
    "trigger": 30,
-   "gap_to_stop": -0.0197
+   "gap_to_stop": -0.0156
   },
   {
    "ticker": "MU",
@@ -196,10 +204,10 @@
   {
    "ticker": "DHER",
    "name": "Delivery Hero",
-   "price": 37.25,
+   "price": 37.12,
    "stop": 33.5,
    "trigger": 38.0,
-   "gap_to_stop": 0.1119
+   "gap_to_stop": 0.1081
   },
   {
    "ticker": "CRWD",
@@ -241,7 +249,7 @@
    "group": "Aktien",
    "price": 490.43,
    "chg_pct": 0.0714,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "AMD-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -255,7 +263,7 @@
    "group": "Aktien",
    "price": 16.17,
    "chg_pct": 0.0306,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "APLD-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -269,13 +277,13 @@
    "group": "Aktien",
    "price": 164.58,
    "chg_pct": 0.1132,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "FTNT-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Fortinet über der Bestätigungsmarke 139,40 $",
    "text": "Kurs 164,58 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
-   "todo": "Schluss über 145 $ → Welle 5 läuft sicher; Teilgewinne bei 160–180 $."
+   "todo": "Schluss über 180 $ → Ziel ausgeschöpft, die Abendanalyse setzt ein neues Ziel."
   },
   {
    "ticker": "MRVL",
@@ -283,7 +291,7 @@
    "group": "Aktien",
    "price": 161.45,
    "chg_pct": 0.0489,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "MRVL-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -295,14 +303,14 @@
    "ticker": "NOVO-B",
    "name": "Novo Nordisk B",
    "group": "Aktien",
-   "price": 38.695,
-   "chg_pct": 0.0199,
-   "at": "2026-12-04T07:07+00:00",
+   "price": 38.345,
+   "chg_pct": -0.009,
+   "at": "2026-12-04T10:35+00:00",
    "id": "NOVO-B-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Novo Nordisk B über der Bestätigungsmarke 37,50 €",
-   "text": "Kurs 38,70 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 38,34 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 38,6 € (Hoch 16.11.) → Welle (3) läuft; Teilgewinne bei 40–42 €."
   },
   {
@@ -311,7 +319,7 @@
    "group": "Aktien",
    "price": 430.33,
    "chg_pct": -0.0064,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "V-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -325,7 +333,7 @@
    "group": "Aktien",
    "price": 1095.26,
    "chg_pct": 0.0046,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "COST-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -339,7 +347,7 @@
    "group": "Aktien",
    "price": 126.04,
    "chg_pct": -0.0047,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "WMT-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -351,14 +359,14 @@
    "ticker": "DTE",
    "name": "Deutsche Telekom",
    "group": "Aktien",
-   "price": 27.09,
-   "chg_pct": -0.0128,
-   "at": "2026-12-04T07:07+00:00",
+   "price": 27.51,
+   "chg_pct": 0.0155,
+   "at": "2026-12-04T10:35+00:00",
    "id": "DTE-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Deutsche Telekom über der Bestätigungsmarke 27,00 €",
-   "text": "Kurs 27,09 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 27,51 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 27 € → Ziel 29–30 €."
   },
   {
@@ -367,7 +375,7 @@
    "group": "Aktien",
    "price": 68.07,
    "chg_pct": 0.0126,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "CCJ-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -381,7 +389,7 @@
    "group": "Aktien",
    "price": 574.46,
    "chg_pct": -0.0026,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "BRK-B-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -395,7 +403,7 @@
    "group": "Aktien",
    "price": 210.08,
    "chg_pct": 0.0151,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "MOH-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -409,7 +417,7 @@
    "group": "Aktien",
    "price": 302.75,
    "chg_pct": 0.1427,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "ZS-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -423,7 +431,7 @@
    "group": "Aktien",
    "price": 150.57,
    "chg_pct": -0.0076,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "NVDA-zone-2026-12-04",
    "type": "zone",
    "level": "mittel",
@@ -435,15 +443,15 @@
    "ticker": "1810",
    "name": "Xiaomi",
    "group": "Aktien",
-   "price": 23.92,
-   "chg_pct": -0.0213,
-   "at": "2026-12-04T07:07+00:00",
+   "price": 24.02,
+   "chg_pct": -0.0172,
+   "at": "2026-12-04T10:35+00:00",
    "id": "1810-stop-2026-12-04",
    "type": "stop",
    "level": "hoch",
    "title": "Xiaomi unter dem Stop 24,40 $",
-   "text": "Kurs 23,92 $ (−2,1 % heute) liegt unter dem Stop 24,40 $. Laut Regel zählt der Schlusskurs (Xetra 17:30 Uhr, USA 22 Uhr).",
-   "todo": "Schluss unter 24,4 HK$ → Boden gescheitert, Ziel 21–23 HK$; nicht nachkaufen."
+   "text": "Kurs 24,02 $ (−1,7 % heute) liegt unter dem Stop 24,40 $. Laut Regel zählt der Schlusskurs (Xetra 17:30 Uhr, USA 22 Uhr).",
+   "todo": "Schluss unter 23 HK$ → Abwärtsziel 21–23 HK$ läuft; nicht nachkaufen."
   },
   {
    "ticker": "MU",
@@ -451,7 +459,7 @@
    "group": "Aktien",
    "price": 761.1,
    "chg_pct": 0.0578,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "MU-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -465,13 +473,13 @@
    "group": "Aktien",
    "price": 271.62,
    "chg_pct": 0.1353,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "CRWD-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "CrowdStrike über der Bestätigungsmarke 245,00 $",
    "text": "Kurs 271,62 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
-   "todo": "Schluss über 245 $ ohne Rücksetzer → Welle 4 vermutlich beendet, Ziel 265–290 $."
+   "todo": "Schluss über 290 $ → Ziel ausgeschöpft, die Abendanalyse setzt ein neues Ziel; Rest mit nachgezogenem Stop laufen lassen."
   },
   {
    "ticker": "VST",
@@ -479,7 +487,7 @@
    "group": "Aktien",
    "price": 133.72,
    "chg_pct": -0.0031,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "VST-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
@@ -493,7 +501,7 @@
    "group": "Aktien",
    "price": 270.04,
    "chg_pct": 0.0361,
-   "at": "2026-12-04T07:07+00:00",
+   "at": "2026-12-04T10:35+00:00",
    "id": "COHR-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
