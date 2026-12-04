@@ -1,45 +1,45 @@
 {
- "generated_at": "2026-12-03T20:57:36+00:00",
+ "generated_at": "2026-12-04T07:07:32+00:00",
  "watched": [
   {
    "ticker": "AMD",
    "name": "Advanced Micro Devices",
-   "price": 490.75,
+   "price": 490.43,
    "stop": 365,
    "trigger": 478,
-   "gap_to_stop": 0.3445
+   "gap_to_stop": 0.3436
   },
   {
    "ticker": "APLD",
    "name": "Applied Digital",
-   "price": 16.215,
+   "price": 16.17,
    "stop": 11.0,
    "trigger": 15.5,
-   "gap_to_stop": 0.4741
+   "gap_to_stop": 0.47
   },
   {
    "ticker": "BAC",
    "name": "Bank of America",
-   "price": 47.625,
+   "price": 47.49,
    "stop": 45.8,
    "trigger": 54.5,
-   "gap_to_stop": 0.0398
+   "gap_to_stop": 0.0369
   },
   {
    "ticker": "FTNT",
    "name": "Fortinet",
-   "price": 166.005,
+   "price": 164.58,
    "stop": 105,
    "trigger": 139.4,
-   "gap_to_stop": 0.581
+   "gap_to_stop": 0.5674
   },
   {
    "ticker": "MRVL",
    "name": "Marvell Technology",
-   "price": 162.045,
+   "price": 161.45,
    "stop": 119.0,
    "trigger": 155,
-   "gap_to_stop": 0.3617
+   "gap_to_stop": 0.3567
   },
   {
    "ticker": "NOVO-B",
@@ -60,58 +60,58 @@
   {
    "ticker": "LLY",
    "name": "Eli Lilly",
-   "price": 1394.06,
+   "price": 1390.95,
    "stop": 1130,
    "trigger": 1410,
-   "gap_to_stop": 0.2337
+   "gap_to_stop": 0.2309
   },
   {
    "ticker": "JPM",
    "name": "JPMorgan Chase",
-   "price": 321.255,
+   "price": 320.91,
    "stop": 274,
    "trigger": 325,
-   "gap_to_stop": 0.1725
+   "gap_to_stop": 0.1712
   },
   {
    "ticker": "V",
    "name": "Visa",
-   "price": 429.855,
+   "price": 430.33,
    "stop": 365,
    "trigger": 414.6,
-   "gap_to_stop": 0.1777
+   "gap_to_stop": 0.179
   },
   {
    "ticker": "COST",
    "name": "Costco",
-   "price": 1098.09,
+   "price": 1095.26,
    "stop": 875,
    "trigger": 1012,
-   "gap_to_stop": 0.255
+   "gap_to_stop": 0.2517
   },
   {
    "ticker": "WMT",
    "name": "Walmart",
-   "price": 126.025,
+   "price": 126.04,
    "stop": 108,
    "trigger": 125,
-   "gap_to_stop": 0.1669
+   "gap_to_stop": 0.167
   },
   {
    "ticker": "FCX",
    "name": "Freeport-McMoRan",
-   "price": 53.855,
+   "price": 53.82,
    "stop": 43.5,
    "trigger": 55,
-   "gap_to_stop": 0.238
+   "gap_to_stop": 0.2372
   },
   {
    "ticker": "CAT",
    "name": "Caterpillar",
-   "price": 597.37,
+   "price": 596.11,
    "stop": 500,
    "trigger": 613.6,
-   "gap_to_stop": 0.1947
+   "gap_to_stop": 0.1922
   },
   {
    "ticker": "DTE",
@@ -124,10 +124,10 @@
   {
    "ticker": "CCJ",
    "name": "Cameco",
-   "price": 68.23,
+   "price": 68.07,
    "stop": 56,
    "trigger": 66.1,
-   "gap_to_stop": 0.2184
+   "gap_to_stop": 0.2155
   },
   {
    "ticker": "AIR",
@@ -140,90 +140,58 @@
   {
    "ticker": "BRK-B",
    "name": "Berkshire Hathaway",
-   "price": 573.8,
+   "price": 574.46,
    "stop": 498,
    "trigger": 549,
-   "gap_to_stop": 0.1522
+   "gap_to_stop": 0.1535
   },
   {
    "ticker": "RACE",
    "name": "Ferrari",
-   "price": 400.19,
+   "price": 400.15,
    "stop": 368,
    "trigger": 407,
-   "gap_to_stop": 0.0875
-  },
-  {
-   "ticker": "RKLB",
-   "name": "Rocket Lab",
-   "price": 60.56,
-   "stop": 41.5,
-   "trigger": 62,
-   "gap_to_stop": 0.4593
-  },
-  {
-   "ticker": "OKLO",
-   "name": "Oklo",
-   "price": 22.985,
-   "stop": 15,
-   "trigger": 23.5,
-   "gap_to_stop": 0.5323
-  },
-  {
-   "ticker": "HOOD",
-   "name": "Robinhood",
-   "price": 73.57,
-   "stop": 59.5,
-   "trigger": 75.5,
-   "gap_to_stop": 0.2365
+   "gap_to_stop": 0.0874
   },
   {
    "ticker": "NOW",
    "name": "ServiceNow",
-   "price": 87.78,
+   "price": 87.75,
    "stop": 84,
    "trigger": 103.7,
-   "gap_to_stop": 0.045
+   "gap_to_stop": 0.0446
   },
   {
    "ticker": "MOH",
    "name": "Molina Healthcare",
-   "price": 208.965,
+   "price": 210.08,
    "stop": 170,
    "trigger": 210,
-   "gap_to_stop": 0.2292
-  },
-  {
-   "ticker": "META",
-   "name": "Meta Platforms",
-   "price": 630.28,
-   "stop": 565,
-   "trigger": 648.5,
-   "gap_to_stop": 0.1155
+   "gap_to_stop": 0.2358
   },
   {
    "ticker": "ZS",
    "name": "Zscaler",
-   "price": 304.4429,
+   "price": 302.75,
    "stop": 158,
    "trigger": 203,
-   "gap_to_stop": 0.9269
+   "gap_to_stop": 0.9161
   },
   {
    "ticker": "1810",
    "name": "Xiaomi",
-   "price": 24.44,
+   "price": 23.92,
    "stop": 24.4,
    "trigger": 30,
-   "gap_to_stop": 0.0016
+   "gap_to_stop": -0.0197
   },
   {
    "ticker": "MU",
    "name": "Micron Technology",
-   "price": 759.36,
+   "price": 761.1,
    "stop": 580.0,
    "trigger": 760,
-   "gap_to_stop": 0.3092
+   "gap_to_stop": 0.3122
   },
   {
    "ticker": "DHER",
@@ -236,26 +204,34 @@
   {
    "ticker": "CRWD",
    "name": "CrowdStrike",
-   "price": 273.9561,
+   "price": 271.62,
    "stop": 186,
    "trigger": 245,
-   "gap_to_stop": 0.4729
+   "gap_to_stop": 0.4603
   },
   {
    "ticker": "VST",
    "name": "Vistra",
-   "price": 134.01,
+   "price": 133.72,
    "stop": 92,
    "trigger": 128,
-   "gap_to_stop": 0.4566
+   "gap_to_stop": 0.4535
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor (TSMC, ADR)",
+   "price": 376.05,
+   "stop": 315.0,
+   "trigger": 387,
+   "gap_to_stop": 0.1938
   },
   {
    "ticker": "COHR",
    "name": "Coherent",
-   "price": 271.35,
+   "price": 270.04,
    "stop": 140,
    "trigger": 246,
-   "gap_to_stop": 0.9382
+   "gap_to_stop": 0.9289
   }
  ],
  "events": [
@@ -263,56 +239,56 @@
    "ticker": "AMD",
    "name": "Advanced Micro Devices",
    "group": "Aktien",
-   "price": 490.75,
-   "chg_pct": 0.0721,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "AMD-ausbruch-2026-12-03",
+   "price": 490.43,
+   "chg_pct": 0.0714,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "AMD-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Advanced Micro Devices über der Bestätigungsmarke 478,00 $",
-   "text": "Kurs 490,75 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 490,43 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 478 $ (Hoch 23.11.) → Boden bestätigt, Stop auf Einstand; Teilgewinne bei 505–560 $, großes Ziel 680–760 $."
   },
   {
    "ticker": "APLD",
    "name": "Applied Digital",
    "group": "Aktien",
-   "price": 16.215,
-   "chg_pct": 0.0335,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "APLD-ausbruch-2026-12-03",
+   "price": 16.17,
+   "chg_pct": 0.0306,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "APLD-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Applied Digital über der Bestätigungsmarke 15,50 $",
-   "text": "Kurs 16,21 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 16,17 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 15,5 $ → Boden bestätigt, Stop auf Einstand; Ziel 17–18,6 $."
   },
   {
    "ticker": "FTNT",
    "name": "Fortinet",
    "group": "Aktien",
-   "price": 166.005,
-   "chg_pct": 0.1229,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "FTNT-ausbruch-2026-12-03",
+   "price": 164.58,
+   "chg_pct": 0.1132,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "FTNT-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Fortinet über der Bestätigungsmarke 139,40 $",
-   "text": "Kurs 166,00 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 164,58 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 145 $ → Welle 5 läuft sicher; Teilgewinne bei 160–180 $."
   },
   {
    "ticker": "MRVL",
    "name": "Marvell Technology",
    "group": "Aktien",
-   "price": 162.045,
-   "chg_pct": 0.0528,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "MRVL-ausbruch-2026-12-03",
+   "price": 161.45,
+   "chg_pct": 0.0489,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "MRVL-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Marvell Technology über der Bestätigungsmarke 155,00 $",
-   "text": "Kurs 162,04 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 161,45 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 155 $ (Hoch 19.11.) → Welle (3) bestätigt, Stop auf Einstand; Ziel 170–180 $."
   },
   {
@@ -321,8 +297,8 @@
    "group": "Aktien",
    "price": 38.695,
    "chg_pct": 0.0199,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "NOVO-B-ausbruch-2026-12-03",
+   "at": "2026-12-04T07:07+00:00",
+   "id": "NOVO-B-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Novo Nordisk B über der Bestätigungsmarke 37,50 €",
@@ -333,42 +309,42 @@
    "ticker": "V",
    "name": "Visa",
    "group": "Aktien",
-   "price": 429.855,
-   "chg_pct": -0.0075,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "V-ausbruch-2026-12-03",
+   "price": 430.33,
+   "chg_pct": -0.0064,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "V-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Visa über der Bestätigungsmarke 414,60 $",
-   "text": "Kurs 429,86 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 430,33 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Über 414,5 $ → Ziel 430–450 $."
   },
   {
    "ticker": "COST",
    "name": "Costco",
    "group": "Aktien",
-   "price": 1098.09,
-   "chg_pct": 0.0072,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "COST-ausbruch-2026-12-03",
+   "price": 1095.26,
+   "chg_pct": 0.0046,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "COST-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Costco über der Bestätigungsmarke 1.012 $",
-   "text": "Kurs 1.098 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 1.095 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 1.090–1.100 $; Schluss über 1.100 $ (Rekord) → Ausbruch, Ziel 1.150–1.220 $."
   },
   {
    "ticker": "WMT",
    "name": "Walmart",
    "group": "Aktien",
-   "price": 126.025,
-   "chg_pct": -0.0049,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "WMT-ausbruch-2026-12-03",
+   "price": 126.04,
+   "chg_pct": -0.0047,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "WMT-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Walmart über der Bestätigungsmarke 125,00 $",
-   "text": "Kurs 126,03 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 126,04 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne/Ziel der laufenden Welle 3 bei 135–140 $; für einen Kauf in der Zone 112–115 $ gilt das Ziel 145–152 $."
   },
   {
@@ -377,8 +353,8 @@
    "group": "Aktien",
    "price": 27.09,
    "chg_pct": -0.0128,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "DTE-ausbruch-2026-12-03",
+   "at": "2026-12-04T07:07+00:00",
+   "id": "DTE-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Deutsche Telekom über der Bestätigungsmarke 27,00 €",
@@ -389,128 +365,144 @@
    "ticker": "CCJ",
    "name": "Cameco",
    "group": "Aktien",
-   "price": 68.23,
-   "chg_pct": 0.015,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "CCJ-ausbruch-2026-12-03",
+   "price": 68.07,
+   "chg_pct": 0.0126,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "CCJ-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Cameco über der Bestätigungsmarke 66,10 $",
-   "text": "Kurs 68,23 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 68,07 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 66,1 $ (altes Novembertief) → Boden bestätigt, Stop auf Einstand."
   },
   {
    "ticker": "BRK-B",
    "name": "Berkshire Hathaway",
    "group": "Aktien",
-   "price": 573.8,
-   "chg_pct": -0.0038,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "BRK-B-ausbruch-2026-12-03",
+   "price": 574.46,
+   "chg_pct": -0.0026,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "BRK-B-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Berkshire Hathaway über der Bestätigungsmarke 549,00 $",
-   "text": "Kurs 573,80 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 574,46 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 600–630 $ (laufende Welle 3); für einen Kauf in der Zone 515–525 $ gilt das nächste Ziel 630–660 $."
   },
   {
-   "ticker": "NU",
-   "name": "Nu Holdings",
+   "ticker": "MOH",
+   "name": "Molina Healthcare",
    "group": "Aktien",
-   "price": 12.1,
-   "chg_pct": -0.032,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "NU-zone-2026-12-03",
-   "type": "zone",
+   "price": 210.08,
+   "chg_pct": 0.0151,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "MOH-ausbruch-2026-12-04",
+   "type": "ausbruch",
    "level": "mittel",
-   "title": "Nu Holdings in der Einstiegszone",
-   "text": "Kurs 12,10 $ ist in die Zone 11,40 $–12,10 $ gelaufen.",
-   "todo": "12,1–13 $: halten bzw. nicht hinterherkaufen."
+   "title": "Molina Healthcare über der Bestätigungsmarke 210,00 $",
+   "text": "Kurs 210,08 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "todo": "Schluss über 210 $ → Fehlbruch; nicht hinterherkaufen."
   },
   {
    "ticker": "ZS",
    "name": "Zscaler",
    "group": "Aktien",
-   "price": 304.4429,
-   "chg_pct": 0.1491,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "ZS-ausbruch-2026-12-03",
+   "price": 302.75,
+   "chg_pct": 0.1427,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "ZS-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Zscaler über der Bestätigungsmarke 203,00 $",
-   "text": "Kurs 304,44 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 302,75 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Kurs folgt CRWD × 1,135; kein eigenes Signal."
   },
   {
    "ticker": "NVDA",
    "name": "Nvidia",
    "group": "Aktien",
-   "price": 149.79,
-   "chg_pct": -0.0127,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "NVDA-zone-2026-12-03",
+   "price": 150.57,
+   "chg_pct": -0.0076,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "NVDA-zone-2026-12-04",
    "type": "zone",
    "level": "mittel",
    "title": "Nvidia in der Einstiegszone",
-   "text": "Kurs 149,79 $ ist in die Zone 145,00 $–152,00 $ gelaufen.",
+   "text": "Kurs 150,57 $ ist in die Zone 145,00 $–152,00 $ gelaufen.",
    "todo": "152–172 $: abwarten, nicht hinterherkaufen."
   },
   {
    "ticker": "1810",
    "name": "Xiaomi",
    "group": "Aktien",
-   "price": 24.44,
-   "chg_pct": -0.0193,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "1810-stopnah-2026-12-03",
-   "type": "stop_nah",
+   "price": 23.92,
+   "chg_pct": -0.0213,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "1810-stop-2026-12-04",
+   "type": "stop",
+   "level": "hoch",
+   "title": "Xiaomi unter dem Stop 24,40 $",
+   "text": "Kurs 23,92 $ (−2,1 % heute) liegt unter dem Stop 24,40 $. Laut Regel zählt der Schlusskurs (Xetra 17:30 Uhr, USA 22 Uhr).",
+   "todo": "Schluss unter 24,4 HK$ → Boden gescheitert, Ziel 21–23 HK$; nicht nachkaufen."
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology",
+   "group": "Aktien",
+   "price": 761.1,
+   "chg_pct": 0.0578,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "MU-ausbruch-2026-12-04",
+   "type": "ausbruch",
    "level": "mittel",
-   "title": "Xiaomi nah am Stop",
-   "text": "Kurs 24,44 $ nur noch 0,2 % über dem Stop 24,40 $.",
-   "todo": "Schlusskurs beobachten. Schluss unter 24,4 HK$ → Boden gescheitert, Ziel 21–23 HK$; nicht nachkaufen."
+   "title": "Micron Technology über der Bestätigungsmarke 760,00 $",
+   "text": "Kurs 761,10 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "todo": "Schluss über 760 $ → Boden bestätigt; Ziel 820–890 $."
   },
   {
    "ticker": "CRWD",
    "name": "CrowdStrike",
    "group": "Aktien",
-   "price": 273.9561,
-   "chg_pct": 0.1451,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "CRWD-ausbruch-2026-12-03",
+   "price": 271.62,
+   "chg_pct": 0.1353,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "CRWD-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "CrowdStrike über der Bestätigungsmarke 245,00 $",
-   "text": "Kurs 273,96 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 271,62 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 245 $ ohne Rücksetzer → Welle 4 vermutlich beendet, Ziel 265–290 $."
   },
   {
    "ticker": "VST",
    "name": "Vistra",
    "group": "Aktien",
-   "price": 134.01,
-   "chg_pct": -0.001,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "VST-ausbruch-2026-12-03",
+   "price": 133.72,
+   "chg_pct": -0.0031,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "VST-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Vistra über der Bestätigungsmarke 128,00 $",
-   "text": "Kurs 134,01 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 133,72 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 128 $ → Erholung bestätigt, Ziel 140–142 $ (Hoch 3.11.) und 152 $."
   },
   {
    "ticker": "COHR",
    "name": "Coherent",
    "group": "Aktien",
-   "price": 271.35,
-   "chg_pct": 0.0411,
-   "at": "2026-12-03T20:57+00:00",
-   "id": "COHR-ausbruch-2026-12-03",
+   "price": 270.04,
+   "chg_pct": 0.0361,
+   "at": "2026-12-04T07:07+00:00",
+   "id": "COHR-ausbruch-2026-12-04",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Coherent über der Bestätigungsmarke 246,00 $",
-   "text": "Kurs 271,35 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 270,04 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 246 $ (Hoch 11.11.) → Welle 3 bestätigt, Stop auf Einstand; Teilgewinne bei 246–265 $, Ziel der Welle 3 290–320 $ (1,38–1,62 × Welle 1)."
   }
  ],
- "notified": []
+ "notified": [
+  "1810-stop-2026-12-04"
+ ]
 }
