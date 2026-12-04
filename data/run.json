@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-03T10:30:00+01:00",
+  "updated_at": "2026-12-04T11:20:00+01:00",
   "kind": "Morgen-Update",
-  "headline": "Nikkei und KOSPI fester, Hang Seng schwächer; US-Futures leicht im Minus. Xiaomi rutscht im Tagesverlauf unter den Stop 24,4 HK$ (Schluss knapp darüber), Nvidia nach Vorladung im China-Schmuggel-Verfahren zurück in der Zone – heute Huang-Anhörung im Senat.",
-  "market": "Gestern (2.12.): S&P 500 ±0 %, Nasdaq 100 −0,6 % (Nvidia −3,2 %), DAX heute früh +0,3 %. Nachbörslich Salesforce ca. −10 %, Snowflake +7 % (beide nicht in der Liste). Airbus gestern +6,4 %, Siemens Energy nach Hochstufung weiter fester. Morgen US-Arbeitsmarktbericht, Fed-Entscheid am 9.12. Kurse: TradingView, Abruf 10:18 Uhr (Xetra läuft schon, US-Kurse = Schluss 2.12.).",
+  "headline": "KI-Dämpfer über Nacht: WSJ meldet OpenAI deutlich unter dem Umsatzziel – US-Futures fallen (S&P ca. −1 %, Nasdaq stärker), Asien schwächer; Xiaomi schließt unter dem Stop, CrowdStrike und Fortinet nach Cyber-Rally im Ziel.",
+  "market": "Gestern (3.12.): S&P 500 +0,1 %, Nasdaq 100 +0,9 %; Cybersecurity +11 bis +14 % (NSA-Warnung), AMD +7,1 %, Micron +5,8 %, Marvell +4,9 %. Nachbörslich Nvidia/AMD ca. −2 bis −4 % (OpenAI-Bericht). Asien: Nikkei schwächer, Hang Seng −0,5 %, Taiwan deutlich im Minus. DAX heute früh ±0 %, Rheinmetall +3,7 %, Siemens Energy −2,5 %. Gold −2,8 %, Bitcoin −4,5 %, VIX 21. Heute 14:30 Uhr US-Arbeitsmarktbericht, Fed-Entscheid am 9.12. Kurse: TradingView, Abruf 11:10 Uhr (Xetra läuft, US-Kurse = Schluss 3.12.).",
   "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
  }
 ]

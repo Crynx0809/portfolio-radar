@@ -1,5 +1,35 @@
 [
  {
+  "id": "n_20261204_0830_openai",
+  "date": "2026-12-04",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "WSJ: OpenAI liegt ca. 20 % unter dem eigenen Q4-Umsatzziel – US-Futures fallen, KI-Werte unter Druck",
+  "summary": "Laut Wall Street Journal lag OpenAIs Jahres-Umsatzrate Ende November bei rund 50 Mrd. $ – kaum mehr als Ende September und fast 20 % unter dem internen Q4-Ziel. Nachbörslich fielen Nvidia, AMD und Intel um ca. 2–4 %, vorbörslich Neocloud-Werte wie CoreWeave und Nebius um 6–8 %. S&P-500-Futures ca. −1 %, Nasdaq-Futures deutlich stärker im Minus; Nikkei schloss am 3.12. −2,7 %. Betroffen vor allem KI-Werte aus der Liste (Nvidia, AMD, Micron, Marvell, Coherent, Applied Digital). Heute 14:30 Uhr zusätzlich US-Arbeitsmarktbericht.",
+  "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+ },
+ {
+  "id": "n_20261204_0830_cyber",
+  "date": "2026-12-03",
+  "ticker": "CRWD",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Cybersecurity-Rally nach NSA-Warnung: CrowdStrike +13,5 %, Zscaler +14,3 %, Fortinet +11,3 %",
+  "summary": "Die NSA warnte, dass KI-gestützte Angriffe eine ernste Gefahr für heutige Verschlüsselung seien; große Tech-Konzerne fordern den Umstieg auf Post-Quanten-Verschlüsselung. Cybersecurity-Werte sprangen zweistellig. CrowdStrike (271,6 $) und Fortinet (164,6 $) stehen damit im Kursziel – Teilgewinne, Stop auf Einstand, nicht hinterherkaufen.",
+  "url": "https://finance.yahoo.com/markets/article/the-nsa-just-issued-a-chilling-security-warning-crowdstrike-cloudflare-and-palo-alto-networks-stocks-are-soaring-102536720.html"
+ },
+ {
+  "id": "n_20261204_0830_1810",
+  "date": "2026-12-04",
+  "ticker": "1810",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Xiaomi schließt unter dem Stop 24,4 HK$ – Boden gescheitert",
+  "summary": "Xiaomi fiel am 4.12. um 1,7 % auf 24,02 HK$ (Tief 23,72 HK$) und schloss damit unter dem Stop 24,4 HK$ und unter der Invalidierung 23,58 HK$ im Tagesverlauf. Belastend bleiben die hohen Speicherkosten und die auslaufende Haltefrist für Aktien von Mitgründer Lin Bin; dazu ein schwacher Hongkonger Markt. Nächstes Abwärtsziel 21–23 HK$.",
+  "url": ""
+ },
+ {
   "id": "n_20261203_0830_nvda",
   "date": "2026-12-02",
   "ticker": "NVDA",
@@ -268,55 +298,5 @@
   "headline": "Fed-Gouverneur Waller bringt Zinserhöhung um 0,5 Prozentpunkte im Dezember ins Spiel",
   "summary": "Waller hält eine Anhebung um 50 Basispunkte am 9.12. oder eine straffere Politik bis 2027 für möglich. Am Mittwoch kommt die PCE-Inflation (erwartet ca. 3,8 %). Risiko für die Erholung.",
   "url": "https://www.swissinfo.ch/eng/us-stock-futures-bounce-on-wall-street-buy-calls:-markets-wrap/92421262"
- },
- {
-  "id": "n_20261120_close",
-  "date": "2026-11-20",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Tech-Crash zum Wochenschluss: Nasdaq 100 −5,6 %, S&P 500 −3,7 % – S&P 500 und Dow in der Korrektur, Nasdaq ohne Jahresgewinn",
-  "summary": "Der Chip-Ausverkauf weitete sich zum breiten Abverkauf aus: S&P 500 schließt bei ca. 6.910 Punkten (Woche −8,6 %), Nasdaq 100 bei ca. 25.030 (Woche −10,4 %), VIX ca. 36. Auslöser: Zweifel an der Rendite der KI-Investitionen, schwacher zweiter Handelstag von Anthropic, Asien −5 bis −6 % und erwartete Fed-Zinserhöhung im Dezember. Gold −4,5 %, Bitcoin ca. 58.600 $.",
-  "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-20-2026"
- },
- {
-  "id": "n_20261120_chips",
-  "date": "2026-11-20",
-  "ticker": "AMD",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Chipwerte brechen ein: AMD −13 %, Nvidia −14 %, Micron −14 %, Marvell −12 %, TSMC −9 %",
-  "summary": "AMD zusätzlich belastet durch Berichte über Firmware-Sicherheitsprobleme und China-Bezug (nach dem Hunterbrook-Short); Micron durch Sorgen um die Speichernachfrage. Nvidia fällt auf den tiefsten Stand seit Mai 2025, Micron, Marvell, TSMC und Nvidia schließen unter ihren Stops.",
-  "url": "https://www.fool.com/coverage/stock-market-today/2026/11/20/stock-market-midday-nov-20-nasdaq-plunges-nearly-3-as-amd-and-micron-lead-a-brutal-semiconductor-sell-off/"
- },
- {
-  "id": "n_20261120_apld",
-  "date": "2026-11-20",
-  "ticker": "APLD",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Applied Digital −18 % auf 11,49 $ – Schluss unter dem Stop 13,2 $",
-  "summary": "Hoch verschuldete KI-Rechenzentrumswerte (CoreWeave, Nebius, Applied Digital) wurden im Tech-Crash besonders stark verkauft. Der Depot-Stop 13,2 $ und die große Absicherung 12 $ sind per Schlusskurs gebrochen.",
-  "url": "https://www.tikr.com/blog/applied-digital-sinks-15-as-data-center-rout-deepens-remain-in-gridlock"
- },
- {
-  "id": "2026-11-20-1755-markt",
-  "date": "2026-11-20",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Chip-Ausverkauf vertieft sich: Nasdaq ca. −2 %, S&P 500 ca. −1 %, Nvidia auf Tief seit Mai 2025",
-  "summary": "Am Vormittag (US-Zeit) fallen Micron (ca. −11 %), AMD (ca. −10 %), Broadcom (ca. −9 %), TSMC (ca. −7 %) und Nvidia (ca. −7 %, 136 $). Zweifel, ob sich die KI-Investitionen auszahlen, dazu Schwäche von Anthropic am zweiten Handelstag. VIX über 30, Dow-Werte stabiler; 10-jährige US-Rendite fällt auf ca. 4,99 %.",
-  "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-20-2026"
- },
- {
-  "id": "2026-11-20-1755-apld",
-  "date": "2026-11-20",
-  "ticker": "APLD",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Applied Digital ca. −16 % unter den Stop: Abverkauf hoch verschuldeter KI-Rechenzentrumswerte",
-  "summary": "Applied Digital fällt auf ein 52-Wochen-Tief um 11,8 $ (seit Jahresbeginn rund −50 %). Händler verweisen auf Finanzierungssorgen bei den sogenannten Neoclouds; Core Scientific und TeraWulf ebenfalls zweistellig im Minus. Eine eigene Firmenmeldung gibt es nicht.",
-  "url": "https://247wallst.com/investing/2026/11/20/applied-digital-and-core-scientific-sink-12-as-ai-infrastructure-sell-off-deepens-terawulf-tumbles-10/"
  }
 ]

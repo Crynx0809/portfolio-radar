@@ -1,5 +1,26 @@
 [
  {
+  "id": "a_20261204_0830_1810",
+  "at": "2026-12-04T11:20:00+01:00",
+  "ticker": "1810",
+  "level": "hoch",
+  "text": "Xiaomi: Schluss 24,02 HK$ am 4.12. unter dem Stop 24,4 HK$ (Tief 23,72 HK$) – Boden gescheitert. Wer noch hält: raus; keine neuen Käufe. Abwärtsziel 21–23 HK$; neue Zone in der Abendanalyse."
+ },
+ {
+  "id": "a_20261204_0830_ki",
+  "at": "2026-12-04T11:20:00+01:00",
+  "ticker": "Markt",
+  "level": "hoch",
+  "text": "KI-Gegenwind heute: WSJ meldet, OpenAI liegt ca. 20 % unter dem Q4-Umsatzziel; S&P-Futures ca. −1 %, Nasdaq-Futures deutlich schwächer, um 14:30 Uhr US-Arbeitsmarktbericht. Die Ausbrüche von gestern (AMD über 478 $, Marvell über 155 $, Micron über 760 $, Coherent über 246 $, Applied Digital über 15,5 $) zählen nur, wenn der Schluss heute darüber bleibt – nicht hinterherkaufen. Nvidia in der Zone 145–152 $: wenn, nur klein, Stop 136 $."
+ },
+ {
+  "id": "a_20261204_0830_cyber",
+  "at": "2026-12-04T11:20:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Ziel erreicht nach der Cyber-Rally (3.12.): CrowdStrike 271,6 $ (Ziel 265–290 $), Fortinet 164,6 $ (Ziel 160–180 $) – Teilgewinne, Stop auf Einstand, nicht hinterherkaufen. Zscaler 302,8 $ folgt CrowdStrike (Übernahme), weiter meiden."
+ },
+ {
   "id": "a_20261203_0830_1810",
   "at": "2026-12-03T10:30:00+01:00",
   "ticker": "1810",
