@@ -86,7 +86,7 @@ Zahlen-Termine (react, react_avg = Ø Sprung). Nutzen: Steht ein Wert ≤ 10 Tag
 Alle Werte (group „Aktien“): AMD, GOOGL, AMZN, APLD, BAC, FTNT, MRVL, NOVO-B, SAP, LLY, ISRG, XOM, RHM, ENR, GEV, NEE, ALV, JPM, V, COST, WMT, FCX, CAT, DTE, CCJ, AIR, BRK-B, RACE, MELI,
 RKLB, OKLO, HIMS, NU, HOOD, MBG (Mercedes-Benz Group, XETR), TTD (The Trade Desk), NOW (ServiceNow), MOH (Molina Healthcare), NKE (Nike).
 Aus Wünschen (4.11.26): META, ADBE, ZS (Zscaler), NVDA, INTC, EL (Estée Lauder), ZTS (Zoetis), MRNA (Moderna), 1810 (Xiaomi, HKEX, Währung HKD),
-BABA (Alibaba), MU (Micron), TEAM (Atlassian). Seit 5.11.26: GRAB (Grab Holdings). Seit 25.11.26: COHR (Coherent).
+BABA (Alibaba), MU (Micron), TEAM (Atlassian). Seit 5.11.26: GRAB (Grab Holdings). Seit 25.11.26: COHR (Coherent). Seit 7.12.26: ACHR (Archer Aviation).
 EUR: NOVO-B, SAP, RHM, ENR, ALV, DTE, AIR, MBG; HKD: 1810; sonst USD.
 Dazu kommen Werte aus erledigten Aktien-Wünschen (siehe unten).
 
