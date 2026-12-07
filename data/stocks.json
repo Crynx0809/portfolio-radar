@@ -7847,5 +7847,164 @@
   "horizon_end": "2026-12-29",
   "horizon_text": "Ziel in ca. 2–4 Wochen (bis ca. Ende Dez.)",
   "entry_eta_text": ""
+ },
+ {
+  "ticker": "ACHR",
+  "name": "Archer Aviation",
+  "sector": "Luftfahrt / Flugtaxis (eVTOL)",
+  "tv_symbol": "NYSE:ACHR",
+  "currency": "USD",
+  "group": "Aktien",
+  "alert": "mittel",
+  "status": "boden",
+  "bias": "neutral",
+  "entry_type": "Rücksetzer",
+  "entry_low": 2.9,
+  "entry_high": 3.15,
+  "stop": 2.6,
+  "invalidation": 2.67,
+  "trigger": 3.62,
+  "target_low": 4.3,
+  "target_high": 4.8,
+  "waves": [
+   {
+    "d": "2026-08-10",
+    "p": 7.29,
+    "l": "Hoch"
+   },
+   {
+    "d": "2026-11-25",
+    "p": 2.67,
+    "l": "Tief"
+   },
+   {
+    "d": "2026-12-03",
+    "p": 3.62,
+    "l": "1"
+   }
+  ],
+  "wave_primary": "Seit dem Hoch 7,29 $ (10.8.) fiel die Aktie fast ohne Pause auf 2,67 $ (25.11., −63 %). Seitdem Gegenbewegung bis 3,62 $ (3.12., +36 %) – möglicherweise Welle 1 eines Bodens. Jetzt läuft Welle 2 zurück. Kaufzone 2,90–3,15 $ (50–78 % der Welle 1), danach Welle 3 Richtung 4,30–4,80 $ (altes Juli-Tief und 50-Tage-Linie).",
+  "wave_alt": "Die Erholung ist nur eine Pause im Abwärtstrend: Schluss unter 2,67 $ → neues Tief Richtung 2,00–2,40 $.",
+  "plan": "Entwickelt elektrische Flugtaxis (Midnight) und hat am 1.12. drei Boeing-Töchter übernommen (Wisk, Insitu, SkyGrid) – Boeing ist jetzt größter Aktionär. Kaum Umsatz, hoher Geldverbrauch, Kurs schwankt stark (Ø ~9 % pro Tag). Spekulativ: nur kleine Position. Die Zone liegt auf dünnem Jahres-Volumen (dort wurde erst seit November gehandelt) – deshalb Stop knapp unter dem Tief 2,67 $.",
+  "news_brief": "4.12.: −4,8 % auf 3,38 $ – Archer streicht rund 20 % der Stellen nach der Boeing-Übernahme, Ziel 150–190 Mio. $ Einsparung pro Jahr. 1.12.: Übernahme von Wisk, Insitu und SkyGrid von Boeing abgeschlossen (bezahlt in Aktien). Ende Nov.: Testflüge mit Pilot in Los Angeles nach FAA-Freigabe. Barmittel ca. 1,35 Mrd. $ (30.9.). Seit Jahresbeginn rund −60 %.",
+  "next_event": "Q4-Zahlen (ca. Ende Feb.)",
+  "next_event_date": "2027-02-26",
+  "action": "Neu aufgenommen. Nicht hinterherkaufen: Kauforder gestaffelt in der Zone 2,90–3,15 $, Stop 2,60 $. Bestätigung erst über 3,62 $.",
+  "if_up": "Schluss über 3,62 $ (Hoch 3.12.) → Welle 3 bestätigt, Stop auf Einstand; Ziel 4,30–4,80 $.",
+  "if_wait": "3,15–3,62 $: keine neuen Käufe, Kauforders in der Zone 2,90–3,15 $ liegen lassen.",
+  "if_down": "Schluss unter 2,60 $ → neues Tief, Ziel 2,00–2,40 $; Plan ungültig.",
+  "pros": [
+   "Boeing als größter Aktionär, Übernahme bringt erstmals echten Umsatz (Insitu-Drohnen)",
+   "Viel Bargeld (~1,35 Mrd. $), Stellenabbau senkt Kosten",
+   "Analysten-Kursziel ≈ 10 $ weit über dem Kurs"
+  ],
+  "cons": [
+   "Kaum eigener Umsatz, Verlust ~600 Mio. $ im Jahr",
+   "Zulassung (FAA) für den Linienbetrieb steht noch aus",
+   "Abwärtstrend seit über einem Jahr, Boden unbestätigt"
+  ],
+  "risk": "Kommt die Zulassung später oder braucht Archer neues Geld (Kapitalerhöhung), kann das Tief 2,67 $ fallen und der Kurs schnell Richtung 2 $ laufen.",
+  "lt_view": "spekulativ",
+  "lt_conf": "niedrig",
+  "lt_target_low": 6.3,
+  "lt_target_high": 7.3,
+  "lt_stop": 2.4,
+  "lt_until": "Ende 2027",
+  "lt_entry_low": 2.9,
+  "lt_entry_high": 3.3,
+  "lt_text": "Großer Anstieg vom Tief 1,62 $ (Dez. 2022) bis 14,62 $ (Okt. 2025), danach Absturz bis 2,67 $ (Nov. 2026, −82 %). Hält das Tief, ist eine Erholung bis 6,30–7,30 $ (meistgehandelter Bereich des letzten Jahres, Hochs Mai/Aug. 2026) realistisch.",
+  "ew": {
+   "kurz": {
+    "count": [
+     {
+      "d": "2026-08-10",
+      "p": 7.29,
+      "l": "Hoch"
+     },
+     {
+      "d": "2026-11-25",
+      "p": 2.67,
+      "l": "Tief"
+     },
+     {
+      "d": "2026-12-03",
+      "p": 3.62,
+      "l": "1"
+     }
+    ],
+    "path": [
+     {
+      "p": 3.03,
+      "l": "2"
+     },
+     {
+      "p": 4.55,
+      "l": "3"
+     }
+    ],
+    "alt": {
+     "path": [
+      {
+       "p": 2.2
+      }
+     ],
+     "label": "alt. neues Tief 2,0–2,4 $",
+     "prob": 45
+    },
+    "up": 3.62,
+    "down": 2.6
+   },
+   "lang": {
+    "count": [
+     {
+      "d": "2022-12-26",
+      "p": 1.62,
+      "l": "Tief"
+     },
+     {
+      "d": "2025-10-13",
+      "p": 14.62,
+      "l": "[1]"
+     },
+     {
+      "d": "2026-11-23",
+      "p": 2.67,
+      "l": "[2]?"
+     }
+    ],
+    "path": [
+     {
+      "p": 6.8,
+      "l": "(1)"
+     }
+    ],
+    "alt": {
+     "path": [
+      {
+       "p": 1.8
+      }
+     ],
+     "label": "alt. Richtung Tief 2022",
+     "prob": 50
+    },
+    "up": 7.29,
+    "down": 2.4
+   }
+  },
+  "support_low": 2.9,
+  "support_high": 3.15,
+  "price": 3.38,
+  "price_date": "2026-12-04",
+  "range_low": 2.67,
+  "range_high": 9.29,
+  "chg_note": "−4,8 % am 4.12.",
+  "updated_at": "2026-12-07T15:10:00+01:00",
+  "lt_consensus": 9.98,
+  "lt_analysts": 9,
+  "horizon_weeks_low": 3,
+  "horizon_weeks_high": 6,
+  "horizon_end": "2027-01-18",
+  "horizon_text": "Ziel in ca. 3–6 Wochen (bis ca. Mitte Jan.)",
+  "entry_eta_text": "Einstiegszone in ca. 1–2 Wochen (bis ca. Mitte Dez.)"
  }
 ]
