@@ -1,5 +1,25 @@
 [
  {
+  "id": "n_20261207_0830_nvda",
+  "date": "2026-12-07",
+  "ticker": "NVDA",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Nvidia reicht Quartalsbilanz verspätet ein und meldet Schwächen in den Finanzkontrollen",
+  "summary": "Nach Börsenschluss am Freitag hat Nvidia bei der SEC angezeigt, das 10-Q fürs 3. Quartal nicht fristgerecht einzureichen; es soll bis 9.12. folgen. Grund ist die Untersuchung des Aufsichtsrats zu Jensen Huangs Verbindungen zu einem Ex-Manager von Megaspeed (Singapur); Interessenkonflikte seien nicht wie vorgeschrieben gemeldet worden. Erste verspätete Quartalsbilanz seit 2006. Die Aktie fiel schon am Freitag um 7,8 % auf 138,8 $.",
+  "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
+ },
+ {
+  "id": "n_20261207_0830_ki",
+  "date": "2026-12-04",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "KI-Ausverkauf am Freitag: Nasdaq 100 −2,6 %, Chipwerte bis −8 %; US-Arbeitsmarkt schwach (−6.000 Stellen)",
+  "summary": "Der OpenAI-Bericht und Nvidias Bilanz-Probleme drückten KI-Werte: Oklo −13 %, Applied Digital −10,4 %, Coherent −9,5 %, AMD −8 %, Nvidia −7,8 %, Intel −7,2 %, Rocket Lab −7 %, GE Vernova −6,7 %, Marvell −5,9 %. S&P 500 −1,5 %. Der US-Arbeitsmarkt verlor im November 6.000 Stellen (erwartet +90.000), die Vormonate wurden um 78.000 gesenkt; Arbeitslosenquote 4,0 %. Gewinner: Fortinet +8,3 %, Zoetis +3,7 %, Eli Lilly +2,4 %.",
+  "url": "https://www.foxbusiness.com/economy/us-jobs-report-november-2026"
+ },
+ {
   "id": "n_20261204_0830_openai",
   "date": "2026-12-04",
   "ticker": "Markt",
@@ -278,25 +298,5 @@
   "headline": "CrowdStrike will Zscaler im Aktientausch übernehmen – Zscaler schließt +17,7 %, CrowdStrike −8,9 %",
   "summary": "Reiner Aktientausch: 1,135 CrowdStrike-Aktien je Zscaler-Aktie, rechnerisch ca. 260 $ je Aktie und rund 34 % Aufschlag auf den Freitagsschluss. Ziel ist ein Anbieter für Endgeräte- und Netzwerksicherheit. CrowdStrike verliert vorbörslich wegen der Verwässerung.",
   "url": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-chip-stocks-lead-124424524.html"
- },
- {
-  "id": "n_20261123_markt",
-  "date": "2026-11-23",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Erholung nach der Crash-Woche: US-Futures Nasdaq 100 ca. +3 %, S&P 500 ca. +2,2 % – Chipwerte vorbörslich +5 bis +9 %",
-  "summary": "Nach sieben Verlusttagen in Folge setzen Strategen (u. a. Morgan Stanley) auf eine Gegenbewegung; Stützungsmaßnahmen in Asien am Wochenende helfen. Vorbörslich Nvidia ca. +7–9 %, AMD ca. +4–6 %, Marvell ca. +6 %, Micron ca. +7 %, Applied Digital ca. +10 %. VIX ca. 31 (−13 %), 10-jährige US-Rendite 4,92 %, Öl ca. −1,5 %. Goldman und andere warnen: technische Erholung, die Kapitulation fehle noch.",
-  "url": "https://www.swissinfo.ch/eng/us-stock-futures-bounce-on-wall-street-buy-calls:-markets-wrap/92421262"
- },
- {
-  "id": "n_20261123_fed",
-  "date": "2026-11-23",
-  "ticker": "Markt",
-  "impact": "mittel",
-  "direction": "negativ",
-  "headline": "Fed-Gouverneur Waller bringt Zinserhöhung um 0,5 Prozentpunkte im Dezember ins Spiel",
-  "summary": "Waller hält eine Anhebung um 50 Basispunkte am 9.12. oder eine straffere Politik bis 2027 für möglich. Am Mittwoch kommt die PCE-Inflation (erwartet ca. 3,8 %). Risiko für die Erholung.",
-  "url": "https://www.swissinfo.ch/eng/us-stock-futures-bounce-on-wall-street-buy-calls:-markets-wrap/92421262"
  }
 ]

@@ -1,17 +1,5 @@
 [
  {
-  "id": "e_nvda_20261203",
-  "date": "2026-12-03",
-  "ticker": "NVDA",
-  "event": "Jensen Huang sagt vor dem US-Senat aus (China-Exportkontrollen)"
- },
- {
-  "id": "e_jobs_20261204",
-  "date": "2026-12-04",
-  "ticker": "Markt",
-  "event": "US-Arbeitsmarktbericht November"
- },
- {
   "id": "e_adbe_20261209",
   "date": "2026-12-09",
   "ticker": "ADBE",
@@ -22,6 +10,12 @@
   "date": "2026-12-09",
   "ticker": "Markt",
   "event": "Fed-Zinsentscheid (8./9.12.) – Erhöhung erwartet, evtl. 0,5 Punkte"
+ },
+ {
+  "id": "e_nvda_10q",
+  "date": "2026-12-09",
+  "ticker": "NVDA",
+  "event": "Spätester Termin für Nvidias verspätete Quartalsbilanz (10-Q)"
  },
  {
   "id": "e_tsm_20261210",

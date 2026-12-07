@@ -1,5 +1,19 @@
 [
  {
+  "id": "a_20261207_0830_nvda",
+  "at": "2026-12-07T12:50:00+01:00",
+  "ticker": "NVDA",
+  "level": "hoch",
+  "text": "Nvidia 138,8 $ (−7,8 % am Freitag) unter der Zone 145–152 $, nur 2 % über dem Stop 136 $. Nachbörslich: 10-Q verspätet, Schwächen in den Finanzkontrollen (Huang-Untersuchung), Abgabe bis 9.12. Keine Käufe; Schluss unter 136 $ → raus."
+ },
+ {
+  "id": "a_20261207_0830_markt",
+  "at": "2026-12-07T12:50:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Nach dem KI-Ausverkauf am Freitag nah am Stop: ServiceNow 84,5 $ (Stop 84 $), Bank of America 46,8 $ (Stop 45,8 $). Ziel erreicht bzw. überschritten: Fortinet 178,3 $ (Ziel 160–180 $, Teilgewinne), CrowdStrike 267,3 $ (265–290 $), Zscaler 296,9 $, Molina 215,2 $. Xiaomi bleibt unter dem Stop (24,2 HK$). Zahlen diese Woche: Adobe 9.12., Costco 10.12."
+ },
+ {
   "id": "a_20261204_0830_1810",
   "at": "2026-12-04T11:20:00+01:00",
   "ticker": "1810",
