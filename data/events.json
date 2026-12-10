@@ -1,27 +1,15 @@
 [
  {
-  "id": "e_adbe_20261209",
-  "date": "2026-12-09",
-  "ticker": "ADBE",
-  "event": "Q4-Zahlen"
- },
- {
-  "id": "e_fed_1209",
-  "date": "2026-12-09",
-  "ticker": "Markt",
-  "event": "Fed-Zinsentscheid (8./9.12.) – Erhöhung erwartet, evtl. 0,5 Punkte"
- },
- {
-  "id": "e_nvda_10q",
-  "date": "2026-12-09",
-  "ticker": "NVDA",
-  "event": "Spätester Termin für Nvidias verspätete Quartalsbilanz (10-Q)"
- },
- {
   "id": "e_tsm_20261210",
   "date": "2026-12-10",
   "ticker": "TSM",
   "event": "November-Umsatz"
+ },
+ {
+  "id": "e_cost_20261210",
+  "date": "2026-12-10",
+  "ticker": "COST",
+  "event": "Q1-Zahlen (nach US-Börsenschluss)"
  },
  {
   "id": "e_mu_20261223",

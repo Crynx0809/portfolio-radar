@@ -1,5 +1,35 @@
 [
  {
+  "id": "n_20261210_0830_fed",
+  "date": "2026-12-09",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Fed erhöht den Leitzins um 0,25 Punkte auf 4,00–4,25 % und signalisiert zwei weitere Erhöhungen 2027",
+  "summary": "Einstimmiger Beschluss (12:0), die zweite Erhöhung 2026. Laut Projektion liegt der Zins Ende 2027 bei 4,6 %. Der S&P 500 fiel danach zeitweise um ca. 1,4 %, schloss aber fast unverändert (7.258 Punkte, Nasdaq 100 +0,6 %). Die langen Zinsen gaben nach. Trump fordert weiter Zinssenkungen.",
+  "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+ },
+ {
+  "id": "n_20261210_0830_adbe",
+  "date": "2026-12-09",
+  "ticker": "ADBE",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Adobe übertrifft die Erwartungen im 4. Quartal, enttäuscht aber mit der Prognose 2027 – nachbörslich ca. −6 %",
+  "summary": "Umsatz +11 % auf 6,87 Mrd. $, Gewinn je Aktie 6,38 $ (erwartet 6,33 $). Die Umsatzprognose 2027 von 27,9–28,1 Mrd. $ liegt rund 1 Mrd. $ unter der Erwartung. Die Aktie fiel nachbörslich auf etwa 195 $ (Schluss 208,1 $), nahe am 52-Wochen-Tief von 190,1 $. Es war der erste Bericht unter dem neuen CEO Anil Chakravarthy.",
+  "url": "https://stockanalysis.com/news/adbe-q4-fy2026-earnings-weak-outlook/"
+ },
+ {
+  "id": "n_20261210_0830_nvda",
+  "date": "2026-12-09",
+  "ticker": "NVDA",
+  "impact": "hoch",
+  "direction": "neutral",
+  "headline": "Nvidia reicht das verspätete 10-Q ein: Kontrollschwächen bestätigt, laut Bericht keine Korrektur früherer Zahlen",
+  "summary": "Das Quartalsdokument kam fristgerecht am 9.12. Es bestätigt Schwächen in den Finanzkontrollen und nennt eine Exportprüfung in Taiwan (mögliche Strafen) sowie Behörden-Ermittlungen zu CEO Huang. Frühere Abschlüsse müssen laut Bericht nicht korrigiert werden. Die Aktie schloss am 9.12. bei 132,8 $ (+2,3 %), aber unter dem Stop 136 $. Zuvor hatte sie in vier Tagen über 16 % verloren.",
+  "url": "https://investinglive.com/stocks/nvidia-s-stop-start-10-q-carries-three-warnings-yet-shares-finish-after-hours-higher/"
+ },
+ {
   "id": "n_20261207_0830_nvda",
   "date": "2026-12-07",
   "ticker": "NVDA",
@@ -158,145 +188,5 @@
   "headline": "Moderna +6,6 % – Start einer Ebola-Impfstoffstudie in Uganda",
   "summary": "Moderna hat eine Studie mit einem mRNA-Ebola-Impfstoff in Uganda begonnen. Kurs 243,8 $, Bestätigungsmarke 254,5 $ nah, Zone 180–200 $ weit darunter.",
   "url": "https://www.gurufocus.com/news/9230408/moderna-mrna-starts-ebola-vaccine-trial-in-uganda-as-shares-rise-2"
- },
- {
-  "id": "n_20261127_2245_close",
-  "date": "2026-11-27",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Black-Friday-Halbtag: Nasdaq +2,3 %, S&P 500 +1,6 %, Dow +1,2 % – Halbleiterindex fast +5 %",
-  "summary": "Im verkürzten Handel erholten sich Chip- und KI-Werte weiter (Micron +7,6 %, Marvell +7,3 %, AMD +4,6 %, Coherent +14 %). Die Woche endet für den Nasdaq mit rund +1 %, der Halbleiterindex liegt auf Wochensicht trotz der Erholung im Minus. Dämpfer: 10-jährige US-Rendite um 4,9 % nach der Anhebung des Q3-Wachstums auf 4,3 %, der Markt rechnet weiter mit einer Fed-Zinserhöhung im Dezember.",
-  "url": "https://finance.yahoo.com/markets/live/stock-market-today-firday-november-27-dow-sp-500-nasdaq-black-friday-holiday-091152065.html"
- },
- {
-  "id": "n_20261127_rhm_cmd",
-  "date": "2026-11-27",
-  "ticker": "RHM",
-  "impact": "mittel",
-  "direction": "neutral",
-  "headline": "Rheinmetall senkt beim Kapitalmarkttag das Umsatzziel 2030 auf 33–37 Mrd. € – Aktie steigt trotzdem",
-  "summary": "Nach Projektverzögerungen (u. a. Arminius) und dem verlorenen F126-Auftrag plant Rheinmetall vorsichtiger; das alte Ziel lag bei rund 50 Mrd. €. Der Markt hatte Schlimmeres befürchtet: Xetra-Schluss 791,1 € (+3,3 %), Tageshoch 814 €.",
-  "url": "https://mlq.ai/news/rheinmetall-cuts-2030-sales-goal-to-33-37-billion-wins-romania-lynx-order/"
- },
- {
-  "id": "n_20261126_2245_dax",
-  "date": "2026-11-26",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "DAX erholt sich um 2,1 % auf 25.216 Punkte – US-Börsen wegen Thanksgiving geschlossen",
-  "summary": "Nach dem Rutsch auf den tiefsten Stand seit Juli folgte der DAX der Wende der US-Techwerte vom Mittwochnachmittag. Gefragt waren KI-, Rohstoff- und Autowerte: Rheinmetall +4,1 %, Siemens Energy +4,0 %, Mercedes +3,1 %, SAP +2,3 %, Airbus +2,0 %. In den USA kein Handel, Freitag verkürzt.",
-  "url": "https://www.ariva.de/news/roundup-aktien-frankfurt-schluss-erholung-deutsche-bank-12221903"
- },
- {
-  "id": "n_20261126_2245_sap",
-  "date": "2026-11-26",
-  "ticker": "SAP",
-  "impact": "mittel",
-  "direction": "neutral",
-  "headline": "SAP plant laut Bloomberg Abbau von mindestens 10.000 Stellen im Zuge von KI",
-  "summary": "Bloomberg berichtet unter Berufung auf Informierte von einem großen Stellenabbau; offiziell bestätigt ist das nicht. Die Aktie gab ihre Gewinne teils ab, schloss aber mit +2,3 % bei 194,1 € knapp über der Nachkauf-Zone 185–190 €.",
-  "url": "https://www.ariva.de/news/aktien-frankfurt-schluss-dax-erholt-zeit-zum-durchatmen-12221888"
- },
- {
-  "id": "n_20261125_2250_markt",
-  "date": "2026-11-25",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Wende am Nachmittag: Dow dreht nach −1.100 Punkten ins Plus, Nasdaq holt den Großteil des Minus von zeitweise −4,6 % auf",
-  "summary": "Der Morgen brachte den nächsten Ausverkauf (vorgeschlagene US-Zölle auf 14 Handelspartner, Kern-PCE 3,3 % statt 3,2 %, Dezember-Zinserhöhung fast sicher eingepreist). Bis zum Schluss kauften Anleger die Tiefs zurück: Dow im Plus, S&P 500 und Nasdaq nur noch leicht im Minus, Chipwerte mit langen unteren Kerzendochten (AMD Tief 370 $ → Schluss 406 $, Marvell 118 → 131 $). Donnerstag bleibt die US-Börse wegen Thanksgiving geschlossen, Freitag verkürzter Handel.",
-  "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-november-25-dow-sp-500-nasdaq-pce-inflation-data-091428237.html"
- },
- {
-  "id": "n_20261125_2250_amd",
-  "date": "2026-11-25",
-  "ticker": "AMD",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "AMD dreht vom Tagestief 370 $ auf 406 $ – Stop 398 $ hält per Schluss",
-  "summary": "AMD fiel am Morgen um mehr als 10 % auf 370,4 $ und damit genau in die vorab genannte Wellen-(4)-Zone 360–380 $, schloss aber mit −1,8 % bei 406,0 $. Der Plan wird angepasst: Stop 365 $ unter dem neuen Tief, Zukauf nur gestaffelt in 380–400 $, Ziel 505–560 $.",
-  "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-25-2026"
- },
- {
-  "id": "n_20261125_premarket",
-  "date": "2026-11-25",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Vorbörslich nächster Rückschlag: Nasdaq-100-Futures ca. −2,4 bis −2,8 %, S&P 500 ca. −1,4 %, Chipwerte −5 bis −6,5 %",
-  "summary": "Vor dem US-Start (Stand ca. 13:30 Uhr MEZ) geben die Futures erneut deutlich nach: Zweifel an schuldenfinanzierten KI-/Rechenzentrums-Ausgaben und Berichte über mögliche neue Zölle gegen 16 Handelspartner. Vorbörslich AMD ca. −6,5 %, Micron −6 %, Marvell −5,7 %, Nvidia −5 %, Amazon −3 bis −3,5 %, Alphabet −3 %. Um 14:30 Uhr MEZ kommen PCE-Inflation (Okt., Kernrate erwartet 3,2 %) und BIP Q3; der Markt preist eine Zinserhöhung im Dezember fast sicher ein. Vorbörsliche Kurse, noch keine Schlusskurse.",
-  "url": "https://www.tradingandinvestmentnews.co.uk/nasdaq-futures-slide-2-percent/"
- },
- {
-  "id": "n_20261124_markt_close",
-  "date": "2026-11-24",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Chipwerte drehen nach der Montagsrally ab: Nasdaq 100 ca. −2 %, S&P 500 −0,5 %, Dow +0,8 %",
-  "summary": "Ein Teil des Rekordtags vom Montag wurde wieder abgegeben. Micron −11 %, AMD −8,9 %, Nvidia −5,9 % (Berichte über eine SEC-Prüfung), Broadcom −4 %. Gestützt wurden Banken, Pharma und Konsumwerte (Dow im Plus). Grund: Zweifel an KI-Ausgaben, Zinssorgen vor dem Fed-Termin im Dezember.",
-  "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-24-2026"
- },
- {
-  "id": "n_20261124_amd_s3",
-  "date": "2026-11-24",
-  "ticker": "AMD",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "AMD registriert rund 337 Mio. Aktien zum Weiterverkauf – Aktie −8,9 %, Tagestief kurz unter dem Stop",
-  "summary": "Ein Prospekt vom 23.11. erlaubt den Weiterverkauf von Aktien aus Optionsscheinen von OpenAI und Meta (je 160 Mio., Ausübungspreis 1 Cent, gekoppelt an GPU-Abnahme). AMD erhält kein Geld; die Aktien entsprechen etwa 19 % des Aktienbestands. Das Angebot kann den Kurs länger belasten. Tagestief 396 $, Schluss 413,3 $.",
-  "url": "https://finance.yahoo.com/markets/stocks/articles/amd-stocks-fall-9-08-170251435.html"
- },
- {
-  "id": "n_20261124_1745_chips",
-  "date": "2026-11-24",
-  "ticker": "AMD",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Chip- und KI-Werte geben die Montagsrally wieder ab: AMD ca. −12 %, Applied Digital −14 %, Marvell −10 %, Nvidia −8 %",
-  "summary": "Neue Zweifel an den Rechenzentrums-Ausgaben und den Renditen der KI-Investitionen drehen den Rekordtag vom Montag zu großen Teilen zurück. Nasdaq Composite am Vormittag (US-Zeit) ca. −2,2 %, S&P 500 ca. −1 %, Dow leicht im Plus. Bei AMD nennen Berichte zusätzlich eine Wiederverkaufs-Registrierung von rund 337 Mio. Aktien und Vorwürfe eines Leerverkäufers (unbestätigt). Analog Devices −15 % nach Zahlen, Micron ca. −8 %.",
-  "url": "https://sellthenews.org/catalyx/market/2026-11-24"
- },
- {
-  "id": "n_20261124_1415_markt",
-  "date": "2026-11-24",
-  "ticker": "Markt",
-  "impact": "mittel",
-  "direction": "negativ",
-  "headline": "Vorbörslich Gegenbewegung nach dem Rekordtag: Nasdaq-100-Futures ca. −1,4 bis −1,7 %, Chipwerte geben nach",
-  "summary": "Nach dem besten Tag seit April 2025 nehmen Anleger Gewinne mit: Nvidia vorbörslich ca. −4 bis −5 % (Fragen zur Rückkehr von CEO Huang, Exportliste, SEC-Prüfung), AMD ca. −3 %, Marvell ca. −4 %, HPE −12 % nach Zahlen. Gesundheit und Basiskonsum leicht fester. Heute nach Börsenschluss Zahlen von Dell. Angaben aus Vorbörsen-Berichten, noch unbestätigt.",
-  "url": "https://currentlogic.substack.com/p/the-morning-brief-november-24-2026"
- },
- {
-  "id": "n_20261123_2245_markt",
-  "date": "2026-11-23",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Bester Börsentag seit April 2025: S&P 500 +4,8 %, Nasdaq ca. +6,5 % nach Nvidias CEO-Kehrtwende",
-  "summary": "Nach der Crash-Woche starke Erholung bis Handelsschluss, angeführt von Chipwerten. Mehrere Depotwerte holen Fehlbrüche zurück (Marvell, Applied Digital, Alphabet). Achtung: Fed-Gouverneur Waller hält eine Zinserhöhung um 0,5 Punkte im Dezember für möglich.",
-  "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-nvidia-reinstates-jensen-huang-141511975.html"
- },
- {
-  "id": "n_20261123_nvda",
-  "date": "2026-11-23",
-  "ticker": "NVDA",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Nvidia setzt Jensen Huang wieder als CEO ein – Aktie schließt +31,5 % bei 165 $",
-  "summary": "Der Verwaltungsrat holt Huang nur Tage nach seinem Rücktritt zurück (8-K vom 23.11.). Nvidia schließt bei 165,1 $ (+31,5 %) und zieht den ganzen Chipsektor mit: Micron +19 %, Marvell +18 %, TSMC +14 %, AMD +7 %.",
-  "url": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html"
- },
- {
-  "id": "n_20261123_zs",
-  "date": "2026-11-23",
-  "ticker": "ZS",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "CrowdStrike will Zscaler im Aktientausch übernehmen – Zscaler schließt +17,7 %, CrowdStrike −8,9 %",
-  "summary": "Reiner Aktientausch: 1,135 CrowdStrike-Aktien je Zscaler-Aktie, rechnerisch ca. 260 $ je Aktie und rund 34 % Aufschlag auf den Freitagsschluss. Ziel ist ein Anbieter für Endgeräte- und Netzwerksicherheit. CrowdStrike verliert vorbörslich wegen der Verwässerung.",
-  "url": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-chip-stocks-lead-124424524.html"
  }
 ]

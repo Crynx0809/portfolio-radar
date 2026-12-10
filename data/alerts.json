@@ -1,5 +1,26 @@
 [
  {
+  "id": "a_20261210_0830_stops",
+  "at": "2026-12-10T09:55:00+01:00",
+  "ticker": "NVDA",
+  "level": "hoch",
+  "text": "Stop gebrochen: Nvidia schloss am 9.12. bei 132,8 $ unter dem Stop 136 $ (10-Q eingereicht, Kontrollschwächen bestätigt). ServiceNow schloss bei 83,98 $ knapp unter dem Stop 84 $ und unter dem Mai-Tief, die Zählung ist widerlegt. Beide: raus, keine neuen Käufe; neue Pläne heute Abend."
+ },
+ {
+  "id": "a_20261210_0830_adbe",
+  "at": "2026-12-10T09:55:00+01:00",
+  "ticker": "ADBE",
+  "level": "hoch",
+  "text": "Adobe nachbörslich ca. −6 % auf ~195 $: Die Quartalszahlen waren gut, die Umsatzprognose 2027 liegt aber 1 Mrd. $ unter der Erwartung. Der Kurs läuft an die Unterkante der Zone 195–205 $. Wenn kaufen, dann nur klein und gestaffelt, Stop 184 $. Schluss unter 190 $ = neues Jahrestief."
+ },
+ {
+  "id": "a_20261210_0830_markt",
+  "at": "2026-12-10T09:55:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Fed hebt auf 4,00–4,25 % an, zwei weitere Erhöhungen 2027 signalisiert; S&P 500 fast unverändert. Asien fester (Kospi +2 %, Nikkei +0,8 %, Hang Seng ±0), US-Futures leicht im Minus. Bank of America 46,4 $ nur 1,4 % über dem Stop 45,8 $. Xiaomi 24,3 HK$ weiter unter dem Stop 24,4 HK$. Costco legt heute nach US-Schluss Zahlen vor."
+ },
+ {
   "id": "a_20261207_0830_nvda",
   "at": "2026-12-07T12:50:00+01:00",
   "ticker": "NVDA",
