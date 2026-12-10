@@ -1,21 +1,21 @@
 [
  {
-  "id": "e_tsm_20261210",
-  "date": "2026-12-10",
-  "ticker": "TSM",
-  "event": "November-Umsatz"
+  "id": "e_markt_20261215_ppi",
+  "date": "2026-12-15",
+  "ticker": "Markt",
+  "event": "US-Erzeugerpreise (PPI) November, 14:30 Uhr"
  },
  {
-  "id": "e_cost_20261210",
-  "date": "2026-12-10",
-  "ticker": "COST",
+  "id": "e_mu_20261217",
+  "date": "2026-12-17",
+  "ticker": "MU",
   "event": "Q1-Zahlen (nach US-Börsenschluss)"
  },
  {
-  "id": "e_mu_20261223",
-  "date": "2026-12-23",
-  "ticker": "MU",
-  "event": "Q1-Zahlen"
+  "id": "e_nke_20261217",
+  "date": "2026-12-17",
+  "ticker": "NKE",
+  "event": "Q2-Zahlen (nach US-Börsenschluss)"
  },
  {
   "id": "e_apld_20270108",

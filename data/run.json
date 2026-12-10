@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-10T09:55:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "Fed erhöht auf 4,00–4,25 %, Börsen fast unverändert. Adobe nachbörslich ca. −6 % wegen schwacher Prognose 2027. Nvidia und ServiceNow unter dem Stop. Asien fester, US-Futures leicht im Minus.",
-  "market": "Mittwoch (9.12.): S&P 500 7.258 (±0 %), Nasdaq 100 +0,6 %, nach der Fed-Erhöhung zeitweise −1,4 %. Heute: Kospi +2 %, Nikkei +0,8 %, Taiwan +0,8 %, Shanghai +1,1 %, Hang Seng ±0; DAX −0,5 %; Brent ca. 90 $. Heute Abend: Costco-Zahlen. Kurse: TradingView, Abruf 9:47 Uhr (Xetra läuft, US-Kurse = Schluss 9.12.).",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
+  "updated_at": "2026-12-10T23:50:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Breiter Ausverkauf: S&P 500 −2,9 %, Nasdaq 100 −3,2 % (Fed- und KI-Sorgen). Bank of America unter dem Stop; neue Pläne für Nvidia, ServiceNow, Xiaomi. Amazon, Alphabet, Caterpillar, GE Vernova und Adobe in der Einstiegszone.",
+  "market": "Donnerstag (10.12.): S&P 500 7.047 (−2,9 %), Nasdaq 100 25.980 (−3,2 %), Dow −3,1 %, DAX 25.605 (−1,4 %); VIX 26,2 (+26 %). S&P 500 und Nasdaq 100 unter der 200-Tage-Linie. Kerninflation Nov. 2,9 %. Costco nachbörslich kaum verändert nach soliden Zahlen. Kurse: TradingView, Abruf 23:38 Uhr (US-Schlusskurse).",
+  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
  }
 ]

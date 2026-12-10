@@ -1,5 +1,35 @@
 [
  {
+  "id": "n_20261210_2205_markt",
+  "date": "2026-12-10",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Breiter Ausverkauf: S&P 500 −2,9 %, Nasdaq 100 −3,2 %, Dow −3,1 % – VIX springt auf 26",
+  "summary": "Fast alle Werte im Minus (im S&P 500 nur 29 Gewinner). Gründe: Kerninflation im November bei 2,9 % nach der Fed-Erhöhung am Vortag (weitere Erhöhungen 2027 im Gespräch), starker Dollar und neue Zweifel an der Finanzierung von KI-Rechenzentren (zwei Projekte pausiert). Chip- und KI-Werte am schwächsten (AMD −6,9 %, Applied Digital −10,8 %, Intel −7,4 %), dazu Caterpillar −7,8 %. DAX −1,4 %.",
+  "url": "https://finance.yahoo.com/markets/live/stock-market-today-cpi-report-weighs-on-dow-nasdaq-sinks-with-jensen-huangs-congressional-hearing-in-focus-161819073.html"
+ },
+ {
+  "id": "n_20261210_2205_nvda",
+  "date": "2026-12-10",
+  "ticker": "NVDA",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Nvidia −5,5 % auf 125,6 $ – 10-Q nennt den möglichen Verlust von Jensen Huang als Risiko",
+  "summary": "Nvidia führte den Ausverkauf an und schloss knapp über dem November-Tief 124,5 $. Im verspätet eingereichten Quartalsbericht steht der Verlust des CEO unter den Risikofaktoren. Der alte Plan ist ausgestoppt; neue Kaufzone 108–116 $, Stop 99 $.",
+  "url": "https://finance.yahoo.com/markets/article/stock-market-sell-off-wipes-15-trillion-off-wall-street-as-nvidia-sinks-to-november-low-185226768.html"
+ },
+ {
+  "id": "n_20261210_2205_cost",
+  "date": "2026-12-10",
+  "ticker": "COST",
+  "impact": "mittel",
+  "direction": "neutral",
+  "headline": "Costco: vergleichbare Umsätze +11 %, bereinigter Gewinn wie erwartet – Aktie nachbörslich kaum verändert",
+  "summary": "Q1-Umsatz 74,4 Mrd. $ (+12,7 %), Gewinn je Aktie 5,66 $ inkl. 0,73 $ Sondereffekte (Steuern, Zollrückerstattungen); bereinigt 4,93 $ wie erwartet. Mitglieder +4 % auf 84,6 Mio. Nachbörslich ca. +0,3 %.",
+  "url": "https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-First-Quarter-Fiscal-Year-2027-Operating-Results/default.aspx"
+ },
+ {
   "id": "n_20261210_0830_fed",
   "date": "2026-12-09",
   "ticker": "Markt",
@@ -148,45 +178,5 @@
   "headline": "Nvidia vorbörslich +4 % – Huang am Donnerstag vor dem US-Senat zu China-Exportkontrollen",
   "summary": "Nvidia steigt vorbörslich um rund 4 % und erholt sich weiter. Jensen Huang wird heute im Repräsentantenhaus hinter verschlossenen Türen befragt und sagt am 3.12. öffentlich vor dem Bankenausschuss des Senats zu Exportkontrollen und Chip-Umleitungen nach China aus – Risiko für Schlagzeilen. Micron und Intel vorbörslich je rund +3 %.",
   "url": "https://premarketdaily.com/2026/12/01/senate-hearing-puts-huang-under-the-spotlight-as-oil-surges/"
- },
- {
-  "id": "n_20261130_2245_close",
-  "date": "2026-11-30",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "KI- und Chipwerte tragen den Monatsschluss: Nasdaq 100 +1,3 %, S&P 500 +0,6 %, Halbleiter +2,1 % – DAX −0,3 %",
-  "summary": "Schlusskurse 30.11.: Nasdaq 100 +1,3 %, S&P 500 +0,6 %, Halbleiter-ETF +2,1 %, VIX −7,8 % auf 22,0. Stärkste Werte der Liste: Zscaler +8,8 %, Coherent +8,4 %, CrowdStrike +8,3 %, Alphabet +7,3 %, Applied Digital +6,9 %, Micron +6,7 %, Rocket Lab +6,7 %, Moderna +6,6 %, GE Vernova +5,6 %. Schwächer: Xiaomi −3,9 %, Adobe −3,6 %, Ferrari −2,8 %, Nike −2,8 %, Walmart −2,3 %. Ölpreis im November rund −20 % (OPEC+ ohne Einigung für 2027). Für den November bleibt trotz der starken Woche ein Minus (Nasdaq 100 ca. −8 %). Diese Woche: Marvell und CrowdStrike (1.12. abends), US-Arbeitsmarktbericht (4.12.).",
-  "url": "https://www.zacks.com/stock/news/3036955/stock-market-news-for-nov-30-2026"
- },
- {
-  "id": "n_20261130_2245_googl",
-  "date": "2026-11-30",
-  "ticker": "GOOGL",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Alphabet +7,3 % auf 295 $ – bester Tag seit Juli",
-  "summary": "Elon Musk sagte, Google wolle mehr Rechenleistung von SpaceX beziehen; Jefferies sieht Google mit „Gemini Neon“ an der KI-Spitze. Die Aktie hat sich vom Tief 264 $ (20.11.) deutlich gelöst, Stop 262 $ jetzt 11 % entfernt; Bestätigungsmarke 301 $ in Reichweite.",
-  "url": "https://www.gurufocus.com/news/9230403/alphabet-googl-jumps-56-as-jefferies-says-gemini-neon-puts-google-at-ai-front"
- },
- {
-  "id": "n_20261130_2245_cyber",
-  "date": "2026-11-30",
-  "ticker": "CRWD",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Cybersecurity-Rally: CrowdStrike +8,3 %, Zscaler +8,8 %, Fortinet +3,5 %",
-  "summary": "Sicherheitswerte breit gefragt, laut Berichten u. a. wegen der Debatte um die Sicherheit von KI-Agenten (Auslöser nicht eindeutig bestätigt). Zscaler folgt wegen der Übernahme (1,135 CRWD-Aktien je ZS) dem CrowdStrike-Kurs. CrowdStrike legt am 1.12. nach US-Börsenschluss Q3-Zahlen vor; Fortinet bestätigt mit dem zweiten Schluss über 139,4 $ den Ausbruch.",
-  "url": "https://www.cnbc.com/investingclub/2026/11/30/whats-behind-the-surge-in-cybersecurity-stocks-plus-chip-names-extend-their-rebound.html"
- },
- {
-  "id": "n_20261130_2245_mrna",
-  "date": "2026-11-30",
-  "ticker": "MRNA",
-  "impact": "mittel",
-  "direction": "positiv",
-  "headline": "Moderna +6,6 % – Start einer Ebola-Impfstoffstudie in Uganda",
-  "summary": "Moderna hat eine Studie mit einem mRNA-Ebola-Impfstoff in Uganda begonnen. Kurs 243,8 $, Bestätigungsmarke 254,5 $ nah, Zone 180–200 $ weit darunter.",
-  "url": "https://www.gurufocus.com/news/9230408/moderna-mrna-starts-ebola-vaccine-trial-in-uganda-as-shares-rise-2"
  }
 ]

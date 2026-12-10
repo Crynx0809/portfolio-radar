@@ -1,5 +1,33 @@
 [
  {
+  "id": "a_20261210_2205_bac",
+  "at": "2026-12-10T23:50:00+01:00",
+  "ticker": "BAC",
+  "level": "hoch",
+  "text": "Bank of America schließt bei 45,32 $ (−2,4 %) unter dem Stop 45,8 $ und unter dem März-Tief 46,12 $. Wer in 48–51 $ gekauft hat: raus. Neuer Plan: Kaufzone 40,5–42,5 $ (gestaffelt), Stop 38,8 $, Ziel 49,5–53 $."
+ },
+ {
+  "id": "a_20261210_2205_neu",
+  "at": "2026-12-10T23:50:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Neue Pläne nach Stop-Brüchen: Nvidia Zone 108–116 $ (Stop 99 $), ServiceNow 68–72,5 $ (Stop 63 $, neues Jahrestief 79,95 $), Xiaomi 20,8–22,2 HK$ (Stop 19,6 HK$). Neue Ziele: Fortinet 197–215 $ (altes Ziel erreicht, Teilgewinne), Molina 240–250 $, Adobe 235–250 $ (nach schwacher Prognose gesenkt). Rheinmetall schließt mit 814 € über der Bestätigung 800 € – neue Kaufzone 735–760 €, Stop 690 €."
+ },
+ {
+  "id": "a_20261210_2205_zone",
+  "at": "2026-12-10T23:50:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Nach dem Ausverkauf (S&P 500 −2,9 %) in der Einstiegszone: Amazon 249,9 $ (248–258 $, Stop 228 $), Alphabet 272 $ (271–280 $, Stop 262 $), Caterpillar 530 $ (525–540 $, Stop 500 $), GE Vernova 691,8 $ (690–740 $, Stop 650 $), Adobe 204 $, AMD 407 $ knapp über 380–400 $. Gestaffelt kaufen, nicht alles auf einmal – der Markt ist nervös (VIX 26)."
+ },
+ {
+  "id": "a_20261210_2205_stopnah",
+  "at": "2026-12-10T23:50:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Nah am Stop (Schluss): Taiwan Semi 324,3 $ (Stop 315 $, 3 %), Hims & Hers 13,32 $ (12,8 $, 4 %), Atlassian 128,5 $ (124 $, 4 %), Nike 34,09 $ (32,4 $, 5 %, Zahlen 17.12.), Applied Digital 11,64 $ (11 $, 6 %). Micron legt am 17.12. Zahlen vor (übliche Bewegung ±12 %) – vorher nicht aufstocken."
+ },
+ {
   "id": "a_20261210_0830_stops",
   "at": "2026-12-10T09:55:00+01:00",
   "ticker": "NVDA",
@@ -117,40 +145,5 @@
   "ticker": "Markt",
   "level": "mittel",
   "text": "In der Einstiegszone (Kurse 14:17 Uhr): SAP 189,3 € (Zone 185–190 €, Stop 178 €), Xiaomi 25,66 HK$ (−4,0 %, unteres Ende der Zone 25,5–26,8 HK$, Stop 24,4 HK$ – genau beobachten), Siemens Energy 126,5 € (+4,2 %, jetzt über der Zone 118–123 €)."
- },
- {
-  "id": "a_20261130_2245_googl",
-  "at": "2026-11-30T22:45:00+01:00",
-  "ticker": "GOOGL",
-  "level": "mittel",
-  "text": "Alphabet +7,3 % auf 295,2 $ – Stop 262 $ jetzt 11 % entfernt, Bestätigungsmarke 301 $ nah. Status „boden“ (über der Zone 271–280 $): nicht hinterherkaufen; Schluss über 301 $ → Stop auf Einstand."
- },
- {
-  "id": "a_20261130_2245_cohr",
-  "at": "2026-11-30T22:45:00+01:00",
-  "ticker": "COHR",
-  "level": "mittel",
-  "text": "Coherent +8,4 % auf 242,6 $ – altes Ziel 240–265 $ erreicht. Wer in der Zone 162–175 $ kaufte: Teilgewinne 246–265 $, Rest mit Stop auf Einstand. Neues Ziel für Käufe in der Zone: Welle 3 bei 290–320 $."
- },
- {
-  "id": "a_20261130_2245_ftnt",
-  "at": "2026-11-30T22:45:00+01:00",
-  "ticker": "FTNT",
-  "level": "mittel",
-  "text": "Fortinet bestätigt den Ausbruch: zweiter Schluss über 139,4 $ (144,4 $, +3,5 %). Stop auf Einstand (mindestens unter 124 $), Ziel 160–180 $."
- },
- {
-  "id": "a_20261130_2245_novo",
-  "at": "2026-11-30T22:45:00+01:00",
-  "ticker": "NOVO-B",
-  "level": "mittel",
-  "text": "Novo Nordisk schließt mit 37,35 € wieder knapp unter der Bestätigung 37,5 € – der Ausbruch vom Freitag ist nicht bestätigt. Stop mindestens unter 34,8 €, Ziel 40–42 €."
- },
- {
-  "id": "a_20261130_2245_zone",
-  "at": "2026-11-30T22:45:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "In der Einstiegszone: Bank of America (48,6 $), Exxon (161,5 $), Siemens Energy (121,4 €), ServiceNow (90,7 $), Zoetis (81,4 $), Nvidia (152,6 $), Xiaomi (26,7 HK$). Über ihre Zonen gelaufen (nicht hinterherkaufen): Alphabet, GE Vernova, Applied Digital, Hims & Hers, Celanese."
  }
 ]
