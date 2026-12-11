@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-10T23:50:00+01:00",
-  "kind": "Abendanalyse",
-  "headline": "Breiter Ausverkauf: S&P 500 −2,9 %, Nasdaq 100 −3,2 % (Fed- und KI-Sorgen). Bank of America unter dem Stop; neue Pläne für Nvidia, ServiceNow, Xiaomi. Amazon, Alphabet, Caterpillar, GE Vernova und Adobe in der Einstiegszone.",
-  "market": "Donnerstag (10.12.): S&P 500 7.047 (−2,9 %), Nasdaq 100 25.980 (−3,2 %), Dow −3,1 %, DAX 25.605 (−1,4 %); VIX 26,2 (+26 %). S&P 500 und Nasdaq 100 unter der 200-Tage-Linie. Kerninflation Nov. 2,9 %. Costco nachbörslich kaum verändert nach soliden Zahlen. Kurse: TradingView, Abruf 23:38 Uhr (US-Schlusskurse).",
-  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
+  "updated_at": "2026-12-11T11:15:00+01:00",
+  "kind": "Morgen-Update",
+  "headline": "Asien bricht ein (KOSPI −5,4 %, Taiwan −5,3 %, Nikkei −3,8 %) wegen KI-Finanzierungssorgen, US-Futures Nasdaq −0,8 %; DAX −2,7 % unter 25.000, Ölpreis −5 % auf Tief seit August.",
+  "market": "Freitag (11.12.) Vormittag: DAX ca. 24.920 (−2,7 %), Euro Stoxx 50 −2,6 %; Asien: KOSPI −5,4 %, TAIEX −5,3 %, Nikkei −3,8 %, Hang Seng −0,9 %. US-Futures: Nasdaq 100 ca. −0,8 %, S&P 500 −0,4 %. Brent ca. 86 $ (−5 %), Bitcoin ca. 46.900 $. Fear & Greed 24 (extreme Angst). US-Schlusskurse vom 10.12. gelten weiter; Xetra-Kurse TradingView, Abruf 11:04 Uhr.",
+  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
  }
 ]

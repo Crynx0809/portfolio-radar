@@ -1,5 +1,25 @@
 [
  {
+  "id": "n_20261211_0830_asien",
+  "date": "2026-12-11",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Asien bricht ein: KOSPI −5,4 %, Taiwan −5,3 %, Nikkei −3,8 % – DAX fällt unter 25.000",
+  "summary": "Auslöser sind Zweifel an der Finanzierung von KI-Rechenzentren: Nscale hat den Bau des Monarch-Campus in West Virginia wegen einer Finanzierungslücke vorerst gestoppt (Caterpillar am Donnerstag −7,8 %, Finanzierung laut Nscale im 1. Quartal 2027). Dazu kommt die Sorge vor weiteren Zinserhöhungen der Fed. Chip- und Speicherwerte trifft es am härtesten (SK Hynix −7,6 %, TSMC ca. −5 %, SoftBank zweistellig). US-Futures am Morgen: Nasdaq 100 ca. −0,8 %, S&P 500 −0,4 %. DAX am Vormittag −2,7 % auf ca. 24.900, Siemens Energy −5 %, SAP −2,8 %.",
+  "url": "https://www.euronews.com/2026/12/11/further-sell-off-in-tech-stocks-as-anxiety-grows-over-the-future-of-ai"
+ },
+ {
+  "id": "n_20261211_0830_oel",
+  "date": "2026-12-11",
+  "ticker": "XOM",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Ölpreis −5 %: Brent auf tiefstem Stand seit August – Hoffnung auf Entspannung im Iran-Krieg",
+  "summary": "Gadi Eisenkot löst Netanjahu als israelischer Regierungschef ab; das US-Repräsentantenhaus stimmte mit 213:208 (ohne Gesetzeskraft) für einen Abzug der US-Streitkräfte aus den Kämpfen gegen Iran. Brent fiel auf rund 86 $, WTI auf rund 78 $ (Woche ca. −7 %). Ölwerte sind der schwächste Sektor in Europa – für Exxon (Zone 160–170 $, Stop 152 $) ein Gegenwind zum US-Start.",
+  "url": "https://www.wallstreet-online.de/nachricht/21825050-politische-erdbeben-netanjahu-entmachtet-republikaner-stimmen-trump-oelpreis-stuerzt"
+ },
+ {
   "id": "n_20261210_2205_markt",
   "date": "2026-12-10",
   "ticker": "Markt",

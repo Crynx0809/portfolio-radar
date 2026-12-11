@@ -1,5 +1,19 @@
 [
  {
+  "id": "a_20261211_0830_markt",
+  "at": "2026-12-11T11:15:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Über Nacht: Asien bricht ein (KOSPI −5,4 %, Taiwan −5,3 %, Nikkei −3,8 %) wegen KI-Finanzierungssorgen (Nscale stoppt Rechenzentrum Monarch) und Fed-Sorgen; US-Futures Nasdaq ca. −0,8 %. DAX am Vormittag −2,7 %. Stops gelten per Schlusskurs – keine neuen Käufe außerhalb der Zonen."
+ },
+ {
+  "id": "a_20261211_0830_stopnah",
+  "at": "2026-12-11T11:15:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Heute nah am Stop: SAP 181,5 € (Stop 178 €, 2 %), Taiwan Semi (Stop 315 $, Taiwan −5,3 % über Nacht), Exxon (Stop 152 $, Ölpreis −5 %). Siemens Energy 118,7 € (−5,3 %) an der Unterkante der Zone 118–123 €, Stop 112 €."
+ },
+ {
   "id": "a_20261210_2205_bac",
   "at": "2026-12-10T23:50:00+01:00",
   "ticker": "BAC",
