@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T01:17:58+00:00",
+ "generated_at": "2026-12-11T10:51:49+00:00",
  "watched": [
   {
    "ticker": "GOOGL",
@@ -28,18 +28,18 @@
   {
    "ticker": "NOVO-B",
    "name": "Novo Nordisk B",
-   "price": 38.28,
+   "price": 38.03,
    "stop": 30,
    "trigger": 37.5,
-   "gap_to_stop": 0.276
+   "gap_to_stop": 0.2677
   },
   {
    "ticker": "SAP",
    "name": "SAP SE",
-   "price": 186.6,
+   "price": 182.36,
    "stop": 178,
    "trigger": 217,
-   "gap_to_stop": 0.0483
+   "gap_to_stop": 0.0245
   },
   {
    "ticker": "LLY",
@@ -76,26 +76,26 @@
   {
    "ticker": "WMT",
    "name": "Walmart",
-   "price": 124.62,
+   "price": 124.3725,
    "stop": 108,
    "trigger": 125,
-   "gap_to_stop": 0.1539
+   "gap_to_stop": 0.1516
   },
   {
    "ticker": "DTE",
    "name": "Deutsche Telekom",
-   "price": 26.83,
+   "price": 26.82,
    "stop": 24.4,
    "trigger": 27,
-   "gap_to_stop": 0.0996
+   "gap_to_stop": 0.0992
   },
   {
    "ticker": "AIR",
    "name": "Airbus",
-   "price": 201.15,
+   "price": 199.54,
    "stop": 178,
    "trigger": 203,
-   "gap_to_stop": 0.1301
+   "gap_to_stop": 0.121
   },
   {
    "ticker": "BRK-B",
@@ -164,10 +164,10 @@
   {
    "ticker": "DHER",
    "name": "Delivery Hero",
-   "price": 37.64,
+   "price": 37.7,
    "stop": 33.5,
    "trigger": 38.0,
-   "gap_to_stop": 0.1236
+   "gap_to_stop": 0.1254
   },
   {
    "ticker": "VST",
@@ -209,7 +209,7 @@
    "group": "Aktien",
    "price": 11.64,
    "chg_pct": -0.108,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "APLD-absturz-2026-12-11",
    "type": "absturz",
    "level": "hoch",
@@ -223,7 +223,7 @@
    "group": "Aktien",
    "price": 171.39,
    "chg_pct": -0.0251,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "FTNT-ausbruch-2026-12-11",
    "type": "ausbruch",
    "level": "mittel",
@@ -235,15 +235,29 @@
    "ticker": "NOVO-B",
    "name": "Novo Nordisk B",
    "group": "Aktien",
-   "price": 38.28,
-   "chg_pct": 0.0042,
-   "at": "2026-12-11T01:17+00:00",
+   "price": 38.03,
+   "chg_pct": -0.0065,
+   "at": "2026-12-11T10:51+00:00",
    "id": "NOVO-B-ausbruch-2026-12-11",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Novo Nordisk B über der Bestätigungsmarke 37,50 €",
-   "text": "Kurs 38,28 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 38,03 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 38,6 € (Hoch 16.11.) → Welle (3) läuft; Teilgewinne bei 40–42 €."
+  },
+  {
+   "ticker": "SAP",
+   "name": "SAP SE",
+   "group": "Aktien",
+   "price": 182.36,
+   "chg_pct": -0.0227,
+   "at": "2026-12-11T10:51+00:00",
+   "id": "SAP-stopnah-2026-12-11",
+   "type": "stop_nah",
+   "level": "mittel",
+   "title": "SAP SE nah am Stop",
+   "text": "Kurs 182,36 € nur noch 2,4 % über dem Stop 178,00 €.",
+   "todo": "Schlusskurs beobachten. Schlusskurs unter 178 € → raus (Stop). Bis dahin keine weiteren Käufe unter 185 €."
   },
   {
    "ticker": "ISRG",
@@ -251,7 +265,7 @@
    "group": "Aktien",
    "price": 395.64,
    "chg_pct": -0.0412,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "ISRG-stopnah-2026-12-11",
    "type": "stop_nah",
    "level": "mittel",
@@ -265,7 +279,7 @@
    "group": "Aktien",
    "price": 430.51,
    "chg_pct": -0.0209,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "V-ausbruch-2026-12-11",
    "type": "ausbruch",
    "level": "mittel",
@@ -279,7 +293,7 @@
    "group": "Aktien",
    "price": 1066.32,
    "chg_pct": -0.0138,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "COST-ausbruch-2026-12-11",
    "type": "ausbruch",
    "level": "mittel",
@@ -293,7 +307,7 @@
    "group": "Aktien",
    "price": 563.55,
    "chg_pct": -0.0139,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "BRK-B-ausbruch-2026-12-11",
    "type": "ausbruch",
    "level": "mittel",
@@ -307,7 +321,7 @@
    "group": "Aktien",
    "price": 1420.0,
    "chg_pct": -0.0287,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "MELI-stopnah-2026-12-11",
    "type": "stop_nah",
    "level": "mittel",
@@ -321,7 +335,7 @@
    "group": "Aktien",
    "price": 649.34,
    "chg_pct": -0.0028,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "META-ausbruch-2026-12-11",
    "type": "ausbruch",
    "level": "mittel",
@@ -335,7 +349,7 @@
    "group": "Aktien",
    "price": 262.33,
    "chg_pct": -0.0463,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "ZS-ausbruch-2026-12-11",
    "type": "ausbruch",
    "level": "mittel",
@@ -349,7 +363,7 @@
    "group": "Aktien",
    "price": 131.62,
    "chg_pct": -0.0396,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "VST-ausbruch-2026-12-11",
    "type": "ausbruch",
    "level": "mittel",
@@ -363,7 +377,7 @@
    "group": "Aktien",
    "price": 324.26,
    "chg_pct": -0.0503,
-   "at": "2026-12-11T01:17+00:00",
+   "at": "2026-12-11T10:51+00:00",
    "id": "TSM-stopnah-2026-12-11",
    "type": "stop_nah",
    "level": "mittel",
