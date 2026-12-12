@@ -1,5 +1,26 @@
 [
  {
+  "id": "a_20261212_0830_stops",
+  "at": "2026-12-12T11:35:00+01:00",
+  "ticker": "Markt",
+  "level": "hoch",
+  "text": "Stop per Schluss am 11.12. gebrochen: Applied Digital 10,67 $ (−8,4 %, Stop 11 $), Atlassian 122,23 $ (−4,9 %, Stop 124 $), Celanese 41,63 $ (−3,9 %, Stop 41,8 $). Pläne verworfen, nicht kaufen; wer in der Zone gekauft hat: raus. Neue Pläne folgen in der nächsten Abendanalyse."
+ },
+ {
+  "id": "a_20261212_0830_trigger",
+  "at": "2026-12-12T11:35:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Über der Bestätigungsmarke (Schluss 11.12.): Meta 687,3 $ (+5,9 %, Marke 648,5 $), Coherent 255,8 $ (+7 %, 246 $). Stop auf Einstand ziehen, nicht hinterherkaufen. Micron 756,8 $ (+6,6 %) knapp unter 760 $; Zahlen am 17.12., vorher nicht aufstocken."
+ },
+ {
+  "id": "a_20261212_0830_stopnah",
+  "at": "2026-12-12T11:35:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Nah am Stop (Schluss 11.12.): Exxon 152,54 $ (Stop 152 $, 0,4 %, Ölpreis −6 %), Alphabet 268,85 $ (262 $, 2,6 %), SAP 183,12 € (178 €, 2,9 %), Hims & Hers 12,91 $ (12,8 $, 0,9 %), Intuitive Surgical 402,67 $ (385 $, 4,6 %)."
+ },
+ {
   "id": "a_20261211_0830_markt",
   "at": "2026-12-11T11:15:00+01:00",
   "ticker": "Markt",

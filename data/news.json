@@ -1,5 +1,35 @@
 [
  {
+  "id": "n_20261211_2205_markt",
+  "date": "2026-12-11",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "neutral",
+  "headline": "Geteilter Freitag: Chips erholen sich (Halbleiter-Index +4,2 %), Öl −6 % – S&P 500 +0,3 %, Nasdaq 100 +1,3 %, Dow −0,3 %",
+  "summary": "Broadcom stieg um 8,7 %, weil der Umsatz mit KI-Chips im 4. Quartal um 245 % zulegte. Das zog Micron (+6,6 %), Coherent (+7 %), AMD (+3,1 %) und Marvell (+2,5 %) mit. Nvidia erholte sich nur um 1,6 % auf 127,5 $, nach einem neuen Jahrestief bei 123,9 $ im Tagesverlauf. Rechenzentrums-Werte fielen weiter (Nscale-Stopp): Applied Digital −8,4 %, Iren −12 %, CoreWeave −7 %. Der S&P 500 verlor in der Woche 3,2 %, der VIX sank auf 23.",
+  "url": "https://swingfolio.com/daily/us/2026-12-11/afternoon"
+ },
+ {
+  "id": "n_20261211_2205_meta",
+  "date": "2026-12-11",
+  "ticker": "META",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Meta +5,9 % auf 687 $: JPMorgan macht Meta zu einem der drei Top-Internetwerte für 2027",
+  "summary": "Mit dem Kurssprung schließt Meta klar über der Bestätigungsmarke 648,5 $ und liegt seit Jahresbeginn wieder im Plus. Nach dem Plan heißt das: Stop auf Einstand ziehen und nicht hinterherkaufen.",
+  "url": "https://swingfolio.com/daily/us/2026-12-11/afternoon"
+ },
+ {
+  "id": "n_20261211_2205_oel",
+  "date": "2026-12-11",
+  "ticker": "XOM",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Ölpreis −6 % auf 77 $ (WTI): US-Repräsentantenhaus stimmt für ein Ende der Militäraktion gegen Iran – Exxon −5,3 %",
+  "summary": "WTI fiel auf den tiefsten Stand seit August, der Energiesektor verlor 4,8 %. Exxon schloss bei 152,54 $, nur 0,4 % über dem Stop 152 $. Profiteure waren die Fluglinien mit +7 bis +11 %.",
+  "url": "https://swingfolio.com/daily/us/2026-12-11/afternoon"
+ },
+ {
   "id": "n_20261211_0830_asien",
   "date": "2026-12-11",
   "ticker": "Markt",
