@@ -1,392 +1,474 @@
 {
- "generated_at": "2026-12-11T10:51:49+00:00",
+ "generated_at": "2026-12-12T01:18:29+00:00",
  "watched": [
   {
    "ticker": "GOOGL",
    "name": "Alphabet A",
-   "price": 271.98,
+   "price": 268.85,
    "stop": 262,
    "trigger": 301,
-   "gap_to_stop": 0.0381
+   "gap_to_stop": 0.0261
+  },
+  {
+   "ticker": "APLD",
+   "name": "Applied Digital",
+   "price": 10.665,
+   "stop": 11.0,
+   "trigger": 15.5,
+   "gap_to_stop": -0.0305
   },
   {
    "ticker": "BAC",
    "name": "Bank of America",
-   "price": 45.32,
+   "price": 45.33,
    "stop": 38.8,
    "trigger": 47.5,
-   "gap_to_stop": 0.168
+   "gap_to_stop": 0.1683
   },
   {
    "ticker": "FTNT",
    "name": "Fortinet",
-   "price": 171.39,
+   "price": 173.11,
    "stop": 105,
    "trigger": 139.4,
-   "gap_to_stop": 0.6323
+   "gap_to_stop": 0.6487
   },
   {
    "ticker": "NOVO-B",
    "name": "Novo Nordisk B",
-   "price": 38.03,
+   "price": 38.29,
    "stop": 30,
    "trigger": 37.5,
-   "gap_to_stop": 0.2677
+   "gap_to_stop": 0.2763
   },
   {
    "ticker": "SAP",
    "name": "SAP SE",
-   "price": 182.36,
+   "price": 183.12,
    "stop": 178,
    "trigger": 217,
-   "gap_to_stop": 0.0245
+   "gap_to_stop": 0.0288
   },
   {
    "ticker": "LLY",
    "name": "Eli Lilly",
-   "price": 1369.98,
+   "price": 1374.86,
    "stop": 1130,
    "trigger": 1410,
-   "gap_to_stop": 0.2124
+   "gap_to_stop": 0.2167
   },
   {
    "ticker": "ISRG",
    "name": "Intuitive Surgical",
-   "price": 395.64,
+   "price": 402.67,
    "stop": 385,
    "trigger": 470,
-   "gap_to_stop": 0.0276
+   "gap_to_stop": 0.0459
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil",
+   "price": 152.54,
+   "stop": 152,
+   "trigger": 184.9,
+   "gap_to_stop": 0.0036
   },
   {
    "ticker": "V",
    "name": "Visa",
-   "price": 430.51,
+   "price": 429.4,
    "stop": 365,
    "trigger": 414.6,
-   "gap_to_stop": 0.1795
+   "gap_to_stop": 0.1764
   },
   {
    "ticker": "COST",
    "name": "Costco",
-   "price": 1066.32,
+   "price": 1048.88,
    "stop": 875,
    "trigger": 1012,
-   "gap_to_stop": 0.2187
+   "gap_to_stop": 0.1987
   },
   {
    "ticker": "WMT",
    "name": "Walmart",
-   "price": 124.3725,
+   "price": 124.17,
    "stop": 108,
    "trigger": 125,
-   "gap_to_stop": 0.1516
+   "gap_to_stop": 0.1497
   },
   {
    "ticker": "DTE",
    "name": "Deutsche Telekom",
-   "price": 26.82,
+   "price": 26.96,
    "stop": 24.4,
    "trigger": 27,
-   "gap_to_stop": 0.0992
+   "gap_to_stop": 0.1049
   },
   {
    "ticker": "AIR",
    "name": "Airbus",
-   "price": 199.54,
+   "price": 202.6,
    "stop": 178,
    "trigger": 203,
-   "gap_to_stop": 0.121
+   "gap_to_stop": 0.1382
   },
   {
    "ticker": "BRK-B",
    "name": "Berkshire Hathaway",
-   "price": 563.55,
+   "price": 560.72,
    "stop": 498,
    "trigger": 549,
-   "gap_to_stop": 0.1316
+   "gap_to_stop": 0.1259
   },
   {
    "ticker": "RACE",
    "name": "Ferrari",
-   "price": 399.76,
+   "price": 409.04,
    "stop": 368,
    "trigger": 407,
-   "gap_to_stop": 0.0863
+   "gap_to_stop": 0.1115
   },
   {
    "ticker": "MELI",
    "name": "MercadoLibre",
-   "price": 1420.0,
+   "price": 1456.27,
    "stop": 1390,
    "trigger": 1768,
-   "gap_to_stop": 0.0216
+   "gap_to_stop": 0.0477
   },
   {
    "ticker": "HIMS",
    "name": "Hims & Hers",
-   "price": 13.32,
+   "price": 12.91,
    "stop": 12.8,
    "trigger": 18.4,
-   "gap_to_stop": 0.0406
+   "gap_to_stop": 0.0086
   },
   {
-   "ticker": "NOW",
-   "name": "ServiceNow",
-   "price": 79.95,
-   "stop": 63,
-   "trigger": 81.5,
-   "gap_to_stop": 0.269
+   "ticker": "NU",
+   "name": "Nu Holdings",
+   "price": 12.62,
+   "stop": 10.9,
+   "trigger": 13,
+   "gap_to_stop": 0.1578
+  },
+  {
+   "ticker": "TTD",
+   "name": "The Trade Desk",
+   "price": 14.87,
+   "stop": 12.4,
+   "trigger": 15.3,
+   "gap_to_stop": 0.1992
   },
   {
    "ticker": "META",
    "name": "Meta Platforms",
-   "price": 649.34,
+   "price": 687.34,
    "stop": 565,
    "trigger": 648.5,
-   "gap_to_stop": 0.1493
+   "gap_to_stop": 0.2165
   },
   {
    "ticker": "ZS",
    "name": "Zscaler",
-   "price": 262.33,
+   "price": 257.98,
    "stop": 158,
    "trigger": 203,
-   "gap_to_stop": 0.6603
+   "gap_to_stop": 0.6328
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology",
+   "price": 756.75,
+   "stop": 580.0,
+   "trigger": 760,
+   "gap_to_stop": 0.3047
   },
   {
    "ticker": "TEAM",
    "name": "Atlassian",
-   "price": 128.5,
+   "price": 122.23,
    "stop": 124,
    "trigger": 168,
-   "gap_to_stop": 0.0363
+   "gap_to_stop": -0.0143
   },
   {
    "ticker": "DHER",
    "name": "Delivery Hero",
-   "price": 37.7,
+   "price": 37.52,
    "stop": 33.5,
    "trigger": 38.0,
-   "gap_to_stop": 0.1254
+   "gap_to_stop": 0.12
   },
   {
    "ticker": "VST",
    "name": "Vistra",
-   "price": 131.62,
+   "price": 125.45,
    "stop": 92,
    "trigger": 128,
-   "gap_to_stop": 0.4307
+   "gap_to_stop": 0.3636
   },
   {
    "ticker": "CE",
    "name": "Celanese",
-   "price": 43.34,
+   "price": 41.63,
    "stop": 41.8,
    "trigger": 51.6,
-   "gap_to_stop": 0.0368
-  },
-  {
-   "ticker": "TSM",
-   "name": "Taiwan Semiconductor (TSMC, ADR)",
-   "price": 324.26,
-   "stop": 315.0,
-   "trigger": 387,
-   "gap_to_stop": 0.0294
+   "gap_to_stop": -0.0041
   },
   {
    "ticker": "COHR",
    "name": "Coherent",
-   "price": 239.19,
+   "price": 255.83,
    "stop": 140,
    "trigger": 246,
-   "gap_to_stop": 0.7085
+   "gap_to_stop": 0.8274
   }
  ],
  "events": [
   {
+   "ticker": "GOOGL",
+   "name": "Alphabet A",
+   "group": "Aktien",
+   "price": 268.85,
+   "chg_pct": -0.0115,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "GOOGL-stopnah-2026-12-12",
+   "type": "stop_nah",
+   "level": "mittel",
+   "title": "Alphabet A nah am Stop",
+   "text": "Kurs 268,85 $ nur noch 2,6 % über dem Stop 262,00 $.",
+   "todo": "Schlusskurs beobachten. 271–280 $: gestaffelt zukaufen; Schluss unter 262 $ → Position verkaufen."
+  },
+  {
    "ticker": "APLD",
    "name": "Applied Digital",
    "group": "Aktien",
-   "price": 11.64,
-   "chg_pct": -0.108,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "APLD-absturz-2026-12-11",
+   "price": 10.665,
+   "chg_pct": -0.0838,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "APLD-stop-2026-12-12",
+   "type": "stop",
+   "level": "hoch",
+   "title": "Applied Digital unter dem Stop 11,00 $",
+   "text": "Kurs 10,66 $ (−8,4 % heute) liegt unter dem Stop 11,00 $. Laut Regel zählt der Schlusskurs (Xetra 17:30 Uhr, USA 22 Uhr).",
+   "todo": "12–13 $: gestaffelt kaufen; Schluss unter 11,0 $ → verkaufen/Finger weg (Ziel dann 8–9 $)."
+  },
+  {
+   "ticker": "APLD",
+   "name": "Applied Digital",
+   "group": "Aktien",
+   "price": 10.665,
+   "chg_pct": -0.0838,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "APLD-absturz-2026-12-12",
    "type": "absturz",
    "level": "hoch",
-   "title": "Applied Digital −10,8 % heute",
-   "text": "Starker Tagesverlust auf 11,64 $. Ursache in den News prüfen, nicht im Affekt handeln.",
+   "title": "Applied Digital −8,4 % heute",
+   "text": "Starker Tagesverlust auf 10,66 $. Ursache in den News prüfen, nicht im Affekt handeln.",
    "todo": "Kurs 11,64 $ unter der Zone 12–13 $ – Kauforders dort sind gefüllt, nichts nachlegen. Stop 11 $ per Schluss (6 % entfernt), Ziel 17–18,6 $; über 15,5 $ Stop auf Einstand."
   },
   {
    "ticker": "FTNT",
    "name": "Fortinet",
    "group": "Aktien",
-   "price": 171.39,
-   "chg_pct": -0.0251,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "FTNT-ausbruch-2026-12-11",
+   "price": 173.11,
+   "chg_pct": 0.01,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "FTNT-ausbruch-2026-12-12",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Fortinet über der Bestätigungsmarke 139,40 $",
-   "text": "Kurs 171,39 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 173,11 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne zwischen 175 und 186 $ (Hoch 8.12.) mitnehmen; Schluss über 186,4 $ → Rest mit nachgezogenem Stop Richtung 197–215 $ laufen lassen."
   },
   {
    "ticker": "NOVO-B",
    "name": "Novo Nordisk B",
    "group": "Aktien",
-   "price": 38.03,
-   "chg_pct": -0.0065,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "NOVO-B-ausbruch-2026-12-11",
+   "price": 38.29,
+   "chg_pct": 0.0003,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "NOVO-B-ausbruch-2026-12-12",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Novo Nordisk B über der Bestätigungsmarke 37,50 €",
-   "text": "Kurs 38,03 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 38,29 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 38,6 € (Hoch 16.11.) → Welle (3) läuft; Teilgewinne bei 40–42 €."
   },
   {
    "ticker": "SAP",
    "name": "SAP SE",
    "group": "Aktien",
-   "price": 182.36,
-   "chg_pct": -0.0227,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "SAP-stopnah-2026-12-11",
+   "price": 183.12,
+   "chg_pct": -0.0186,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "SAP-stopnah-2026-12-12",
    "type": "stop_nah",
    "level": "mittel",
    "title": "SAP SE nah am Stop",
-   "text": "Kurs 182,36 € nur noch 2,4 % über dem Stop 178,00 €.",
+   "text": "Kurs 183,12 € nur noch 2,9 % über dem Stop 178,00 €.",
    "todo": "Schlusskurs beobachten. Schlusskurs unter 178 € → raus (Stop). Bis dahin keine weiteren Käufe unter 185 €."
   },
   {
-   "ticker": "ISRG",
-   "name": "Intuitive Surgical",
+   "ticker": "XOM",
+   "name": "Exxon Mobil",
    "group": "Aktien",
-   "price": 395.64,
-   "chg_pct": -0.0412,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "ISRG-stopnah-2026-12-11",
+   "price": 152.54,
+   "chg_pct": -0.0526,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "XOM-stopnah-2026-12-12",
    "type": "stop_nah",
    "level": "mittel",
-   "title": "Intuitive Surgical nah am Stop",
-   "text": "Kurs 395,64 $ nur noch 2,8 % über dem Stop 385,00 $.",
-   "todo": "Schlusskurs beobachten. Unter 400 $ → abwarten; unter 329 $ ist das Bodenszenario widerlegt."
+   "title": "Exxon Mobil nah am Stop",
+   "text": "Kurs 152,54 $ nur noch 0,4 % über dem Stop 152,00 $.",
+   "todo": "Schlusskurs beobachten. Unter 145 $ → Aufwärtstrend gebrochen."
   },
   {
    "ticker": "V",
    "name": "Visa",
    "group": "Aktien",
-   "price": 430.51,
-   "chg_pct": -0.0209,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "V-ausbruch-2026-12-11",
+   "price": 429.4,
+   "chg_pct": -0.0026,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "V-ausbruch-2026-12-12",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Visa über der Bestätigungsmarke 414,60 $",
-   "text": "Kurs 430,51 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 429,40 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Über 414,5 $ → Ziel 430–450 $."
   },
   {
    "ticker": "COST",
    "name": "Costco",
    "group": "Aktien",
-   "price": 1066.32,
-   "chg_pct": -0.0138,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "COST-ausbruch-2026-12-11",
+   "price": 1048.88,
+   "chg_pct": -0.0164,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "COST-ausbruch-2026-12-12",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Costco über der Bestätigungsmarke 1.012 $",
-   "text": "Kurs 1.066 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 1.048 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 1.090–1.100 $; Schluss über 1.100 $ (Rekord) → Ausbruch, Ziel 1.150–1.220 $."
   },
   {
    "ticker": "BRK-B",
    "name": "Berkshire Hathaway",
    "group": "Aktien",
-   "price": 563.55,
-   "chg_pct": -0.0139,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "BRK-B-ausbruch-2026-12-11",
+   "price": 560.72,
+   "chg_pct": -0.005,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "BRK-B-ausbruch-2026-12-12",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Berkshire Hathaway über der Bestätigungsmarke 549,00 $",
-   "text": "Kurs 563,55 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 560,72 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 600–630 $ (laufende Welle 3); für einen Kauf in der Zone 515–525 $ gilt das nächste Ziel 630–660 $."
   },
   {
-   "ticker": "MELI",
-   "name": "MercadoLibre",
+   "ticker": "RACE",
+   "name": "Ferrari",
    "group": "Aktien",
-   "price": 1420.0,
-   "chg_pct": -0.0287,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "MELI-stopnah-2026-12-11",
+   "price": 409.04,
+   "chg_pct": 0.0232,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "RACE-ausbruch-2026-12-12",
+   "type": "ausbruch",
+   "level": "mittel",
+   "title": "Ferrari über der Bestätigungsmarke 407,00 $",
+   "text": "Kurs 409,04 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "todo": "Teilgewinne bei 425–437 $; für einen Kauf in der Zone 380–388 $ gilt das nächste Ziel 437–470 $."
+  },
+  {
+   "ticker": "HIMS",
+   "name": "Hims & Hers",
+   "group": "Aktien",
+   "price": 12.91,
+   "chg_pct": -0.0308,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "HIMS-stopnah-2026-12-12",
    "type": "stop_nah",
    "level": "mittel",
-   "title": "MercadoLibre nah am Stop",
-   "text": "Kurs 1.420 $ nur noch 2,2 % über dem Stop 1.390 $.",
-   "todo": "Schlusskurs beobachten. 1.440–1.480 $ gestaffelt kaufen. Schluss unter 1.390 $ → Plan erledigt; unter 1.333 $ neues Tief Richtung 1.250 $."
+   "title": "Hims & Hers nah am Stop",
+   "text": "Kurs 12,91 $ nur noch 0,9 % über dem Stop 12,80 $.",
+   "todo": "Schlusskurs beobachten. Schluss unter 12,8 $ → Plan ungültig, kein Boden."
   },
   {
    "ticker": "META",
    "name": "Meta Platforms",
    "group": "Aktien",
-   "price": 649.34,
-   "chg_pct": -0.0028,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "META-ausbruch-2026-12-11",
+   "price": 687.34,
+   "chg_pct": 0.0585,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "META-ausbruch-2026-12-12",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Meta Platforms über der Bestätigungsmarke 648,50 $",
-   "text": "Kurs 649,34 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 687,34 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 648,5 $ (Hoch 11.11.) → Boden bestätigt, Stop auf Einstand."
   },
   {
    "ticker": "ZS",
    "name": "Zscaler",
    "group": "Aktien",
-   "price": 262.33,
-   "chg_pct": -0.0463,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "ZS-ausbruch-2026-12-11",
+   "price": 257.98,
+   "chg_pct": -0.0166,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "ZS-ausbruch-2026-12-12",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Zscaler über der Bestätigungsmarke 203,00 $",
-   "text": "Kurs 262,33 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 257,98 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Kurs folgt CRWD × 1,135; kein eigenes Signal."
   },
   {
-   "ticker": "VST",
-   "name": "Vistra",
+   "ticker": "TEAM",
+   "name": "Atlassian",
    "group": "Aktien",
-   "price": 131.62,
-   "chg_pct": -0.0396,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "VST-ausbruch-2026-12-11",
-   "type": "ausbruch",
-   "level": "mittel",
-   "title": "Vistra über der Bestätigungsmarke 128,00 $",
-   "text": "Kurs 131,62 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
-   "todo": "Schluss über 128 $ → Erholung bestätigt, Ziel 140–142 $ (Hoch 3.11.) und 152 $."
+   "price": 122.23,
+   "chg_pct": -0.0488,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "TEAM-stop-2026-12-12",
+   "type": "stop",
+   "level": "hoch",
+   "title": "Atlassian unter dem Stop 124,00 $",
+   "text": "Kurs 122,23 $ (−4,9 % heute) liegt unter dem Stop 124,00 $. Laut Regel zählt der Schlusskurs (Xetra 17:30 Uhr, USA 22 Uhr).",
+   "todo": "In 133–142 $ gestaffelt kaufen, Stop 124 $. Schluss unter 124 $ → Plan verworfen, Richtung 107 $ möglich."
   },
   {
-   "ticker": "TSM",
-   "name": "Taiwan Semiconductor (TSMC, ADR)",
+   "ticker": "CE",
+   "name": "Celanese",
    "group": "Aktien",
-   "price": 324.26,
-   "chg_pct": -0.0503,
-   "at": "2026-12-11T10:51+00:00",
-   "id": "TSM-stopnah-2026-12-11",
-   "type": "stop_nah",
+   "price": 41.63,
+   "chg_pct": -0.0395,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "CE-stop-2026-12-12",
+   "type": "stop",
+   "level": "hoch",
+   "title": "Celanese unter dem Stop 41,80 $",
+   "text": "Kurs 41,63 $ (−3,9 % heute) liegt unter dem Stop 41,80 $. Laut Regel zählt der Schlusskurs (Xetra 17:30 Uhr, USA 22 Uhr).",
+   "todo": "In 44–46 $ gestaffelt kaufen, Stop 41,8 $. Schluss unter 41,8 $ → Basis gescheitert, nicht kaufen."
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent",
+   "group": "Aktien",
+   "price": 255.83,
+   "chg_pct": 0.0696,
+   "at": "2026-12-12T01:18+00:00",
+   "id": "COHR-ausbruch-2026-12-12",
+   "type": "ausbruch",
    "level": "mittel",
-   "title": "Taiwan Semiconductor (TSMC, ADR) nah am Stop",
-   "text": "Kurs 324,26 $ nur noch 2,9 % über dem Stop 315,00 $.",
-   "todo": "Schlusskurs beobachten. 345–355 $ gestaffelt kaufen, Stop 315 $."
+   "title": "Coherent über der Bestätigungsmarke 246,00 $",
+   "text": "Kurs 255,83 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "todo": "Schluss über 246 $ (Hoch 11.11.) → Welle 3 bestätigt, Stop auf Einstand; Teilgewinne bei 246–265 $, Ziel der Welle 3 290–320 $ (1,38–1,62 × Welle 1)."
   }
  ],
  "notified": [
-  "APLD-absturz-2026-12-11"
+  "APLD-stop-2026-12-12",
+  "TEAM-stop-2026-12-12",
+  "CE-stop-2026-12-12"
  ]
 }
