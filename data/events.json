@@ -1,9 +1,21 @@
 [
  {
-  "id": "e_markt_20261215_ppi",
-  "date": "2026-12-15",
+  "id": "e_markt_20261216_pmi",
+  "date": "2026-12-16",
   "ticker": "Markt",
-  "event": "US-Erzeugerpreise (PPI) November, 14:30 Uhr"
+  "event": "Einkaufsmanagerindizes Dezember (vorläufig): Eurozone/Deutschland ca. 10:00 Uhr, USA 15:45 Uhr"
+ },
+ {
+  "id": "e_markt_20261216_retail",
+  "date": "2026-12-16",
+  "ticker": "Markt",
+  "event": "US-Einzelhandelsumsätze November, 14:30 Uhr"
+ },
+ {
+  "id": "e_markt_20261216_ip",
+  "date": "2026-12-16",
+  "ticker": "Markt",
+  "event": "US-Industrieproduktion November, 15:15 Uhr; Fed-Rede Bowman 15:00 Uhr"
  },
  {
   "id": "e_mu_20261217",
@@ -18,6 +30,24 @@
   "event": "Q2-Zahlen (nach US-Börsenschluss)"
  },
  {
+  "id": "e_markt_20261217_ezb",
+  "date": "2026-12-17",
+  "ticker": "Markt",
+  "event": "EZB-Zinsentscheid, 14:15 Uhr (Pressekonferenz 14:45 Uhr)"
+ },
+ {
+  "id": "e_markt_20261217_us",
+  "date": "2026-12-17",
+  "ticker": "Markt",
+  "event": "USA: Erstanträge Arbeitslosenhilfe, Philly-Fed-Index, Baubeginne, 14:30 Uhr"
+ },
+ {
+  "id": "e_markt_20261218_verfall",
+  "date": "2026-12-18",
+  "ticker": "Markt",
+  "event": "Großer Verfallstag (Optionen und Futures, „Hexensabbat“)"
+ },
+ {
   "id": "e_apld_20270108",
   "date": "2027-01-08",
   "ticker": "APLD",
@@ -28,6 +58,18 @@
   "date": "2027-01-14",
   "ticker": "BAC",
   "event": "Q4-Zahlen (Mitte Jan.)"
+ },
+ {
+  "id": "e_hca_20270126",
+  "date": "2027-01-26",
+  "ticker": "HCA",
+  "event": "Q4-Zahlen (unbestätigt)"
+ },
+ {
+  "id": "e_jnj_20270126",
+  "date": "2027-01-26",
+  "ticker": "JNJ",
+  "event": "Q4-Zahlen (unbestätigt)"
  },
  {
   "id": "e_meta_20270127",
@@ -58,6 +100,12 @@
   "date": "2027-02-02",
   "ticker": "GOOGL",
   "event": "Q4-Zahlen (Anfang Feb.)"
+ },
+ {
+  "id": "e_pypl_20270202",
+  "date": "2027-02-02",
+  "ticker": "PYPL",
+  "event": "Q4-Zahlen (unbestätigt)"
  },
  {
   "id": "e_amd_20270203",

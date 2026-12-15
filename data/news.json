@@ -1,5 +1,25 @@
 [
  {
+  "id": "n_20261215_2205_markt",
+  "date": "2026-12-15",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Heißer Kern-PPI: Dow −1,6 %, S&P 500 −1,3 % auf 6.893 – Dow fällt für 2026 ins Minus",
+  "summary": "Die US-Erzeugerpreise fielen im November zwar um 0,1 %, ohne Energie und Lebensmittel stiegen sie aber um 0,4 % (erwartet +0,2 %). Das hält eine weitere Zinserhöhung der Fed im Januar im Spiel. S&P 500 −1,3 % auf 6.893, Nasdaq −0,9 %, Russell 2000 −1,3 %; die 10-jährige Rendite blieb bei ca. 4,84 %. Öl fiel weiter (WTI ca. 75–76 $), Bitcoin ca. 45.300 $. Oracle stieg nach den Zahlen um fast 10 %.",
+  "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html"
+ },
+ {
+  "id": "n_20261215_2205_nvda",
+  "date": "2026-12-15",
+  "ticker": "NVDA",
+  "impact": "mittel",
+  "direction": "negativ",
+  "headline": "Nvidia schließt auf dem tiefsten Stand seit Mai 2025 – rund 50 % unter dem Oktober-Hoch",
+  "summary": "Nvidia fiel unter die Marke von 125 $. Belastend sind die Prüfungen nach der Rückkehr von CEO Jensen Huang und Kritik im US-Kongress an Chip-Verkäufen nach China. Die Zone 108–116 $ (Stop 99 $) rückt näher.",
+  "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html"
+ },
+ {
   "id": "n_20261215_0830_orcl",
   "date": "2026-12-15",
   "ticker": "Markt",
@@ -138,115 +158,5 @@
   "headline": "Nvidia reicht Quartalsbilanz verspätet ein und meldet Schwächen in den Finanzkontrollen",
   "summary": "Nach Börsenschluss am Freitag hat Nvidia bei der SEC angezeigt, das 10-Q fürs 3. Quartal nicht fristgerecht einzureichen; es soll bis 9.12. folgen. Grund ist die Untersuchung des Aufsichtsrats zu Jensen Huangs Verbindungen zu einem Ex-Manager von Megaspeed (Singapur); Interessenkonflikte seien nicht wie vorgeschrieben gemeldet worden. Erste verspätete Quartalsbilanz seit 2006. Die Aktie fiel schon am Freitag um 7,8 % auf 138,8 $.",
   "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
- },
- {
-  "id": "n_20261207_0830_ki",
-  "date": "2026-12-04",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "KI-Ausverkauf am Freitag: Nasdaq 100 −2,6 %, Chipwerte bis −8 %; US-Arbeitsmarkt schwach (−6.000 Stellen)",
-  "summary": "Der OpenAI-Bericht und Nvidias Bilanz-Probleme drückten KI-Werte: Oklo −13 %, Applied Digital −10,4 %, Coherent −9,5 %, AMD −8 %, Nvidia −7,8 %, Intel −7,2 %, Rocket Lab −7 %, GE Vernova −6,7 %, Marvell −5,9 %. S&P 500 −1,5 %. Der US-Arbeitsmarkt verlor im November 6.000 Stellen (erwartet +90.000), die Vormonate wurden um 78.000 gesenkt; Arbeitslosenquote 4,0 %. Gewinner: Fortinet +8,3 %, Zoetis +3,7 %, Eli Lilly +2,4 %.",
-  "url": "https://www.foxbusiness.com/economy/us-jobs-report-november-2026"
- },
- {
-  "id": "n_20261204_0830_openai",
-  "date": "2026-12-04",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "WSJ: OpenAI liegt ca. 20 % unter dem eigenen Q4-Umsatzziel – US-Futures fallen, KI-Werte unter Druck",
-  "summary": "Laut Wall Street Journal lag OpenAIs Jahres-Umsatzrate Ende November bei rund 50 Mrd. $ – kaum mehr als Ende September und fast 20 % unter dem internen Q4-Ziel. Nachbörslich fielen Nvidia, AMD und Intel um ca. 2–4 %, vorbörslich Neocloud-Werte wie CoreWeave und Nebius um 6–8 %. S&P-500-Futures ca. −1 %, Nasdaq-Futures deutlich stärker im Minus; Nikkei schloss am 3.12. −2,7 %. Betroffen vor allem KI-Werte aus der Liste (Nvidia, AMD, Micron, Marvell, Coherent, Applied Digital). Heute 14:30 Uhr zusätzlich US-Arbeitsmarktbericht.",
-  "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
- },
- {
-  "id": "n_20261204_0830_cyber",
-  "date": "2026-12-03",
-  "ticker": "CRWD",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Cybersecurity-Rally nach NSA-Warnung: CrowdStrike +13,5 %, Zscaler +14,3 %, Fortinet +11,3 %",
-  "summary": "Die NSA warnte, dass KI-gestützte Angriffe eine ernste Gefahr für heutige Verschlüsselung seien; große Tech-Konzerne fordern den Umstieg auf Post-Quanten-Verschlüsselung. Cybersecurity-Werte sprangen zweistellig. CrowdStrike (271,6 $) und Fortinet (164,6 $) stehen damit im Kursziel – Teilgewinne, Stop auf Einstand, nicht hinterherkaufen.",
-  "url": "https://finance.yahoo.com/markets/article/the-nsa-just-issued-a-chilling-security-warning-crowdstrike-cloudflare-and-palo-alto-networks-stocks-are-soaring-102536720.html"
- },
- {
-  "id": "n_20261204_0830_1810",
-  "date": "2026-12-04",
-  "ticker": "1810",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Xiaomi schließt unter dem Stop 24,4 HK$ – Boden gescheitert",
-  "summary": "Xiaomi fiel am 4.12. um 1,7 % auf 24,02 HK$ (Tief 23,72 HK$) und schloss damit unter dem Stop 24,4 HK$ und unter der Invalidierung 23,58 HK$ im Tagesverlauf. Belastend bleiben die hohen Speicherkosten und die auslaufende Haltefrist für Aktien von Mitgründer Lin Bin; dazu ein schwacher Hongkonger Markt. Nächstes Abwärtsziel 21–23 HK$.",
-  "url": ""
- },
- {
-  "id": "n_20261203_0830_nvda",
-  "date": "2026-12-02",
-  "ticker": "NVDA",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Nvidia −3,2 %: Justizministerium lädt Nvidia in Ermittlungen zu Chip-Schmuggel nach China vor",
-  "summary": "Nvidia soll als Zeugin (nicht als Beschuldigte) helfen, Chips zu verfolgen, die trotz Exportverbot nach China gelangten; in Taiwan wurde ein Mitarbeiter festgenommen. Jensen Huang sagt am 3.12. öffentlich vor dem US-Senat aus. Die Aktie schloss bei 151,7 $ wieder in der Einstiegszone 145–152 $; Chipwerte insgesamt schwächer (AMD −1,3 %, TSMC −2 %).",
-  "url": "https://www.fool.com/investing/2026/12/02/why-nvidia-stock-is-down-today/"
- },
- {
-  "id": "n_20261203_0830_1810",
-  "date": "2026-12-03",
-  "ticker": "1810",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Xiaomi fällt zwei Tage in Folge – Tagestief unter dem Stop 24,4 HK$",
-  "summary": "Xiaomi erhöht wegen stark gestiegener Speicherkosten die Preise für Smartphones und Tablets (Druck auf die Marge); im Dezember läuft eine Haltefrist für Aktien von Mitgründer Lin Bin aus. Am 2.12. −2,9 %, am 3.12. −1,9 % auf 24,44 HK$ (Tief 24,18 HK$).",
-  "url": "https://www.investing.com/news/stock-market-news/why-is-xiaomi-stock-sliding-today-93CH-5060386"
- },
- {
-  "id": "n_20261201_2245_mrvl",
-  "date": "2026-12-01",
-  "ticker": "MRVL",
-  "impact": "hoch",
-  "direction": "neutral",
-  "headline": "Marvell: Rekordumsatz und starke Prognose – Aktie nachbörslich trotzdem leicht schwächer",
-  "summary": "Q3-Umsatz 3,155 Mrd. $ (+52 %, Rechenzentren +75 %), Gewinn je Aktie 1,11 $ und damit knapp über der Erwartung. Für Q4 erwartet Marvell 3,9 Mrd. $ ± 5 % – deutlich über der Analystenschätzung von rund 3,73 Mrd. $. Die Aktie gab nach Börsenschluss trotzdem etwas nach, weil der Q3-Umsatz nur im Rahmen lag. Schlusskurs 153,7 $ (+6,0 %), knapp unter der Bestätigungsmarke 155 $. Coherent bewegt sich oft mit.",
-  "url": "https://www.tipranks.com/news/marvell-stock-slips-after-topping-q3-estimates-and-guidance"
- },
- {
-  "id": "n_20261201_1745_chips",
-  "date": "2026-12-01",
-  "ticker": "AMD",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "KI- und Chipwerte erholen sich kräftig zum Dezemberstart – AMD +7 %, Coherent +8 %, Applied Digital +11 %",
-  "summary": "Nach dem schwächsten November seit Jahren kaufen Anleger KI- und Halbleiterwerte zurück: Nasdaq 100 am Vormittag rund +1,3 %, S&P 500 +0,8 %. Nvidia steigt gut 4 % (Partnerschaft mit SpaceX bei einem Weltraum-Rechner, Großauftrag mit Cerebras). Laut TradingView (Abruf 17:46 Uhr): AMD 459 $ (+7,3 %), Coherent 263 $ (+8,3 %), Applied Digital 15,35 $ (+10,6 %), Marvell 152 $ (+4,8 %, Zahlen heute Abend), Intel +4,6 %. Eine eigene Unternehmensmeldung bei AMD gibt es nicht – es ist eine Sektor-Erholung; maßgeblich ist der Schlusskurs.",
-  "url": "https://aroundprague.cz/en/news/us/why-is-amd-stock-up-today-shares-jump-7-35-to-459-23-as-ai-chip-stocks-rebound"
- },
- {
-  "id": "n_20261201_1745_amzn",
-  "date": "2026-12-01",
-  "ticker": "AMZN",
-  "impact": "mittel",
-  "direction": "negativ",
-  "headline": "Amazon plant Wandelanleihen über 13 Mrd. $ – Aktie leicht im Minus und in der Einstiegszone",
-  "summary": "Amazon will Wandelanleihen über rund 13 Mrd. $ ausgeben, vermutlich zur Finanzierung der KI-Investitionen. Die Aktie gibt knapp 1 % nach auf 256,4 $ und liegt damit in der Einstiegszone 248–258 $ (Stop 228 $).",
-  "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-1-dow-sp-500-nasdaq-nvidia-091513322.html"
- },
- {
-  "id": "n_20261201_1415_hood",
-  "date": "2026-12-01",
-  "ticker": "HOOD",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Robinhood vorbörslich fast +8 % – Bericht über Wochenend-Handel mit Aktien und ETFs ab Anfang 2027",
-  "summary": "Laut Wall Street Journal plant Robinhood, Kunden ab Anfang nächsten Jahres auch am Wochenende Aktien und ETFs handeln zu lassen. Die Aktie steigt vorbörslich um knapp 8 % (Schluss 30.11.: 69,31 $) und läuft damit Richtung Bestätigungsmarke 75,5 $. Vorbörsliche Kurse sind nicht bestätigt; maßgeblich ist der Schlusskurs.",
-  "url": "https://www.wptf.com/2026/12/01/wall-street-poised-to-open-with-gains-after-logging-third-straight-losing-month/"
- },
- {
-  "id": "n_20261201_1415_nvda",
-  "date": "2026-12-01",
-  "ticker": "NVDA",
-  "impact": "mittel",
-  "direction": "positiv",
-  "headline": "Nvidia vorbörslich +4 % – Huang am Donnerstag vor dem US-Senat zu China-Exportkontrollen",
-  "summary": "Nvidia steigt vorbörslich um rund 4 % und erholt sich weiter. Jensen Huang wird heute im Repräsentantenhaus hinter verschlossenen Türen befragt und sagt am 3.12. öffentlich vor dem Bankenausschuss des Senats zu Exportkontrollen und Chip-Umleitungen nach China aus – Risiko für Schlagzeilen. Micron und Intel vorbörslich je rund +3 %.",
-  "url": "https://premarketdaily.com/2026/12/01/senate-hearing-puts-huang-under-the-spotlight-as-oil-surges/"
  }
 ]

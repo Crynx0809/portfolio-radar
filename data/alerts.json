@@ -1,5 +1,33 @@
 [
  {
+  "id": "a_20261215_2205_neu",
+  "at": "2026-12-15T22:40:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Neue Pläne nach den Stop-Brüchen (Zonen deutlich tiefer, nur kleine Positionen): Exxon 138–144 $ (Stop 132 $, Ziel 162–170 $), Atlassian 96–104 $ (Stop 89 $), Celanese 36–38 $ (Stop 34,4 $), Applied Digital 8–9 $ (Stop 7,2 $). Hims & Hers: meiden, erst 9–10 $ (Stop 8,2 $)."
+ },
+ {
+  "id": "a_20261215_2205_stopnah",
+  "at": "2026-12-15T22:40:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Nah am Stop (Schluss 15.12.): Alphabet 262,71 $ (Stop 262 $, 0,3 %), Mercado Libre 1.399 $ (1.390 $, 0,6 %), Taiwan Semi 319,9 $ (315 $, 1,5 %), SAP 183,6 € (178 €, 3 %), Archer 2,77 $ (2,6 $, 6 %, heute −6,7 %). Schlusskurs unter dem Stop → raus."
+ },
+ {
+  "id": "a_20261215_2205_neuwerte",
+  "at": "2026-12-15T22:40:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Neu auf der Liste (Wünsche): HCA Healthcare – Zone 458–470 $, Stop 444 $, Ziel 515–540 $; PayPal – Zone 51–53 $, Stop 49,6 $, Ziel 59,5–62,5 $; Johnson & Johnson – Zone 240–248 $, Stop 232 $, Ziel 278–290 $."
+ },
+ {
+  "id": "a_20261215_2205_zahlen",
+  "at": "2026-12-15T22:40:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Zahlen am Donnerstag nachbörslich: Micron (17.12., üblicher Sprung ±12 %, Kurs 753 $ knapp unter der Bestätigung 760 $) und Nike (17.12., ±5 %, Kurs 33,8 $ unter der Zone 35–36 $, Stop 32,4 $). Vorher nicht aufstocken."
+ },
+ {
   "id": "a_20261215_0830_stops",
   "at": "2026-12-15T11:40:00+01:00",
   "ticker": "Markt",
