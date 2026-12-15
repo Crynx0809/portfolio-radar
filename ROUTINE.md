@@ -17,6 +17,7 @@ damit in der Claude-App keine neuen Chats entstehen. Unterschiede zu einem Lauf 
 - Zusammenfassung (Deutsch, 3–6 Zeilen) in bot_summary.md im Hauptordner schreiben; sie wird Teil der Commit-Nachricht.
 - Zeitplan: GitHub startet Zeitpläne oft verspätet oder gar nicht. Der Bot hat daher mehrere Startversuche je Fenster (Morgen 8:15–12:00,
   Abend 22:00–24:00); gelaufen ist er, sobald data/run.json `kind` „Morgen-Update“ bzw. „Abendanalyse“ mit heutigem Datum hat.
+  Seit 15.12.26 startet ein externer Wecker (cron-job.org) den Bot pünktlich um 8:30 und 22:05 (workflow_dispatch); die GitHub-Zeitpläne sind nur Reserve.
   Von außen anstoßen: data/bot_trigger.txt mit „morgen“ oder „abend“ (plus Uhrzeit) committen und pushen.
 Alle Texte für Lenn auf Deutsch, klar und konkret. Lenn lernt Trading; seine Regel: Chance:Risiko mindestens 1:2.
 **Keine Depot-Unterscheidung (seit 29.11.26, Lenns Wunsch):** Alle Aktien werden gleich behandelt – es gibt kein „Depot“ und keine

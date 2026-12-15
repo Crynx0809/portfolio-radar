@@ -5,8 +5,10 @@ on:
   # GitHub startet Zeitpläne oft verspätet (teils Stunden) oder lässt sie ausfallen. Deshalb mehrere Startversuche je Fenster;
   # der erste, der durchkommt, macht die Analyse, die übrigen sehen in data/run.json, dass sie schon gelaufen ist, und enden sofort.
   schedule:
-    - cron: "17,47 6,7,8,9 * * 1-5"   # Morgen-Fenster 8:15–11:59 Berliner Zeit (Winter + Sommer)
-    - cron: "7,37 20,21,22 * * 1-5"   # Abend-Fenster 22:00–23:59 Berliner Zeit (Winter + Sommer)
+    # Seit 15.12.26 startet ein externer Wecker (cron-job.org, Lenns Konto) den Bot pünktlich um 8:30 und 22:05 per workflow_dispatch.
+    # Die Zeitpläne hier sind nur noch Reserve, falls der Wecker ausfällt – sie beginnen erst nach dessen Lauf (Dedupe über run.json).
+    - cron: "17,47 8,9 * * 1-5"       # Reserve morgens ab ~9:17 Berliner Zeit (Winter)
+    - cron: "37 21,22 * * 1-5"        # Reserve abends ~22:37 / 23:37 Berliner Zeit (Winter)
   push:
     paths: ["data/bot_trigger.txt"]   # zum Anstoßen von außen: Datei ändern (Inhalt „morgen“ oder „abend“)
   workflow_dispatch:
@@ -43,8 +45,8 @@ jobs:
                   # Der Claude-Baustein startet nicht bei „push“ → als Knopfdruck (workflow_dispatch) an sich selbst weiterreichen
                   run=false; echo "relay=true" >> "$GITHUB_OUTPUT" ;;
             schedule)
-              if   [ "$hm" -ge 0815 ] && [ "$hm" -lt 1200 ]; then kind=morgen
-              elif [ "$hm" -ge 2200 ]; then kind=abend
+              if   [ "$hm" -ge 0900 ] && [ "$hm" -lt 1200 ]; then kind=morgen
+              elif [ "$hm" -ge 2230 ]; then kind=abend
               else run=false; fi
               # schon gelaufen? (run.json: kind und Datum von heute)
               if [ "$run" = true ]; then
