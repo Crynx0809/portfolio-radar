@@ -1,5 +1,19 @@
 [
  {
+  "id": "a_20261215_0830_stops",
+  "at": "2026-12-15T11:40:00+01:00",
+  "ticker": "Markt",
+  "level": "hoch",
+  "text": "Stop per Schluss am 14.12. gebrochen: Exxon 151,23 $ (Stop 152 $, Ölpreis-Rutsch), Hims & Hers 12,05 $ (−6,7 %, Stop 12,8 $). Pläne verworfen, nicht kaufen; wer in der Zone gekauft hat: raus. Applied Digital (10,34 $) und Celanese (41,56 $) bleiben unter ihren Stops. Neue Pläne folgen in der Abendanalyse."
+ },
+ {
+  "id": "a_20261215_0830_stopnah",
+  "at": "2026-12-15T11:40:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Nah am Stop (Schluss 14.12.): Atlassian 124,12 $ (Stop 124 $), Alphabet 266,59 $ (Stop 262 $), Mercado Libre 1.424 $ (Stop 1.390 $), TSMC 323,2 $ (Stop 315 $). Es zählt der Schlusskurs. Micron und Nike legen am 17.12. nach US-Schluss Zahlen vor – vorher nicht aufstocken."
+ },
+ {
   "id": "a_20261212_0830_stops",
   "at": "2026-12-12T11:35:00+01:00",
   "ticker": "Markt",

@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-12T11:35:00+01:00",
+  "updated_at": "2026-12-15T11:40:00+01:00",
   "kind": "Morgen-Update",
-  "headline": "Wochenende: US-Freitag geteilt – Chips erholen sich (Broadcom +8,7 %, Micron +6,6 %, Meta +5,9 %), Öl −6 % drückt Exxon an den Stop; Applied Digital, Atlassian und Celanese unter dem Stop.",
-  "market": "Schluss Freitag (11.12.): S&P 500 7.066 (+0,3 %, Woche −3,2 %), Nasdaq 100 26.313 (+1,3 %), Dow 48.994 (−0,3 %), DAX 25.316 (−1,1 %). WTI 77 $ (−6 %), 10-jährige US-Rendite ca. 4,9 %, VIX 23. Samstag: keine Börsen, über Nacht keine wichtigen neuen Meldungen gefunden. Die Abendanalyse vom Freitag ist ausgefallen; Kurse Stand Freitagsschluss (TradingView).",
-  "next_update": "Montag ca. 8:30 Uhr (Morgen-Update)"
+  "headline": "US-Montag schwach (S&P 500 −1,2 %), Oracle-Zahlen stark – US-Futures laut Berichten fester; Exxon und Hims & Hers per Schluss unter dem Stop.",
+  "market": "Schluss Montag (14.12.): S&P 500 6.985 (−1,2 %), Nasdaq 100 25.952 (−1,4 %), 10-jährige US-Rendite 4,86 %. Dienstag früh: Asien schwächer (KOSPI und Hang Seng im Minus), DAX 25.260 (−0,4 %), Brent 82,4 $ (−2,8 %), VIX 23,8, Gold +1 %. Heute 14:30 Uhr US-Erzeugerpreise (PPI). Das Morgen-Update vom Montag und die Abendanalyse vom 14.12. sind ausgefallen; Kurse Stand 15.12., 11:24 Uhr (TradingView).",
+  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
  }
 ]
