@@ -1,5 +1,26 @@
 [
  {
+  "id": "a_20261216_2205_trigger",
+  "at": "2026-12-16T22:40:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Per Schluss über der Bestätigungsmarke (16.12.): Micron 806,9 $ (760 $), Marvell 160,4 $ (155 $), Meta 679,5 $ (648,5 $) – wer in der Zone gekauft hat: Stop auf Einstand. Alle drei auf unterdurchschnittlichem Volumen – nicht hinterherkaufen. Meta: neues Ziel 740–780 $ für Käufe in 598–612 $; Micron: neues Ziel 920–1.000 $ für Käufe in 640–670 $."
+ },
+ {
+  "id": "a_20261216_2205_stopnah",
+  "at": "2026-12-16T22:40:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Nah am Stop (Schluss 16.12.): SAP 179,08 € (Stop 178 €, 0,6 %), Alphabet 265,8 $ (262 $, 1,5 %; Tagestief 259 $), Archer 2,66 $ (2,60 $, 2,3 %), Mercado Libre 1.420 $ (1.390 $, 2,1 %), Zoetis 76,5 $ (74 $, 3,3 %), Nike 33,64 $ (32,4 $, 3,8 %, Zahlen morgen). Es zählt der Schlusskurs."
+ },
+ {
+  "id": "a_20261216_2205_zahlen",
+  "at": "2026-12-16T22:40:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Morgen (17.12.) nachbörslich Zahlen: Micron (üblicher Sprung ±12 %, nach +8,6 % heute viel eingepreist) und Nike (±5 %, 3,8 % über dem Stop). Vorher nicht aufstocken. Dazu Zinsentscheide von Bank of England (13:00) und EZB (14:15) – beide erwarten Erhöhungen."
+ },
+ {
   "id": "a_20261215_2205_neu",
   "at": "2026-12-15T22:40:00+01:00",
   "ticker": "Markt",

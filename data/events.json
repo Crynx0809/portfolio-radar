@@ -1,21 +1,27 @@
 [
  {
-  "id": "e_markt_20261216_pmi",
-  "date": "2026-12-16",
+  "id": "e_markt_20261217_ezb",
+  "date": "2026-12-17",
   "ticker": "Markt",
-  "event": "Einkaufsmanagerindizes Dezember (vorläufig): Eurozone/Deutschland ca. 10:00 Uhr, USA 15:45 Uhr"
+  "event": "EZB-Zinsentscheid, 14:15 Uhr (Pressekonferenz 14:45 Uhr)"
  },
  {
-  "id": "e_markt_20261216_retail",
-  "date": "2026-12-16",
+  "id": "e_markt_20261217_us",
+  "date": "2026-12-17",
   "ticker": "Markt",
-  "event": "US-Einzelhandelsumsätze November, 14:30 Uhr"
+  "event": "USA: Erstanträge Arbeitslosenhilfe, Philly-Fed-Index, Baubeginne, 14:30 Uhr"
  },
  {
-  "id": "e_markt_20261216_ip",
-  "date": "2026-12-16",
+  "id": "e_markt_20261217_boe",
+  "date": "2026-12-17",
   "ticker": "Markt",
-  "event": "US-Industrieproduktion November, 15:15 Uhr; Fed-Rede Bowman 15:00 Uhr"
+  "event": "Bank of England Zinsentscheid, 13:00 Uhr (Erhöhung auf 4,25 % erwartet)"
+ },
+ {
+  "id": "e_markt_20261217_lutnick",
+  "date": "2026-12-17",
+  "ticker": "Markt",
+  "event": "US-Handelsminister Lutnick sagt im Kongress zu Chip-Exportkontrollen aus (wichtig für Nvidia, AMD, Chipwerte)"
  },
  {
   "id": "e_mu_20261217",
@@ -30,22 +36,22 @@
   "event": "Q2-Zahlen (nach US-Börsenschluss)"
  },
  {
-  "id": "e_markt_20261217_ezb",
+  "id": "e_rklb_20261217",
   "date": "2026-12-17",
-  "ticker": "Markt",
-  "event": "EZB-Zinsentscheid, 14:15 Uhr (Pressekonferenz 14:45 Uhr)"
- },
- {
-  "id": "e_markt_20261217_us",
-  "date": "2026-12-17",
-  "ticker": "Markt",
-  "event": "USA: Erstanträge Arbeitslosenhilfe, Philly-Fed-Index, Baubeginne, 14:30 Uhr"
+  "ticker": "RKLB",
+  "event": "Abschluss der Iridium-Übernahme erwartet"
  },
  {
   "id": "e_markt_20261218_verfall",
   "date": "2026-12-18",
   "ticker": "Markt",
   "event": "Großer Verfallstag (Optionen und Futures, „Hexensabbat“)"
+ },
+ {
+  "id": "e_markt_20261218_boj",
+  "date": "2026-12-18",
+  "ticker": "Markt",
+  "event": "Bank of Japan Zinsentscheid (früh morgens, Pressekonferenz Ueda)"
  },
  {
   "id": "e_apld_20270108",
