@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T03:34:26+00:00",
+ "generated_at": "2026-12-16T09:28:28+00:00",
  "watched": [
   {
    "ticker": "GOOGL",
@@ -28,18 +28,18 @@
   {
    "ticker": "NOVO-B",
    "name": "Novo Nordisk B",
-   "price": 36.8,
+   "price": 37.365,
    "stop": 30,
    "trigger": 37.5,
-   "gap_to_stop": 0.2267
+   "gap_to_stop": 0.2455
   },
   {
    "ticker": "SAP",
    "name": "SAP SE",
-   "price": 183.58,
+   "price": 181.44,
    "stop": 178,
    "trigger": 217,
-   "gap_to_stop": 0.0313
+   "gap_to_stop": 0.0193
   },
   {
    "ticker": "LLY",
@@ -56,14 +56,6 @@
    "stop": 385,
    "trigger": 470,
    "gap_to_stop": 0.0436
-  },
-  {
-   "ticker": "RHM",
-   "name": "Rheinmetall",
-   "price": 834.3,
-   "stop": 690,
-   "trigger": 860,
-   "gap_to_stop": 0.2091
   },
   {
    "ticker": "V",
@@ -84,18 +76,18 @@
   {
    "ticker": "DTE",
    "name": "Deutsche Telekom",
-   "price": 27.18,
+   "price": 27.02,
    "stop": 24.4,
    "trigger": 27,
-   "gap_to_stop": 0.1139
+   "gap_to_stop": 0.1074
   },
   {
    "ticker": "AIR",
    "name": "Airbus",
-   "price": 200.1,
+   "price": 198.78,
    "stop": 178,
    "trigger": 203,
-   "gap_to_stop": 0.1242
+   "gap_to_stop": 0.1167
   },
   {
    "ticker": "BRK-B",
@@ -148,10 +140,10 @@
   {
    "ticker": "1810",
    "name": "Xiaomi",
-   "price": 24.78,
+   "price": 24.64,
    "stop": 19.6,
    "trigger": 25.4,
-   "gap_to_stop": 0.2643
+   "gap_to_stop": 0.2571
   },
   {
    "ticker": "BABA",
@@ -172,10 +164,10 @@
   {
    "ticker": "DHER",
    "name": "Delivery Hero",
-   "price": 37.11,
+   "price": 37.34,
    "stop": 33.5,
    "trigger": 38.0,
-   "gap_to_stop": 0.1078
+   "gap_to_stop": 0.1146
   },
   {
    "ticker": "VST",
@@ -209,7 +201,7 @@
    "group": "Aktien",
    "price": 262.57,
    "chg_pct": -0.0151,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "GOOGL-stopnah-2026-12-16",
    "type": "stop_nah",
    "level": "mittel",
@@ -223,7 +215,7 @@
    "group": "Aktien",
    "price": 171.6,
    "chg_pct": 0.0192,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "FTNT-ausbruch-2026-12-16",
    "type": "ausbruch",
    "level": "mittel",
@@ -232,12 +224,26 @@
    "todo": "Teilgewinne zwischen 175 und 186 $ (Hoch 8.12.) mitnehmen; Schluss über 186,4 $ → Rest mit nachgezogenem Stop Richtung 197–215 $ laufen lassen."
   },
   {
+   "ticker": "SAP",
+   "name": "SAP SE",
+   "group": "Aktien",
+   "price": 181.44,
+   "chg_pct": -0.0117,
+   "at": "2026-12-16T09:28+00:00",
+   "id": "SAP-stopnah-2026-12-16",
+   "type": "stop_nah",
+   "level": "mittel",
+   "title": "SAP SE nah am Stop",
+   "text": "Kurs 181,44 € nur noch 1,9 % über dem Stop 178,00 €.",
+   "todo": "Schlusskurs beobachten. Schlusskurs unter 178 € → raus (Stop). Bis dahin keine weiteren Käufe unter 185 €."
+  },
+  {
    "ticker": "V",
    "name": "Visa",
    "group": "Aktien",
    "price": 417.06,
    "chg_pct": -0.0271,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "V-ausbruch-2026-12-16",
    "type": "ausbruch",
    "level": "mittel",
@@ -249,14 +255,14 @@
    "ticker": "DTE",
    "name": "Deutsche Telekom",
    "group": "Aktien",
-   "price": 27.18,
-   "chg_pct": 0.0,
-   "at": "2026-12-16T03:34+00:00",
+   "price": 27.02,
+   "chg_pct": -0.0059,
+   "at": "2026-12-16T09:28+00:00",
    "id": "DTE-ausbruch-2026-12-16",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Deutsche Telekom über der Bestätigungsmarke 27,00 €",
-   "text": "Kurs 27,18 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 27,02 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 27 € → Ziel 29–30 €."
   },
   {
@@ -265,7 +271,7 @@
    "group": "Aktien",
    "price": 554.25,
    "chg_pct": -0.0127,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "BRK-B-ausbruch-2026-12-16",
    "type": "ausbruch",
    "level": "mittel",
@@ -279,7 +285,7 @@
    "group": "Aktien",
    "price": 1394.98,
    "chg_pct": -0.0204,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "MELI-stopnah-2026-12-16",
    "type": "stop_nah",
    "level": "mittel",
@@ -293,7 +299,7 @@
    "group": "Aktien",
    "price": 657.72,
    "chg_pct": -0.0022,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "META-ausbruch-2026-12-16",
    "type": "ausbruch",
    "level": "mittel",
@@ -307,7 +313,7 @@
    "group": "Aktien",
    "price": 258.48,
    "chg_pct": 0.0188,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "ZS-ausbruch-2026-12-16",
    "type": "ausbruch",
    "level": "mittel",
@@ -321,7 +327,7 @@
    "group": "Aktien",
    "price": 129.42,
    "chg_pct": 0.0143,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "VST-ausbruch-2026-12-16",
    "type": "ausbruch",
    "level": "mittel",
@@ -335,7 +341,7 @@
    "group": "Aktien",
    "price": 317.41,
    "chg_pct": -0.0179,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "TSM-stopnah-2026-12-16",
    "type": "stop_nah",
    "level": "mittel",
@@ -349,7 +355,7 @@
    "group": "Aktien",
    "price": 251.19,
    "chg_pct": -0.0037,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "COHR-ausbruch-2026-12-16",
    "type": "ausbruch",
    "level": "mittel",
@@ -363,7 +369,7 @@
    "group": "Aktien",
    "price": 2.73,
    "chg_pct": -0.0808,
-   "at": "2026-12-16T03:34+00:00",
+   "at": "2026-12-16T09:28+00:00",
    "id": "ACHR-absturz-2026-12-16",
    "type": "absturz",
    "level": "hoch",
