@@ -1,5 +1,55 @@
 [
  {
+  "id": "n_20261217_2205_markt",
+  "date": "2026-12-17",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Große Tech-Rally: Nasdaq 100 +4,4 %, S&P 500 +3,2 % auf 7.197, Dow +2,2 % – Dow für 2026 wieder im Plus",
+  "summary": "Chipwerte führen (Nvidia +11 %, AMD +10 %, Coherent +10 %, Marvell +9 %, Intel +8,5 %, Taiwan Semi +6,6 %). Erstanträge auf Arbeitslosenhilfe fielen auf 181.000 (erwartet 195.000). Die EZB erhöhte den Einlagensatz um 0,25 Punkte auf 2,75 % und hob die Inflationsprognose fürs nächste Jahr auf 3,1 %. Gegenwind bleibt: Zehnjährige US-Rendite fast 4,97 %, Öl +3,5 % (neue Tanker-Angriffe im Nahen Osten). VIX −14 % auf 20,4. Achtung: Das Volumen der meisten Gewinner lag nur im Durchschnitt – S&P 500 und Nasdaq 100 bleiben unter der 200-Tage-Linie. DAX +1,4 % auf 25.176.",
+  "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+ },
+ {
+  "id": "n_20261217_2205_nvda",
+  "date": "2026-12-17",
+  "ticker": "NVDA",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Nvidia +11,2 % auf 137,1 $ – Bericht über Umsatzbeteiligung mit Cloud-Anbietern, Schluss über der Bestätigung 136 $",
+  "summary": "Nvidia verhandelt laut Bericht mit Cloud-Anbietern über mehrjährige Zusagen für Vera-Rubin-Server; außerhalb der USA bleiben die Server in Nvidia-Besitz und Umsätze werden geteilt – das soll Chip-Schmuggel verhindern. Dazu soll Anthropic Nvidia-Hardware für rund 17 Mrd. $ kaufen. Handelsminister Lutnick sagte im Senat zu Exportkontrollen und Schmuggel nach China aus; das Weiße Haus stellte sich hinter Nvidia. Für die Website: Tief 118,25 $ am 16.12. – neuer Plan mit Zone 126–132 $.",
+  "url": "https://finance.yahoo.com/markets/article/nvidia-stock-jumps-as-investors-eye-lutnick-hearing-micron-earnings-145240840.html"
+ },
+ {
+  "id": "n_20261217_2205_mu",
+  "date": "2026-12-17",
+  "ticker": "MU",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Micron-Zahlen über den Erwartungen: Rekordumsatz 63,6 Mrd. $, Prognose 68 Mrd. $, Rückkauf +36 Mrd. $",
+  "summary": "Q1 (bis Anfang Dez.): Umsatz 63,6 Mrd. $ (Erwartung ca. 62 Mrd. $), bereinigter Gewinn je Aktie 39,93 $ (ca. 38,3 $). Q2-Prognose: 68 Mrd. $ ± 1,5 Mrd. $ (Erwartung ca. 67,4 Mrd. $), Bruttomarge ca. 87 %, Gewinn je Aktie 43,50 $. Rückkaufprogramm um 36 Mrd. $ aufgestockt. Die Aktie hatte vor den Zahlen in zwei Tagen 13 % gewonnen (Schluss 839,2 $); die nachbörsliche Reaktion war bei Redaktionsschluss noch unklar.",
+  "url": "https://wiseek.ai/ticker/mu/micron-reports-record-fq1-27-results-guides-fq2-revenue-to-68-0b-and-raises-buyback-authorization-by-36-00b-000072312526000042/"
+ },
+ {
+  "id": "n_20261217_2205_mrna",
+  "date": "2026-12-17",
+  "ticker": "MRNA",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Moderna +10,4 % auf 243,8 $ nach Krebsimpfstoff-Daten – vorbörslich bis +40 %, dann abverkauft",
+  "summary": "Laut Yahoo Finance sorgten frühe Studiendaten zu einem Impfstoff gegen Blasenkrebs für den Sprung; Details sind noch nicht bestätigt. Tageshoch 282,5 $ knapp über dem Rekord 280,8 $, Schluss deutlich darunter bei vierfachem Volumen – die Bestätigung 254,5 $ wurde nicht erreicht.",
+  "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+ },
+ {
+  "id": "n_20261217_2205_hood",
+  "date": "2026-12-17",
+  "ticker": "HOOD",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Robinhood +11,1 % auf 71,79 $ – Bericht über Antrag auf eine US-Banklizenz",
+  "summary": "Laut Yahoo Finance hat Robinhood eine Lizenz als US-Bank beantragt (eigene Bankprodukte). Der Kurs verließ die Zone 62–64,5 $ nach oben; die Bestätigung 75,5 $ ist noch nicht erreicht.",
+  "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+ },
+ {
   "id": "n_20261216_2205_chips",
   "date": "2026-12-16",
   "ticker": "Markt",
@@ -198,15 +248,5 @@
   "headline": "Nvidia reicht das verspätete 10-Q ein: Kontrollschwächen bestätigt, laut Bericht keine Korrektur früherer Zahlen",
   "summary": "Das Quartalsdokument kam fristgerecht am 9.12. Es bestätigt Schwächen in den Finanzkontrollen und nennt eine Exportprüfung in Taiwan (mögliche Strafen) sowie Behörden-Ermittlungen zu CEO Huang. Frühere Abschlüsse müssen laut Bericht nicht korrigiert werden. Die Aktie schloss am 9.12. bei 132,8 $ (+2,3 %), aber unter dem Stop 136 $. Zuvor hatte sie in vier Tagen über 16 % verloren.",
   "url": "https://investinglive.com/stocks/nvidia-s-stop-start-10-q-carries-three-warnings-yet-shares-finish-after-hours-higher/"
- },
- {
-  "id": "n_20261207_0830_nvda",
-  "date": "2026-12-07",
-  "ticker": "NVDA",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Nvidia reicht Quartalsbilanz verspätet ein und meldet Schwächen in den Finanzkontrollen",
-  "summary": "Nach Börsenschluss am Freitag hat Nvidia bei der SEC angezeigt, das 10-Q fürs 3. Quartal nicht fristgerecht einzureichen; es soll bis 9.12. folgen. Grund ist die Untersuchung des Aufsichtsrats zu Jensen Huangs Verbindungen zu einem Ex-Manager von Megaspeed (Singapur); Interessenkonflikte seien nicht wie vorgeschrieben gemeldet worden. Erste verspätete Quartalsbilanz seit 2006. Die Aktie fiel schon am Freitag um 7,8 % auf 138,8 $.",
-  "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
  }
 ]

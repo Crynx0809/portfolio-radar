@@ -1,5 +1,40 @@
 [
  {
+  "id": "a_20261217_2205_trigger",
+  "at": "2026-12-17T22:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Per Schluss über der Bestätigungsmarke (17.12.): Nvidia 137,1 $ (136 $), AMD 499,3 $ (478 $), Cameco 67,66 $ (66,1 $). Wer in der Zone gekauft hat: Stop auf Einstand. Neue Pläne (nicht hinterherkaufen): Nvidia Zone 126–132 $ (Stop 115 $, Ziel 160–171 $), AMD 455–475 $ (Stop 428 $, Ziel 560–600 $)."
+ },
+ {
+  "id": "a_20261217_2205_ziel",
+  "at": "2026-12-17T22:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Ziel erreicht bzw. nah – Teilgewinne: Marvell 173,9 $ (Ziel 170–180 $; neuer Plan Zone 150–158 $, Stop 137 $, Ziel 200–215 $), Coherent 284,2 $ (Ziel 290–320 $; neue Zone 235–250 $, Stop 215 $, Ziel 320–345 $), Meta 702,7 $ (Teilgewinnzone 695–720 $), AMD (505–560 $). Neue Ziele für Käufe in der Zone: Atlassian 145–152 $, Celanese 46,5–49 $."
+ },
+ {
+  "id": "a_20261217_2205_zone",
+  "at": "2026-12-17T22:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (Schluss 17.12.): Alphabet 279,3 $ (271–280 $, Stop 262 $), Mercado Libre 1.443 $ (1.440–1.480 $, Stop 1.390 $), Zoetis 78,43 $ (78–82 $, Stop 74 $), Taiwan Semi 355,5 $ (Oberkante 345–355 $, Stop 315 $). Gestaffelt kaufen, Stops per Schluss."
+ },
+ {
+  "id": "a_20261217_2205_zahlen",
+  "at": "2026-12-17T22:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Nachbörslich Zahlen: Micron über den Erwartungen (Umsatz 63,6 Mrd. $, Prognose 68 Mrd. $, Rückkauf +36 Mrd. $) – Reaktion bei Redaktionsschluss unklar, nicht nachkaufen (Kurs weit über der Zone 640–670 $). Nike: Ergebnis noch offen, Kurs 33,87 $ nur 4,3 % über dem Stop 32,4 $ – es zählt der Schlusskurs morgen. Das Morgen-Update meldet beide Reaktionen."
+ },
+ {
+  "id": "a_20261217_2205_stopnah",
+  "at": "2026-12-17T22:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Nah am Stop (Schluss 17.12.): SAP 183,34 € (Stop 178 €, 3 %), Archer 2,70 $ (2,60 $, 3,6 %), Mercado Libre 1.443 $ (1.390 $, 3,7 %), Nike 33,87 $ (32,4 $, 4,3 %)."
+ },
+ {
   "id": "a_20261216_2205_trigger",
   "at": "2026-12-16T22:40:00+01:00",
   "ticker": "Markt",

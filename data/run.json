@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-17T08:35:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "Asien fest nach der Chip-Rally: Taiwan +3,5 % (TSMC +3,5 %), Nikkei +2,6 %, Kospi +1,5 %, Hang Seng −0,3 %; US-Futures Nasdaq 100 +1 %, DAX vorbörslich ca. +1 %.",
-  "market": "Über Nacht keine Zahlen und keine großen Kurssprünge bei Werten der Liste. Chipwerte in Asien folgen der US-Rally (SK Hynix +4 %, Samsung +2 %). US-Futures: S&P 500 +0,5 %, Nasdaq 100 +1 %; DAX-Future ca. +1,2 % – der DAX schloss gestern unter der 200-Tage-Linie. US-Rendite 10 J. 4,91 %, Dollar auf 21-Monats-Hoch, Öl steigt weiter (Brent ca. 88 $, Angriffe auf Tanker im Golf). Heute: Zinsentscheide BoE (13:00) und EZB (14:15, Erhöhung um 0,25 Punkte erwartet), US-Arbeitslosenanträge und Philly-Fed-Index (14:30); nachbörslich Zahlen von Micron (üblich ±12 %) und Nike (±5 %, nur 3,8 % über dem Stop) – vorher nicht aufstocken. Nah am Stop bleiben SAP (0,6 %), Alphabet (1,5 %) und Mercado Libre (2 %): Es zählt der Schlusskurs.",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
+  "updated_at": "2026-12-17T22:45:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Große Tech-Rally: Nasdaq 100 +4,4 %, S&P 500 +3,2 % – Nvidia (+11 %) und AMD (+10 %) schließen über ihren Bestätigungsmarken, Marvell erreicht das Ziel; Micron-Zahlen nachbörslich über den Erwartungen.",
+  "market": "Chipwerte führen nach einem Bericht über Nvidias Umsatzbeteiligung mit Cloud-Anbietern (gegen Chip-Schmuggel) und einem möglichen 17-Mrd.-$-Kauf von Anthropic; dazu niedrige Arbeitslosen-Erstanträge (181.000). EZB erhöht auf 2,75 %. Gegenwind: US-Rendite 10 J. fast 5 %, Öl +3,5 %. Das Volumen der Rally war meist nur durchschnittlich, S&P 500 und Nasdaq 100 bleiben unter der 200-Tage-Linie – nicht hinterherkaufen. Neue Pläne für Nvidia, AMD, Marvell und Coherent (Zonen an den Ausbruchsmarken). In der Zone: Alphabet, Mercado Libre, Zoetis, Taiwan Semi. Nachbörslich: Micron mit Rekordumsatz und starker Prognose, Nike-Ergebnis noch offen. Morgen großer Verfallstag, Bank of Japan, US-Verbraucherstimmung.",
+  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
  }
 ]
