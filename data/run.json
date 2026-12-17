@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-16T22:40:00+01:00",
-  "kind": "Abendanalyse",
-  "headline": "Chip-Rally auf China-Hoffnung: AMD +10 %, Micron +8,6 % (Apple-Deal), Marvell +7,5 %; Nasdaq +1,5 %, S&P 500 +1,2 %. DAX −1,3 %, Rheinmetall −5,2 %, SAP nur 0,6 % über dem Stop.",
-  "market": "US-Börsen erholen sich vom Kern-PPI-Schock: S&P 500 +1,2 % auf 6.974, Nasdaq +1,5 %, Dow +0,4 %. Treiber: Xinhua-Bericht, die USA seien zu mehr Chip-Exporten nach China bereit (unbestätigt). Einzelhandel im November unverändert (ohne Autos/Benzin +0,7 %), US-Rendite 10 J. knapp 4,9 %, Dollar auf dem höchsten Stand seit März 2025. Über der Bestätigung per Schluss: Micron, Marvell, Meta. Nah am Stop: SAP, Alphabet, Archer, Mercado Libre. Morgen: Zinsentscheide BoE (13:00) und EZB (14:15), nachbörslich Zahlen von Micron und Nike.",
-  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
+  "updated_at": "2026-12-17T08:35:00+01:00",
+  "kind": "Morgen-Update",
+  "headline": "Asien fest nach der Chip-Rally: Taiwan +3,5 % (TSMC +3,5 %), Nikkei +2,6 %, Kospi +1,5 %, Hang Seng −0,3 %; US-Futures Nasdaq 100 +1 %, DAX vorbörslich ca. +1 %.",
+  "market": "Über Nacht keine Zahlen und keine großen Kurssprünge bei Werten der Liste. Chipwerte in Asien folgen der US-Rally (SK Hynix +4 %, Samsung +2 %). US-Futures: S&P 500 +0,5 %, Nasdaq 100 +1 %; DAX-Future ca. +1,2 % – der DAX schloss gestern unter der 200-Tage-Linie. US-Rendite 10 J. 4,91 %, Dollar auf 21-Monats-Hoch, Öl steigt weiter (Brent ca. 88 $, Angriffe auf Tanker im Golf). Heute: Zinsentscheide BoE (13:00) und EZB (14:15, Erhöhung um 0,25 Punkte erwartet), US-Arbeitslosenanträge und Philly-Fed-Index (14:30); nachbörslich Zahlen von Micron (üblich ±12 %) und Nike (±5 %, nur 3,8 % über dem Stop) – vorher nicht aufstocken. Nah am Stop bleiben SAP (0,6 %), Alphabet (1,5 %) und Mercado Libre (2 %): Es zählt der Schlusskurs.",
+  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
  }
 ]
