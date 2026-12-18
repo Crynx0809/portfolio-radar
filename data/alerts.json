@@ -1,5 +1,12 @@
 [
  {
+  "id": "a_20261218_0830_zahlen",
+  "at": "2026-12-18T08:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Über Nacht: Micron nachbörslich ca. −7 % (um 790–800 $) trotz Rekordzahlen – weit über der Zone 640–670 $, nicht nachkaufen; Teilgewinne sichern. Nike verfehlt die Q2-Erwartungen, nachbörslich −2,3 % auf ca. 33,2 $ – nur 2,5 % über dem Stop 32,4 $, es zählt der Schlusskurs heute."
+ },
+ {
   "id": "a_20261217_2205_trigger",
   "at": "2026-12-17T22:45:00+01:00",
   "ticker": "Markt",

@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-17T22:45:00+01:00",
-  "kind": "Abendanalyse",
-  "headline": "Große Tech-Rally: Nasdaq 100 +4,4 %, S&P 500 +3,2 % – Nvidia (+11 %) und AMD (+10 %) schließen über ihren Bestätigungsmarken, Marvell erreicht das Ziel; Micron-Zahlen nachbörslich über den Erwartungen.",
-  "market": "Chipwerte führen nach einem Bericht über Nvidias Umsatzbeteiligung mit Cloud-Anbietern (gegen Chip-Schmuggel) und einem möglichen 17-Mrd.-$-Kauf von Anthropic; dazu niedrige Arbeitslosen-Erstanträge (181.000). EZB erhöht auf 2,75 %. Gegenwind: US-Rendite 10 J. fast 5 %, Öl +3,5 %. Das Volumen der Rally war meist nur durchschnittlich, S&P 500 und Nasdaq 100 bleiben unter der 200-Tage-Linie – nicht hinterherkaufen. Neue Pläne für Nvidia, AMD, Marvell und Coherent (Zonen an den Ausbruchsmarken). In der Zone: Alphabet, Mercado Libre, Zoetis, Taiwan Semi. Nachbörslich: Micron mit Rekordumsatz und starker Prognose, Nike-Ergebnis noch offen. Morgen großer Verfallstag, Bank of Japan, US-Verbraucherstimmung.",
-  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
+  "updated_at": "2026-12-18T08:45:00+01:00",
+  "kind": "Morgen-Update",
+  "headline": "Micron nachbörslich ca. −7 % trotz Rekordzahlen, Nike verfehlt Erwartungen (−2 %); Bank of Japan erhöht auf 1,5 %, Asien fest, Nasdaq-Futures −0,9 %.",
+  "market": "Asien folgt der US-Tech-Rally (Nikkei ca. +1 %, Hang Seng bis +1 %, Kospi flach), die Bank of Japan erhöht wie erwartet auf 1,5 %. Microns nur knapp bessere Prognose drückt die Nasdaq-100-Futures (−0,9 %, S&P 500 −0,4 %) – nach dem Chip-Sprung gestern nicht hinterherkaufen. DAX vorbörslich kaum verändert um 25.170; heute großer Verfallstag (Abrechnung 13 Uhr), dazu US-Verbraucherstimmung. Nike nur 2,5 % über dem Stop.",
+  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
  }
 ]
