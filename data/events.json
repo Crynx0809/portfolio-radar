@@ -1,27 +1,45 @@
 [
  {
-  "id": "e_markt_20261218_verfall",
-  "date": "2026-12-18",
+  "id": "e_markt_20261223_bip",
+  "date": "2026-12-23",
   "ticker": "Markt",
-  "event": "Großer Verfallstag (Optionen und Futures, „Hexensabbat“)"
+  "event": "USA: BIP 3. Quartal und PCE-Inflation (Termin laut Kalender, unbestätigt)"
  },
  {
-  "id": "e_markt_20261218_boj",
-  "date": "2026-12-18",
+  "id": "e_markt_20261224_feiertag",
+  "date": "2026-12-24",
   "ticker": "Markt",
-  "event": "Bank of Japan Zinsentscheid (früh morgens, Pressekonferenz Ueda)"
+  "event": "Heiligabend: Xetra geschlossen, US-Börsen verkürzter Handel (bis 19 Uhr MEZ)"
  },
  {
-  "id": "e_markt_20261218_umich",
-  "date": "2026-12-18",
+  "id": "e_markt_20261225_feiertag",
+  "date": "2026-12-25",
   "ticker": "Markt",
-  "event": "USA: Verbraucherstimmung Uni Michigan (Dez., endgültig), 16:00 Uhr"
+  "event": "Weihnachten: Börsen in Deutschland und USA geschlossen"
+ },
+ {
+  "id": "e_markt_20261231_xetra",
+  "date": "2026-12-31",
+  "ticker": "Markt",
+  "event": "Silvester: Xetra geschlossen, US-Börsen normal"
+ },
+ {
+  "id": "e_markt_20270101_feiertag",
+  "date": "2027-01-01",
+  "ticker": "Markt",
+  "event": "Neujahr: Börsen geschlossen"
  },
  {
   "id": "e_apld_20270108",
   "date": "2027-01-08",
   "ticker": "APLD",
   "event": "Nächste Quartalszahlen (Jan., unbestätigt)"
+ },
+ {
+  "id": "e_markt_20270108_jobs",
+  "date": "2027-01-08",
+  "ticker": "Markt",
+  "event": "USA: Arbeitsmarktbericht Dezember (unbestätigt)"
  },
  {
   "id": "e_bac_20270114",

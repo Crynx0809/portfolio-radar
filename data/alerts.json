@@ -1,5 +1,47 @@
 [
  {
+  "id": "a_20261218_2205_nke_stop",
+  "at": "2026-12-18T22:30:00+01:00",
+  "ticker": "NKE",
+  "level": "hoch",
+  "text": "Nike: Stop 32,4 $ per Schluss gebrochen – 32,00 $ (−5,9 %, Tief 31,72 $ = neues Mehrjahrestief) nach schwachen Q2-Zahlen, Volumen 2,3-fach. Plan erledigt, meiden. Neue Idee nur eine Etage tiefer: klein in 27–28,5 $, Stop 25 $, Ziel 34–36 $."
+ },
+ {
+  "id": "a_20261218_2205_ziel",
+  "at": "2026-12-18T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Ziel erreicht bzw. nah – Teilgewinne: Vistra 139,5 $ (erstes Ziel 140–142 $; neues Ziel für Käufe in 100–108 $: 152–168 $), Fortinet 190,5 $ (Schluss über dem Hoch 186,4 $, Rekord 197 $ nah; Rest mit Stop 165 $). Applied Digital 12,16 $: altes Ziel 12,5 $ fast erreicht – neuer Plan Zone 10,3–11 $, Stop 9,5 $, Ziel 14–16,8 $."
+ },
+ {
+  "id": "a_20261218_2205_zone",
+  "at": "2026-12-18T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (Schluss 18.12.): SAP 187,2 € (185–190 €, Stop 178 €), Archer 2,97 $ (2,90–3,15 $, Stop 2,60 $, nur klein). Gestaffelt kaufen, Stops per Schluss."
+ },
+ {
+  "id": "a_20261218_2205_trigger",
+  "at": "2026-12-18T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Per Schluss über der Bestätigungsmarke (18.12.): CrowdStrike 255 $ (245 $), The Trade Desk 15,54 $ (15,3 $), Visa, Costco, Berkshire, Telekom, Cameco, Meta, Delivery Hero, HCA. Wer in der Zone gekauft hat: Stop auf Einstand – nicht hinterherkaufen. AMD schloss mit 509,8 $ knapp unter 510 $."
+ },
+ {
+  "id": "a_20261218_2205_mu",
+  "at": "2026-12-18T22:30:00+01:00",
+  "ticker": "MU",
+  "level": "mittel",
+  "text": "Micron −6,8 % auf 801,5 $ nach den Zahlen (Warnung vor Exportkontrollen und China-Schwäche) – noch über der Bestätigung 760 $. Ein Schluss darunter wäre ein Warnzeichen; Kauforders nur in 640–670 $."
+ },
+ {
+  "id": "a_20261218_2205_lt",
+  "at": "2026-12-18T22:30:00+01:00",
+  "ticker": "NOW",
+  "level": "mittel",
+  "text": "ServiceNow: Wochenschluss 79,46 $ unter der Langfrist-Absicherung 80 $ – großes Ziel neu: Kaufzone 68–74 $ (Tief 2022), Absicherung 64 $, Ziel 110–135 $ (spekulativ). Mercedes-Benz nur 2,4 % über der Langfrist-Absicherung 36 €."
+ },
+ {
   "id": "a_20261218_0830_zahlen",
   "at": "2026-12-18T08:45:00+01:00",
   "ticker": "Markt",
@@ -201,89 +243,5 @@
   "ticker": "Markt",
   "level": "mittel",
   "text": "Nach dem KI-Ausverkauf am Freitag nah am Stop: ServiceNow 84,5 $ (Stop 84 $), Bank of America 46,8 $ (Stop 45,8 $). Ziel erreicht bzw. überschritten: Fortinet 178,3 $ (Ziel 160–180 $, Teilgewinne), CrowdStrike 267,3 $ (265–290 $), Zscaler 296,9 $, Molina 215,2 $. Xiaomi bleibt unter dem Stop (24,2 HK$). Zahlen diese Woche: Adobe 9.12., Costco 10.12."
- },
- {
-  "id": "a_20261204_0830_1810",
-  "at": "2026-12-04T11:20:00+01:00",
-  "ticker": "1810",
-  "level": "hoch",
-  "text": "Xiaomi: Schluss 24,02 HK$ am 4.12. unter dem Stop 24,4 HK$ (Tief 23,72 HK$) – Boden gescheitert. Wer noch hält: raus; keine neuen Käufe. Abwärtsziel 21–23 HK$; neue Zone in der Abendanalyse."
- },
- {
-  "id": "a_20261204_0830_ki",
-  "at": "2026-12-04T11:20:00+01:00",
-  "ticker": "Markt",
-  "level": "hoch",
-  "text": "KI-Gegenwind heute: WSJ meldet, OpenAI liegt ca. 20 % unter dem Q4-Umsatzziel; S&P-Futures ca. −1 %, Nasdaq-Futures deutlich schwächer, um 14:30 Uhr US-Arbeitsmarktbericht. Die Ausbrüche von gestern (AMD über 478 $, Marvell über 155 $, Micron über 760 $, Coherent über 246 $, Applied Digital über 15,5 $) zählen nur, wenn der Schluss heute darüber bleibt – nicht hinterherkaufen. Nvidia in der Zone 145–152 $: wenn, nur klein, Stop 136 $."
- },
- {
-  "id": "a_20261204_0830_cyber",
-  "at": "2026-12-04T11:20:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "Ziel erreicht nach der Cyber-Rally (3.12.): CrowdStrike 271,6 $ (Ziel 265–290 $), Fortinet 164,6 $ (Ziel 160–180 $) – Teilgewinne, Stop auf Einstand, nicht hinterherkaufen. Zscaler 302,8 $ folgt CrowdStrike (Übernahme), weiter meiden."
- },
- {
-  "id": "a_20261203_0830_1810",
-  "at": "2026-12-03T10:30:00+01:00",
-  "ticker": "1810",
-  "level": "hoch",
-  "text": "Xiaomi: Tagestief 24,18 HK$ am 3.12. unter dem Stop 24,4 HK$, Schluss 24,44 HK$ knapp darüber (Speicherkosten, Aktien-Freigabe Lin Bin). Wer eine Stop-Order hatte, ist ausgestoppt; keine neuen Käufe. Nächster Schluss unter 24,4 HK$ → Boden gescheitert, Ziel 21–23 HK$."
- },
- {
-  "id": "a_20261203_0830_nvda",
-  "at": "2026-12-03T10:30:00+01:00",
-  "ticker": "NVDA",
-  "level": "mittel",
-  "text": "Nvidia 151,7 $ (−3,2 %) wieder in der Zone 145–152 $ nach Vorladung im China-Schmuggel-Verfahren. Heute Huang-Anhörung im Senat – wenn kaufen, nur gestaffelt und klein; Stop 136 $, Ziel 195–210 $."
- },
- {
-  "id": "a_20261203_0830_markt",
-  "at": "2026-12-03T10:30:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "Über der Bestätigungsmarke (Schluss 2.12.): Fortinet, Novo Nordisk, Eli Lilly, JPMorgan, Visa, Costco, Walmart, Telekom, Cameco, Berkshire, Zscaler, Moderna, Vistra, Coherent – wer in der Zone kaufte: Stop auf Einstand, nicht hinterherkaufen. Airbus +6,4 % auf 202,6 € direkt unter 203 €. In der Zone: Nvidia, Celanese."
- },
- {
-  "id": "a_20261201_2245_trigger",
-  "at": "2026-12-01T22:45:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "Per Schluss über der Bestätigungsmarke: Coherent 265,9 $ (246 $), Vistra 131,0 $ (128 $), Cameco 66,53 $ (66,1 $), Rocket Lab 58,2 $ (55,1 $). Wer in der Zone kaufte: Stop auf Einstand. Knapp darunter geschlossen: Meta 648,0 $ (648,5 $), Alphabet 300,0 $ (301 $), Robinhood 73,8 $ (75,5 $). Nicht hinterherkaufen."
- },
- {
-  "id": "a_20261201_2245_ziel",
-  "at": "2026-12-01T22:45:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "Ziel erreicht bzw. nah: Rocket Lab 58,2 $ im Ziel 58–62 $ (Teilgewinne; neues Ziel für Käufe in 46–48 $: 66–70 $), Caterpillar 590 $ nahe 600–620 $ (neues Ziel 680–720 $), Robinhood 73,8 $ nahe 76–80 $ (neues Ziel 84–88 $)."
- },
- {
-  "id": "a_20261201_2245_zone",
-  "at": "2026-12-01T22:45:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "In der Einstiegszone (Schluss): Intuitive Surgical 416,5 $ (400–420 $, Stop 385 $), Airbus 190,4 € (186–192 €, Stop 178 €), Nike 35,36 $ (35–36 $, Stop 32,4 $), SAP 189,8 €, Exxon 162,1 $, Bank of America 48,7 $, ServiceNow 90,6 $, Zoetis 79,0 $. Xiaomi 25,66 HK$ am unteren Zonenrand – Stop 24,4 HK$ genau beobachten."
- },
- {
-  "id": "a_20261201_2245_mrvl",
-  "at": "2026-12-01T22:45:00+01:00",
-  "ticker": "MRVL",
-  "level": "mittel",
-  "text": "Marvell-Zahlen: Rekordumsatz 3,155 Mrd. $, Q4-Prognose 3,9 Mrd. $ über der Schätzung; Aktie nachbörslich leicht schwächer. Schluss 153,7 $ knapp unter 155 $ – über 155 $ Stop auf Einstand, Stop 119 $, Ziel 170–180 $."
- },
- {
-  "id": "a_20261201_1415_hood",
-  "at": "2026-12-01T14:20:00+01:00",
-  "ticker": "HOOD",
-  "level": "mittel",
-  "text": "Robinhood vorbörslich fast +8 % (Bericht über Wochenend-Handel) – Richtung Bestätigungsmarke 75,5 $. Ein Schluss darüber bestätigt den Plan; ein Einstieg in der Zone 62–64,5 $ ist damit vorerst außer Reichweite – nicht hinterherkaufen."
- },
- {
-  "id": "a_20261201_1415_zone",
-  "at": "2026-12-01T14:20:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "In der Einstiegszone (Kurse 14:17 Uhr): SAP 189,3 € (Zone 185–190 €, Stop 178 €), Xiaomi 25,66 HK$ (−4,0 %, unteres Ende der Zone 25,5–26,8 HK$, Stop 24,4 HK$ – genau beobachten), Siemens Energy 126,5 € (+4,2 %, jetzt über der Zone 118–123 €)."
  }
 ]

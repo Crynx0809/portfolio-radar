@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-18T08:45:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "Micron nachbörslich ca. −7 % trotz Rekordzahlen, Nike verfehlt Erwartungen (−2 %); Bank of Japan erhöht auf 1,5 %, Asien fest, Nasdaq-Futures −0,9 %.",
-  "market": "Asien folgt der US-Tech-Rally (Nikkei ca. +1 %, Hang Seng bis +1 %, Kospi flach), die Bank of Japan erhöht wie erwartet auf 1,5 %. Microns nur knapp bessere Prognose drückt die Nasdaq-100-Futures (−0,9 %, S&P 500 −0,4 %) – nach dem Chip-Sprung gestern nicht hinterherkaufen. DAX vorbörslich kaum verändert um 25.170; heute großer Verfallstag (Abrechnung 13 Uhr), dazu US-Verbraucherstimmung. Nike nur 2,5 % über dem Stop.",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
+  "updated_at": "2026-12-18T22:30:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Fester Verfallstag (S&P 500 +1,5 %, Nasdaq 100 +1,5 %), aber Nike fällt nach Zahlen unter den Stop und Micron verliert 6,8 %; Cybersecurity-Werte +6 %.",
+  "market": "Starke Woche: S&P 500 +3,3 %, Nasdaq 100 +5,8 %, DAX +1,1 % am Freitag auf 25.465. Beide US-Indizes bleiben unter der 200-Tage-Linie – Erholung noch kein neuer Aufwärtstrend. Micron warnt vor Exportkontrollen, Nike rutscht auf ein Mehrjahrestief. SAP und Archer zurück in der Einstiegszone; Vistra und Fortinet an ihren Zielen. Nächste Woche ruhig (Feiertage), Mittwoch evtl. BIP und PCE-Inflation.",
+  "next_update": "Montag ca. 8:30 Uhr (Morgen-Update)"
  }
 ]

@@ -1,22 +1,42 @@
 [
  {
+  "id": "n_20261218_markt",
+  "date": "2026-12-18",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "up",
+  "headline": "Verfallstag mit Gewinnen: S&P 500 +1,5 % auf 7.301, Nasdaq 100 +1,5 %, DAX +1,1 % auf 25.465",
+  "summary": "Trotz Micron-Rückschlag schließt die Woche fest: S&P 500 +3,3 %, Nasdaq 100 +5,8 % auf Wochensicht. Beide Indizes bleiben aber unter ihrer 200-Tage-Linie – der Abwärtstrend seit Oktober ist noch nicht gebrochen. Zinssorgen (Fed signalisiert weitere Erhöhungen) bleiben.",
+  "url": ""
+ },
+ {
+  "id": "n_20261218_cyber",
+  "date": "2026-12-18",
+  "ticker": "CRWD",
+  "impact": "hoch",
+  "direction": "up",
+  "headline": "Cybersecurity stark: CrowdStrike +5,7 %, Zscaler +5,8 %, Fortinet +6,1 %",
+  "summary": "Die Sicherheitswerte gehören zu den Tagesgewinnern, ein einzelner Auslöser war nicht zu finden. CrowdStrike schließt über der Bestätigung 245 $, Fortinet über dem Dezember-Hoch 186,4 $; Zscaler folgt CrowdStrike wegen der Übernahme (1,135 CRWD je ZS).",
+  "url": ""
+ },
+ {
   "id": "n_20261218_0830_mu",
   "date": "2026-12-18",
   "ticker": "MU",
   "impact": "hoch",
   "direction": "negativ",
-  "headline": "Micron nachbörslich ca. −7 % trotz Rekordzahlen – Prognose nur knapp über den Erwartungen",
-  "summary": "Rekordumsatz 63,6 Mrd. $ und Gewinn je Aktie 39,93 $ lagen über den Schätzungen, die Q2-Prognose von 68 Mrd. $ aber nur knapp über dem Konsens (67,4 Mrd. $); manche Anleger hatten über 70 Mrd. $ erwartet. Nach +13 % in zwei Tagen (Schluss 859,8 $) fiel die Aktie nachbörslich auf rund 790–800 $ (Berichte −4 bis −8 %). Nasdaq-100-Futures deshalb ca. −0,9 %. Für die Website: weiterhin weit über der Zone 640–670 $ – nicht nachkaufen.",
+  "headline": "Micron −6,8 % auf 801,5 $ trotz Rekordzahlen – Warnung vor Exportkontrollen und China-Schwäche",
+  "summary": "Rekordumsatz 63,6 Mrd. $ und Prognose 68 Mrd. $ reichten nach dem Lauf vor den Zahlen nicht: Micron nannte US-Exportkontrollen, schwache China-Nachfrage und strengere Rechenzentrums-Regeln als Gegenwind. Schluss 801,5 $, noch über der Bestätigung 760 $; Zone 640–670 $ weit entfernt.",
   "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
  },
  {
   "id": "n_20261218_0830_nke",
   "date": "2026-12-18",
   "ticker": "NKE",
-  "impact": "mittel",
+  "impact": "hoch",
   "direction": "negativ",
-  "headline": "Nike verfehlt Q2-Erwartungen – Umsatz −11 %, China −29 %; nachbörslich −2,3 %",
-  "summary": "Umsatz 11,02 Mrd. $ (erwartet ca. 11,1 Mrd. $), Gewinn je Aktie 0,37 $ (ca. 0,39 $), Rückgang in allen Regionen. Die Jahresprognose wurde bestätigt. Nachbörslich ca. 33,2 $, Stop 32,4 $ nur 2,5 % entfernt.",
+  "headline": "Nike −5,9 % auf 32,00 $ nach verfehlten Q2-Zahlen – neues Mehrjahrestief, Stop gebrochen",
+  "summary": "Umsatz −11 % und unter den Erwartungen, China −29 % (stärkster Rückgang seit Beginn der Regionsangaben), Rückgang in allen vier Regionen; Prognose bestätigt. Schluss 32,00 $ unter dem Stop 32,4 $ auf 2,3-fachem Volumen.",
   "url": "https://stockanalysis.com/news/nke-q2-fy2027-earnings-miss/"
  },
  {
