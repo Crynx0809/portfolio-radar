@@ -1,5 +1,33 @@
 [
  {
+  "id": "a_20261221_2205_zone",
+  "at": "2026-12-21T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (Schluss 21.12.): Alibaba 84,9 $ (84–86,5 $, Stop 80 $ – neu in der Zone), Adobe 202,7 $ (195–205 $, Stop 184 $), Zoetis 81,95 $ (78–82 $, Stop 74 $), SAP 190,2 € (Oberkante 185–190 €, Stop 178 €), Archer 2,99 $ (2,90–3,15 $, Stop 2,60 $, nur klein). Über die Zone gestiegen – nicht hinterherkaufen: Alphabet 289,9 $ (Zone 271–280 $), Intuitive Surgical 430,5 $ (400–420 $)."
+ },
+ {
+  "id": "a_20261221_2205_ziel",
+  "at": "2026-12-21T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Ziel nah – Teilgewinne erwägen, Pläne mit neuem Ziel: Vistra 148,5 $ (+6,2 %, Amazon-Kernkraftpläne; erstes Ziel 152 $, neue Zone 134–140 $, Stop 122,5 $, Ziel 168–182 $), Fortinet 194,9 $ (Rekord 197,1 $; Neukauf erst nach großer Korrektur in 115–126 $, Ziel 210–235 $), Meta 723 $ (Teilgewinne 740–780 $; Zone 598–612 $, Ziel 800–860 $)."
+ },
+ {
+  "id": "a_20261221_2205_trigger",
+  "at": "2026-12-21T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Knapp unter der Bestätigungsmarke – ein Schluss darüber heißt: Stop auf Einstand ziehen. Robinhood 75,3 $ (75,5 $), Rocket Lab 61,4 $ (62 $), Molina 220 $ (221 $), Ferrari 404,3 $ (407 $), Mercedes-Benz 38,0 € (39,1 €). AMD fiel mit 500,2 $ wieder unter 510 $."
+ },
+ {
+  "id": "a_20261221_2205_chips",
+  "at": "2026-12-21T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Chip-Exportgesetz: Das Repräsentantenhaus hat heute Abend abgestimmt, erste Berichte melden eine Verabschiedung (unbestätigt); Trump könnte ein Veto einlegen. Betroffen: Nvidia (140,5 $, Zone 126–132 $), AMD (500,2 $, Zone 455–475 $), Micron (791,3 $, Warnmarke 760 $). Keine Kauforders über den Zonen."
+ },
+ {
   "id": "a_20261221_0830_markt",
   "at": "2026-12-21T08:45:00+01:00",
   "ticker": "Markt",

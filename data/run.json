@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-21T08:45:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "Asien fest (Nikkei +1,5 %, Taiwan/Kospi +2,5 %), US-Futures +0,2 bis +0,5 %; US-Senat beschließt schärfere KI-Chip-Exportregeln – Gegenwind für Nvidia, AMD, Micron.",
-  "market": "Ruhige Feiertagswoche: Mittwoch PCE-Inflation, Donnerstag verkürzter US-Handel, Freitag alle Börsen zu. Der Ölpreis steigt weiter (Brent ~90,5 $, Angriffe auf Schiffe), US-Zehnjährige 4,98 %. Eine Fed-Erhöhung im Januar ist zu ~83 % eingepreist. Über Nacht keine Quartalszahlen von Werten aus der Liste.",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
+  "updated_at": "2026-12-21T22:30:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Ruhiger Wochenstart: S&P 500 +0,7 %, DAX +1,3 %. Vistra +6,2 % nach Amazon-Kernkraftplänen, Alphabet +2,6 % mit Gemini Helium; Alibaba zurück in der Einstiegszone. Kein Stop gebrochen.",
+  "market": "Das Repräsentantenhaus stimmte am Abend über schärfere KI-Chip-Exportregeln ab (Verabschiedung laut ersten Berichten, unbestätigt; Veto von Trump möglich) – AMD −1,9 %, Micron −1,3 %, Nvidia kaum bewegt. US-Zehnjährige ca. 5,0 %, Brent ca. 90 $. Mittwoch PCE-Inflation, Donnerstag verkürzter US-Handel, Freitag alle Börsen zu.",
+  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
  }
 ]

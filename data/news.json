@@ -1,5 +1,35 @@
 [
  {
+  "id": "n_20261221_vst",
+  "date": "2026-12-21",
+  "ticker": "VST",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Vistra +6,2 % auf 148,5 $ – Amazon plant laut Bloomberg bis zu zwölf kleine Kernreaktoren am Vistra-Standort Beaver Valley",
+  "summary": "Der Bericht stärkt die Rolle von Vistra als Stromlieferant für Rechenzentren; Amazon stieg um 2 %. Vistra schloss über dem Hoch vom 3.11. (142,4 $) bei erhöhtem Volumen, das erste Ziel 152 $ ist nah. Ein unterschriebener Vertrag ist noch nicht bestätigt. Neuer Plan: Kauf nur bei Rücksetzer in 134–140 $, Stop 122,5 $, Ziel 168–182 $.",
+  "url": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
+ },
+ {
+  "id": "n_20261221_markt",
+  "date": "2026-12-21",
+  "ticker": "Markt",
+  "impact": "mittel",
+  "direction": "neutral",
+  "headline": "Ruhiger Wochenstart: S&P 500 +0,7 % auf 7.349, Nasdaq 100 +0,3 %, DAX +1,3 % auf 25.787 – Chip-Exportgesetz im Repräsentantenhaus",
+  "summary": "Das Repräsentantenhaus stimmte am Abend über das vom Senat beschlossene Paket schärferer KI-Chip-Exportregeln ab (Zweidrittelmehrheit nötig); erste Berichte melden eine Verabschiedung, bestätigt war das bei Redaktionsschluss nicht. Trump lehnt solche Beschränkungen ab und könnte ein Veto einlegen. Chipausrüster und AMD gaben nach, Nvidia kaum verändert. US-Zehnjährige ca. 5,0 %, Brent ca. 90 $.",
+  "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html"
+ },
+ {
+  "id": "n_20261221_googl",
+  "date": "2026-12-21",
+  "ticker": "GOOGL",
+  "impact": "mittel",
+  "direction": "positiv",
+  "headline": "Alphabet +2,6 % auf 289,9 $ – neues KI-Modell Gemini Helium und verlängerter Cloud-Auftrag der US-Armee",
+  "summary": "Gemini Helium soll mehr Leistung bei geringeren Kosten bringen; dazu wurde ein Cloud-Vertrag der US-Armee (ca. 396 Mio. $) verlängert. Der Kurs liegt jetzt über der Zone 271–280 $ – nicht hinterherkaufen, Bestätigung bei 301 $.",
+  "url": "https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026"
+ },
+ {
   "id": "n_20261221_0830_chips",
   "date": "2026-12-21",
   "ticker": "NVDA",
@@ -248,55 +278,5 @@
   "headline": "Ölpreis −5 %: Brent auf tiefstem Stand seit August – Hoffnung auf Entspannung im Iran-Krieg",
   "summary": "Gadi Eisenkot löst Netanjahu als israelischer Regierungschef ab; das US-Repräsentantenhaus stimmte mit 213:208 (ohne Gesetzeskraft) für einen Abzug der US-Streitkräfte aus den Kämpfen gegen Iran. Brent fiel auf rund 86 $, WTI auf rund 78 $ (Woche ca. −7 %). Ölwerte sind der schwächste Sektor in Europa – für Exxon (Zone 160–170 $, Stop 152 $) ein Gegenwind zum US-Start.",
   "url": "https://www.wallstreet-online.de/nachricht/21825050-politische-erdbeben-netanjahu-entmachtet-republikaner-stimmen-trump-oelpreis-stuerzt"
- },
- {
-  "id": "n_20261210_2205_markt",
-  "date": "2026-12-10",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Breiter Ausverkauf: S&P 500 −2,9 %, Nasdaq 100 −3,2 %, Dow −3,1 % – VIX springt auf 26",
-  "summary": "Fast alle Werte im Minus (im S&P 500 nur 29 Gewinner). Gründe: Kerninflation im November bei 2,9 % nach der Fed-Erhöhung am Vortag (weitere Erhöhungen 2027 im Gespräch), starker Dollar und neue Zweifel an der Finanzierung von KI-Rechenzentren (zwei Projekte pausiert). Chip- und KI-Werte am schwächsten (AMD −6,9 %, Applied Digital −10,8 %, Intel −7,4 %), dazu Caterpillar −7,8 %. DAX −1,4 %.",
-  "url": "https://finance.yahoo.com/markets/live/stock-market-today-cpi-report-weighs-on-dow-nasdaq-sinks-with-jensen-huangs-congressional-hearing-in-focus-161819073.html"
- },
- {
-  "id": "n_20261210_2205_nvda",
-  "date": "2026-12-10",
-  "ticker": "NVDA",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Nvidia −5,5 % auf 125,6 $ – 10-Q nennt den möglichen Verlust von Jensen Huang als Risiko",
-  "summary": "Nvidia führte den Ausverkauf an und schloss knapp über dem November-Tief 124,5 $. Im verspätet eingereichten Quartalsbericht steht der Verlust des CEO unter den Risikofaktoren. Der alte Plan ist ausgestoppt; neue Kaufzone 108–116 $, Stop 99 $.",
-  "url": "https://finance.yahoo.com/markets/article/stock-market-sell-off-wipes-15-trillion-off-wall-street-as-nvidia-sinks-to-november-low-185226768.html"
- },
- {
-  "id": "n_20261210_2205_cost",
-  "date": "2026-12-10",
-  "ticker": "COST",
-  "impact": "mittel",
-  "direction": "neutral",
-  "headline": "Costco: vergleichbare Umsätze +11 %, bereinigter Gewinn wie erwartet – Aktie nachbörslich kaum verändert",
-  "summary": "Q1-Umsatz 74,4 Mrd. $ (+12,7 %), Gewinn je Aktie 5,66 $ inkl. 0,73 $ Sondereffekte (Steuern, Zollrückerstattungen); bereinigt 4,93 $ wie erwartet. Mitglieder +4 % auf 84,6 Mio. Nachbörslich ca. +0,3 %.",
-  "url": "https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-First-Quarter-Fiscal-Year-2027-Operating-Results/default.aspx"
- },
- {
-  "id": "n_20261210_0830_fed",
-  "date": "2026-12-09",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Fed erhöht den Leitzins um 0,25 Punkte auf 4,00–4,25 % und signalisiert zwei weitere Erhöhungen 2027",
-  "summary": "Einstimmiger Beschluss (12:0), die zweite Erhöhung 2026. Laut Projektion liegt der Zins Ende 2027 bei 4,6 %. Der S&P 500 fiel danach zeitweise um ca. 1,4 %, schloss aber fast unverändert (7.258 Punkte, Nasdaq 100 +0,6 %). Die langen Zinsen gaben nach. Trump fordert weiter Zinssenkungen.",
-  "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
- },
- {
-  "id": "n_20261210_0830_adbe",
-  "date": "2026-12-09",
-  "ticker": "ADBE",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Adobe übertrifft die Erwartungen im 4. Quartal, enttäuscht aber mit der Prognose 2027 – nachbörslich ca. −6 %",
-  "summary": "Umsatz +11 % auf 6,87 Mrd. $, Gewinn je Aktie 6,38 $ (erwartet 6,33 $). Die Umsatzprognose 2027 von 27,9–28,1 Mrd. $ liegt rund 1 Mrd. $ unter der Erwartung. Die Aktie fiel nachbörslich auf etwa 195 $ (Schluss 208,1 $), nahe am 52-Wochen-Tief von 190,1 $. Es war der erste Bericht unter dem neuen CEO Anil Chakravarthy.",
-  "url": "https://stockanalysis.com/news/adbe-q4-fy2026-earnings-weak-outlook/"
  }
 ]
