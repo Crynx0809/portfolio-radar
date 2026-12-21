@@ -1,5 +1,12 @@
 [
  {
+  "id": "a_20261221_0830_markt",
+  "at": "2026-12-21T08:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Über das Wochenende: Der Senat beschließt strengere KI-Chip-Exportregeln (Repräsentantenhaus evtl. schon heute) – Gegenwind für Nvidia (139,97 $, Zone 126–132 $, Stop 115 $), AMD (509,8 $, knapp unter der Bestätigung 510 $) und Micron (801,5 $, Warnmarke 760 $). Asien trotzdem fest (Nikkei +1,5 %, Taiwan/Kospi +2,5 %), US-Futures +0,2 bis +0,5 %. Mittwoch PCE-Inflation; eine Fed-Zinserhöhung im Januar ist zu ~83 % eingepreist."
+ },
+ {
   "id": "a_20261218_2205_nke_stop",
   "at": "2026-12-18T22:30:00+01:00",
   "ticker": "NKE",

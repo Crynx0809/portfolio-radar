@@ -1,5 +1,15 @@
 [
  {
+  "id": "n_20261221_0830_chips",
+  "date": "2026-12-21",
+  "ticker": "NVDA",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "US-Senat beschließt schärfere Exportkontrollen für KI-Chips – Repräsentantenhaus stimmt womöglich schon heute ab",
+  "summary": "Der Senat hat am Sonntag einstimmig ein Paket beschlossen (Export Controls Modernization Act mit AI OVERWATCH, Chip Security und MATCH Act): Ortungspflicht für exportierte KI-Chips, strengere Grenzen für China und für Chip-Fertigungsanlagen, höhere Strafen. Es zielt vor allem auf Nvidia nach dem Huang-/Megaspeed-Skandal, betrifft aber auch AMD, Micron und Chip-Ausrüster. Asien reagiert gelassen (Taiwan und Kospi +2,5 %, TSMC +3 %).",
+  "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+ },
+ {
   "id": "n_20261218_markt",
   "date": "2026-12-18",
   "ticker": "Markt",
@@ -288,15 +298,5 @@
   "headline": "Adobe übertrifft die Erwartungen im 4. Quartal, enttäuscht aber mit der Prognose 2027 – nachbörslich ca. −6 %",
   "summary": "Umsatz +11 % auf 6,87 Mrd. $, Gewinn je Aktie 6,38 $ (erwartet 6,33 $). Die Umsatzprognose 2027 von 27,9–28,1 Mrd. $ liegt rund 1 Mrd. $ unter der Erwartung. Die Aktie fiel nachbörslich auf etwa 195 $ (Schluss 208,1 $), nahe am 52-Wochen-Tief von 190,1 $. Es war der erste Bericht unter dem neuen CEO Anil Chakravarthy.",
   "url": "https://stockanalysis.com/news/adbe-q4-fy2026-earnings-weak-outlook/"
- },
- {
-  "id": "n_20261210_0830_nvda",
-  "date": "2026-12-09",
-  "ticker": "NVDA",
-  "impact": "hoch",
-  "direction": "neutral",
-  "headline": "Nvidia reicht das verspätete 10-Q ein: Kontrollschwächen bestätigt, laut Bericht keine Korrektur früherer Zahlen",
-  "summary": "Das Quartalsdokument kam fristgerecht am 9.12. Es bestätigt Schwächen in den Finanzkontrollen und nennt eine Exportprüfung in Taiwan (mögliche Strafen) sowie Behörden-Ermittlungen zu CEO Huang. Frühere Abschlüsse müssen laut Bericht nicht korrigiert werden. Die Aktie schloss am 9.12. bei 132,8 $ (+2,3 %), aber unter dem Stop 136 $. Zuvor hatte sie in vier Tagen über 16 % verloren.",
-  "url": "https://investinglive.com/stocks/nvidia-s-stop-start-10-q-carries-three-warnings-yet-shares-finish-after-hours-higher/"
  }
 ]

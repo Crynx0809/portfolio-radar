@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-18T22:30:00+01:00",
-  "kind": "Abendanalyse",
-  "headline": "Fester Verfallstag (S&P 500 +1,5 %, Nasdaq 100 +1,5 %), aber Nike fällt nach Zahlen unter den Stop und Micron verliert 6,8 %; Cybersecurity-Werte +6 %.",
-  "market": "Starke Woche: S&P 500 +3,3 %, Nasdaq 100 +5,8 %, DAX +1,1 % am Freitag auf 25.465. Beide US-Indizes bleiben unter der 200-Tage-Linie – Erholung noch kein neuer Aufwärtstrend. Micron warnt vor Exportkontrollen, Nike rutscht auf ein Mehrjahrestief. SAP und Archer zurück in der Einstiegszone; Vistra und Fortinet an ihren Zielen. Nächste Woche ruhig (Feiertage), Mittwoch evtl. BIP und PCE-Inflation.",
-  "next_update": "Montag ca. 8:30 Uhr (Morgen-Update)"
+  "updated_at": "2026-12-21T08:45:00+01:00",
+  "kind": "Morgen-Update",
+  "headline": "Asien fest (Nikkei +1,5 %, Taiwan/Kospi +2,5 %), US-Futures +0,2 bis +0,5 %; US-Senat beschließt schärfere KI-Chip-Exportregeln – Gegenwind für Nvidia, AMD, Micron.",
+  "market": "Ruhige Feiertagswoche: Mittwoch PCE-Inflation, Donnerstag verkürzter US-Handel, Freitag alle Börsen zu. Der Ölpreis steigt weiter (Brent ~90,5 $, Angriffe auf Schiffe), US-Zehnjährige 4,98 %. Eine Fed-Erhöhung im Januar ist zu ~83 % eingepreist. Über Nacht keine Quartalszahlen von Werten aus der Liste.",
+  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
  }
 ]

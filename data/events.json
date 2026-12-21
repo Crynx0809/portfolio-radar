@@ -1,9 +1,15 @@
 [
  {
+  "id": "e_markt_20261221_chips",
+  "date": "2026-12-21",
+  "ticker": "Markt",
+  "event": "US-Repräsentantenhaus: mögliche Abstimmung über KI-Chip-Exportkontrollen (betrifft NVDA, AMD, MU)"
+ },
+ {
   "id": "e_markt_20261223_bip",
   "date": "2026-12-23",
   "ticker": "Markt",
-  "event": "USA: BIP 3. Quartal und PCE-Inflation (Termin laut Kalender, unbestätigt)"
+  "event": "USA: PCE-Inflation November (Erwartung ~3,7 % ggü. Vorjahr) und Neubauverkäufe; BIP-Termin unbestätigt"
  },
  {
   "id": "e_markt_20261224_feiertag",
