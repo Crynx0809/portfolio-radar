@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#15110e">
+<title>Bot-Arena – LLM Radar</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15110e;--card:#1d1814;--card2:#2a231d;--line:#3a3129;--fg:#f4efe9;--muted:#b3a89c;--dim:#8d8277;--up:#3ecf8e;--down:#ff6b78;--warn:#f5b74a;
+--c-team:#5b8dff;--c-ruhig:#2fb58a;--c-ema:#d9822b;--c-dip:#d95ba5;--c-hold:#9b9187;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 420px at 85% -10%,rgba(91,141,255,.16),transparent 60%),radial-gradient(700px 360px at -10% 4%,rgba(222,158,96,.16),transparent 60%),var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;padding-bottom:calc(32px + env(safe-area-inset-bottom));overflow-x:clip}
+main,.top{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:8px}
+.top a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--warn)}.live.on i{background:var(--up);animation:p 2s infinite}.live.off i{background:var(--down)}
+@keyframes p{50%{opacity:.35}}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:4px 0 6px}h2{font-size:20px;letter-spacing:-.02em;margin:34px 0 4px}h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.sub,.note{color:var(--muted)}.note{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.up{color:var(--up)}.down{color:var(--down)}.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button{font:600 14px Inter,sans-serif;color:var(--muted);background:none;border:0;min-height:44px;cursor:pointer;border-radius:12px}
+:focus-visible{outline:2px solid var(--c-team);outline-offset:2px}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:14px;padding:4px;margin:14px 0 8px}.seg button{flex:1;padding:0 6px}.seg [aria-pressed=true]{background:var(--fg);color:#1a1512}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a href="./">‹ LLM Radar</a><span class="live" id="live"><i></i><span id="liveT">verbindet …</span></span></header>
+<main>
+<h1>Bot-Arena</h1>
+<p class="sub">Fünf Strategien handeln mit je 1.000 $ Spielgeld auf echten Kursen, Gebühren eingerechnet. Start: 22.12.2026.</p>
+
+<style>
+.arena{display:grid;gap:14px}@media(min-width:900px){.arena{grid-template-columns:3fr 2fr;align-items:start}}
+.hero .row1 b{display:block;font-size:44px;line-height:1.05;letter-spacing:-.03em}.hero .row1{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.hero .nm{display:flex;align-items:center;gap:8px;color:var(--muted)}.dot{width:11px;height:11px;border-radius:4px;flex:none;display:inline-block}
+.plot{position:relative;height:250px}.plot svg{width:100%;height:100%;display:block;touch-action:pan-y}
+.tip{position:absolute;top:4px;background:#0f0c0a;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;pointer-events:none;min-width:150px}
+.tip div{display:flex;justify-content:space-between;gap:12px;align-items:center}.tip span{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.bots{display:grid;gap:8px}.bot{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;text-align:left;width:100%;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--fg)}
+.bot[aria-pressed=true]{border-color:var(--fg);background:var(--card2)}.bot small{grid-column:2;color:var(--muted);font-weight:400;font-size:12.5px}.bot em{font-style:normal;text-align:right}.bot em.s{font-size:12.5px}
+</style>
+<div class="seg" id="per"><button data-p="live" aria-pressed="true">Live</button><button data-p="y" aria-pressed="false">12 Monate</button><button data-p="bt" aria-pressed="false">Test 2021–26</button></div>
+<p class="note" id="perNote"></p>
+<div class="arena">
+  <section class="card hero" aria-live="off">
+    <div class="row1"><div><span class="nm"><i class="dot" id="hDot"></i><span id="hName">Trend-Team</span></span><b class="num" id="hVal">–</b></div><span class="num" id="hChg"></span></div>
+    <div class="plot" id="plot"><svg role="img" aria-label="Kontostand der Strategien im Zeitverlauf"></svg><div class="tip" hidden></div></div>
+  </section>
+  <section class="bots" id="bots" aria-label="Rangliste, Strategie antippen"></section>
+</div>
+
+<style>
+.two{display:grid;gap:14px;margin-top:14px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.coins{display:grid;gap:1px}.coin{display:grid;grid-template-columns:52px 1fr 78px 62px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.coin:first-child{border:0}
+.votes{display:flex;gap:2px}.votes i{flex:1;height:10px;border-radius:3px;background:var(--card2)}.votes i.y{background:var(--c-team)}.coin .num{text-align:right;font-size:13px}
+.log{list-style:none;margin:0;padding:0;font-size:13.5px;max-height:340px;overflow:auto}.log li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.log li:first-child{border:0}.log time{color:var(--dim)}
+.tag{font-weight:600}.empty{color:var(--muted);padding:8px 0}
+</style>
+<div class="two">
+  <section class="card"><h3 id="ruleT"></h3><p class="note" id="rule"></p><ul class="log" id="log"></ul></section>
+  <section class="card"><h3>Trend-Radar</h3><p class="note">Neun Zeitfenster von 5 bis 360 Tagen stimmen je Coin ab. Rechts: Anteil im Depot des Trend-Teams.</p><div class="coins" id="coins"></div></section>
+</div>
+
+<style>
+.fast{display:grid;gap:14px}@media(min-width:900px){.fast{grid-template-columns:3fr 2fr}}
+.vs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}.vs small{display:block;color:var(--muted);font-size:12.5px}.vs b{font-size:19px}
+.years{display:grid;gap:6px;margin-top:8px}.years div{display:grid;grid-template-columns:44px 1fr 74px;gap:10px;align-items:center;font-size:13.5px}.years span{height:12px;border-radius:4px;background:var(--card2);overflow:hidden}.years i{display:block;height:100%;background:var(--down);border-radius:4px}
+</style>
+<h2>Der Bot aus dem Video</h2>
+<p class="sub">Nachgebaut: kauft kurze Rücksetzer auf Minutenkursen, 20-facher Hebel, halbes Konto je Trade. Läuft seit gestern 0:00 Uhr (UTC) mit frischen 1.000 $.</p>
+<div class="fast">
+  <section class="card"><div class="vs"><div><small>Mit Gebühren</small><b class="num" id="fNet">–</b></div><div><small>Ohne Gebühren</small><b class="num" id="fGross">–</b></div><div><small>Gebühren</small><b class="num" id="fFee">–</b></div></div>
+    <h3 id="fTitle">Minutenkerzen</h3><div class="plot" id="candles" style="height:210px"><svg role="img" aria-label="Minutenkerzen der letzten Stunde"></svg></div><p class="note" id="fPos"></p></section>
+  <section class="card"><h3>Letzte Trades</h3><ul class="log" id="fLog"></ul></section>
+</div>
+<section class="card" style="margin-top:14px"><h3>Was aus 1.000 $ geworden wäre (Bitcoin, je Jahr neu gestartet)</h3><p class="note">Vor Gebühren gewann er in zwei von sechs Jahren, danach in keinem.</p><div class="years" id="years"></div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:right;color:var(--muted);font-weight:500;font-size:13px}th:first-child,td:first-child{text-align:left}td{border-top:1px solid var(--line);text-align:right}td,th{padding:9px 4px}
+.chk{list-style:none;margin:0;padding:0}.chk li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.chk li:first-child{border:0}.chk small{display:block;color:var(--muted);font-size:13px}
+</style>
+<h2>Prüfstand</h2>
+<div class="two" style="margin-top:8px">
+  <section class="card"><h3>Test Januar 2021 bis Mai 2026</h3><table id="btT"></table><p class="note" style="margin-top:12px">Das Trend-Team schaffte 2021 +144 % und 2024 +97 %, 2022 aber −19 %, 2025 −3 % und bis Mai 2026 −9 %. Die elf Coins sind aus heutiger Sicht ausgewählt. Das schönt den Test, denn gescheiterte Coins fehlen.</p></section>
+  <section class="card"><h3>Hat das Trend-Team bestanden?</h3><ul class="chk" id="chk"></ul></section>
+</div>
+<p class="note" style="margin-top:22px">Alles Spielgeld, keine Anlageberatung. Vergangene Ergebnisse sagen nichts Sicheres über die Zukunft. Kurse: Binance. Testdaten: Coin Metrics und Bitstamp. Kosten je Order: 0,15 %, beim Video-Bot 0,045 %. Steuern sind nicht eingerechnet.</p>
+</main>
+
+<script>
+/* Rechenkern: identisch für Rückrechnung und Live-Betrieb. Alle Entscheidungen nur auf abgeschlossenen Tageskerzen. */
+const COINS = ['BTC','ETH','BNB','XRP','ADA','LTC','LINK','DOGE','BCH','XLM','TRX'];
+const LOOKBACKS = [5,10,20,30,60,90,150,250,360];
+const COST = 0.0015;            // 0,10 % Gebühr + 0,05 % Kursabweichung je Order
+/* Trend-Stimmen: je Zeitfenster kaufen bei neuem Hoch, raus unter nachgezogener Kanalmitte. Ergebnis 0..1 je Tag */
+function trendVotes(c) {
+  const n = c.length, sum = new Array(n).fill(0), cnt = new Array(n).fill(0);
+  for (const L of LOOKBACKS) {
+    let pos = 0, stop = 0;
+    for (let i = L - 1; i < n; i++) {
+      let hi = -Infinity, lo = Infinity;
+      for (let j = i - L + 1; j <= i; j++) { if (c[j] > hi) hi = c[j]; if (c[j] < lo) lo = c[j]; }
+      const mid = (hi + lo) / 2;
+      if (pos && c[i] <= stop) pos = 0;
+      else if (!pos && c[i] >= hi) { pos = 1; stop = mid; }
+      if (pos) stop = Math.max(stop, mid);
+      sum[i] += pos; cnt[i]++;
+    }
+  }
+  return {score: sum.map((s, i) => cnt[i] ? s / cnt[i] : 0), yes: sum};
+}
+function volatility(c, n = 30) {
+  return c.map((_, i) => {
+    if (i < n) return NaN;
+    const r = []; for (let j = i - n + 1; j <= i; j++) r.push(c[j] / c[j-1] - 1);
+    const m = r.reduce((a, b) => a + b) / n;
+    return Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1) * 365);
+  });
+}
+function ema(c, n) { const k = 2 / (n + 1), o = [c[0]]; for (let i = 1; i < c.length; i++) o.push(o[i-1] + (c[i] - o[i-1]) * k); return o; }
+/* px: {BTC:[..], ...} gleich lange Schlusskurs-Reihen, null = Coin gab es noch nicht. Liefert Zielgewichte je Tag. */
+function perCoin(px, fn) {
+  const out = {};
+  for (const s in px) {
+    const f = px[s].findIndex(v => v != null); if (f < 0) continue;
+    const r = fn(px[s].slice(f)); out[s] = new Array(f).fill(0).concat(r);
+  }
+  return out;
+}
+function trendTargets(px, {target = 0.25, spread = 0.5} = {}) {
+  const raw = perCoin(px, c => { const v = trendVotes(c).score, vo = volatility(c); return v.map((x, i) => vo[i] > 0 ? x * Math.min(1, target / vo[i]) : 0); });
+  const syms = Object.keys(raw), n = raw[syms[0]].length, out = [];
+  for (let i = 0; i < n; i++) {
+    const have = syms.filter(s => i >= 30 && px[s][i-30] != null).length || 1, w = {}; let tot = 0;
+    for (const s of syms) { w[s] = raw[s][i] / Math.pow(have, spread); tot += w[s]; }
+    if (tot > 1) for (const s of syms) w[s] /= tot;
+    out.push(w);
+  }
+  return out;
+}
+const emaTargets = px => { const a = ema(px.BTC, 9), b = ema(px.BTC, 20); return px.BTC.map((_, i) => ({BTC: a[i] > b[i] ? 1 : 0})); };
+const holdTargets = px => px.BTC.map(() => ({BTC: 1}));
+function dipTargets(px) {       // RSI(2) unter 10 im Aufwärtstrend kaufen, über dem 5-Tage-Schnitt verkaufen
+  const c = px.BTC; let up = 0, dn = 0, pos = 0;
+  const sma = (i, n) => { if (i < n - 1) return NaN; let s = 0; for (let j = i - n + 1; j <= i; j++) s += c[j]; return s / n; };
+  return c.map((p, i) => {
+    if (i) { const d = p - c[i-1]; up = i === 1 ? Math.max(d, 0) : (up + Math.max(d, 0)) / 2; dn = i === 1 ? Math.max(-d, 0) : (dn + Math.max(-d, 0)) / 2; }
+    const rsi = up + dn ? 100 * up / (up + dn) : 50;
+    if (pos && p > sma(i, 5)) pos = 0; else if (!pos && rsi < 10 && p > sma(i, 200)) pos = 1;
+    return {BTC: pos};
+  });
+}
+const BOTS = [
+  {id:'team',  name:'Trend-Team',   targets: px => trendTargets(px, {spread:.5})},
+  {id:'ruhig', name:'Trend-Team ruhig', targets: px => trendTargets(px, {spread:1})},
+  {id:'ema',   name:'EMA 9/20',     targets: emaTargets},
+  {id:'dip',   name:'Rücksetzer',   targets: dipTargets},
+  {id:'hold',  name:'Bitcoin halten', targets: holdTargets},
+];
+/* Depot-Simulation: Order zum Schlusskurs mit Kosten; umgeschichtet wird erst ab 20 % Abweichung vom Ziel. */
+function simulate(px, targets, from, startCash = 1000, cost = COST) {
+  let cash = startCash; const u = {}, eq = [], trades = [], states = [], n = targets.length;
+  const val = i => cash + Object.keys(u).reduce((a, s) => a + u[s] * px[s][i], 0);
+  for (let i = from; i < n; i++) {
+    const V = val(i), sells = [], buys = [];
+    for (const s in targets[i]) {
+      const p = px[s][i]; if (p == null) continue;
+      const cur = (u[s] || 0) * p / V, t = targets[i][s];
+      if (t < 1e-6 ? cur > 1e-6 : (cur < 1e-6 ? t > .002 : Math.abs(t - cur) > .2 * t)) (t < cur ? sells : buys).push([s, (t - cur) * V, p, t]);
+    }
+    for (const [s, d, p, t] of sells) {
+      const q = t < 1e-6 ? u[s] : -d / p; u[s] -= q; if (t < 1e-6) delete u[s];
+      cash += q * p * (1 - cost); trades.push({i, s, side:'sell', q, p, fee:q*p*cost, all:t < 1e-6});
+    }
+    const need = buys.reduce((a, b) => a + b[1] * (1 + cost), 0), k = need > cash ? Math.max(0, cash) / need : 1;
+    for (const [s, d, p] of buys) { const usd = d * k; if (usd < .5) continue; u[s] = (u[s] || 0) + usd / p; cash -= usd * (1 + cost); trades.push({i, s, side:'buy', q:usd/p, p, fee:usd*cost}); }
+    eq.push(val(i)); states.push({cash, units:{...u}});
+  }
+  return {eq, trades, states, units:u, cash};
+}
+function stats(eq) {
+  let peak = -Infinity, dd = 0; const r = [];
+  eq.forEach((v, i) => { peak = Math.max(peak, v); dd = Math.min(dd, v / peak - 1); if (i) r.push(v / eq[i-1] - 1); });
+  const m = r.reduce((a, b) => a + b, 0) / r.length, sd = Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / r.length);
+  return {total: eq.at(-1) / eq[0] - 1, cagr: Math.pow(eq.at(-1) / eq[0], 365 / r.length) - 1, dd, sharpe: sd ? m / sd * Math.sqrt(365) : 0};
+}
+/* Schnell-Bot nach dem Video: Minutenkerzen {t,o,h,l,c} je Coin, eine Position gleichzeitig. */
+const FAST = {dip:.005, stop:.0024, take:.006, lev:20, size:.5, fee:.00045, maxMin:1440};
+function fastBot(bars, startCash = 1000, F = FAST) {
+  const ev = [];
+  for (const s in bars) {
+    const b = bars[s], e = ema(b.map(x => x.c), 20);
+    for (let i = 30; i < b.length - 1; i++) if (b[i].c / e[i] - 1 <= -F.dip && b[i].c > b[i].o) ev.push({s, i, t: b[i+1].t, dip: b[i].c / e[i] - 1});
+  }
+  ev.sort((a, b) => a.t - b.t);
+  let net = startCash, gross = startCash, busy = -1, fees = 0, open = null; const trades = [];
+  for (const x of ev) {
+    if (x.t <= busy || net < 1) continue;
+    const b = bars[x.s], en = b[x.i+1].o, st = en * (1 - F.stop), tg = en * (1 + F.take); let out = 0, j = x.i + 1;
+    for (; j < b.length && j <= x.i + F.maxMin; j++) {
+      if (j > x.i + 1 && b[j].o <= st) { out = b[j].o; break; }
+      if (b[j].l <= st) { out = st; break; }
+      if (b[j].h >= tg) { out = tg; break; }
+    }
+    if (!out && j >= b.length) { open = {s:x.s, t:x.t, entry:en, stop:st, take:tg, notional:net*F.size*F.lev, grossNotional:gross*F.size*F.lev}; break; }
+    if (!out) { j--; out = b[j].c; }
+    const r = Math.max(out / en - 1, -1 / F.lev), no = net * F.size * F.lev, fee = no * F.fee * (2 + r), pnl = no * r - fee;
+    net = Math.max(0, net + pnl); gross += gross * F.size * F.lev * r; fees += fee; busy = b[j].t;
+    trades.push({s:x.s, t:x.t, t2:b[j].t, en, out, r, pnl, fee, dip:x.dip, net, gross});
+  }
+  return {trades, net, gross, fees, open};
+}
+
+</script>
+<script>
+const BT = {"t":[18628,18635,18642,18649,18656,18663,18670,18677,18684,18691,18698,18705,18712,18719,18726,18733,18740,18747,18754,18761,18768,18775,18782,18789,18796,18803,18810,18817,18824,18831,18838,18845,18852,18859,18866,18873,18880,18887,18894,18901,18908,18915,18922,18929,18936,18943,18950,18957,18964,18971,18978,18985,18992,18999,19006,19013,19020,19027,19034,19041,19048,19055,19062,19069,19076,19083,19090,19097,19104,19111,19118,19125,19132,19139,19146,19153,19160,19167,19174,19181,19188,19195,19202,19209,19216,19223,19230,19237,19244,19251,19258,19265,19272,19279,19286,19293,19300,19307,19314,19321,19328,19335,19342,19349,19356,19363,19370,19377,19384,19391,19398,19405,19412,19419,19426,19433,19440,19447,19454,19461,19468,19475,19482,19489,19496,19503,19510,19517,19524,19531,19538,19545,19552,19559,19566,19573,19580,19587,19594,19601,19608,19615,19622,19629,19636,19643,19650,19657,19664,19671,19678,19685,19692,19699,19706,19713,19720,19727,19734,19741,19748,19755,19762,19769,19776,19783,19790,19797,19804,19811,19818,19825,19832,19839,19846,19853,19860,19867,19874,19881,19888,19895,19902,19909,19916,19923,19930,19937,19944,19951,19958,19965,19972,19979,19986,19993,20000,20007,20014,20021,20028,20035,20042,20049,20056,20063,20070,20077,20084,20091,20098,20105,20112,20119,20126,20133,20140,20147,20154,20161,20168,20175,20182,20189,20196,20203,20210,20217,20224,20231,20238,20245,20252,20259,20266,20273,20280,20287,20294,20301,20308,20315,20322,20329,20336,20343,20350,20357,20364,20371,20378,20385,20392,20399,20406,20413,20420,20427,20434,20441,20448,20455,20462,20469,20476,20483,20490,20497,20504,20511,20518,20525,20532,20539,20546,20553,20560,20567,20574,20581,20588,20595,20596],"eq":{"team":[999,1274,1238,1230,1298,1430,1701,1852,1646,1664,1703,1737,1707,1880,2000,2648,2354,2487,2706,2696,2343,2326,2323,2313,2302,2294,2284,2277,2276,2283,2395,2444,2756,2834,2813,2917,2685,2691,2620,2630,2648,2688,2673,2665,2689,2735,2566,2517,2508,2470,2461,2480,2437,2423,2433,2401,2401,2391,2396,2367,2363,2321,2313,2326,2388,2481,2358,2338,2330,2320,2313,2294,2276,2272,2253,2247,2238,2246,2225,2227,2203,2229,2237,2218,2257,2147,2133,2134,2128,2069,2097,2077,2067,2040,2019,2102,2260,2034,2034,2044,2052,2040,1997,1996,1982,1994,2196,2310,2334,2385,2231,2305,2217,2178,2101,2164,2110,2180,2166,2244,2089,2108,2122,2044,2050,2063,2118,2030,1995,2100,2178,2130,2161,2185,2181,2084,2092,1961,1964,1933,1944,1963,1948,2009,1994,1950,1991,2174,2274,2511,2420,2386,2395,2689,2543,2619,2603,2521,2501,2506,2455,2489,2589,2813,2814,3284,3630,3658,3344,3488,3381,3275,3198,3239,3218,3192,3213,3242,3213,3292,3204,3183,3158,3090,3159,3282,3253,3138,3104,3104,3242,3168,3127,3182,3172,3293,3079,3088,3153,3056,3098,3210,3972,4655,4902,5790,5593,5250,5150,5459,5195,5642,5320,5255,4924,5010,4936,4806,4769,4714,4685,4638,4623,4584,4562,4657,4644,4808,4861,4827,4708,4707,4685,4672,4687,4658,5117,5586,5686,5444,5701,5895,6086,5660,5651,5907,5790,5496,5921,5374,5337,5346,5327,5219,5148,5149,5157,5081,5052,5057,5005,5044,5100,5101,4919,4845,4825,4821,4790,4722,4682,4698,4689,4642,4594,4584,4677,4551,4540,4655,4601,4512,4519],"ruhig":[1000,1078,1067,1066,1082,1114,1177,1211,1170,1173,1182,1189,1183,1219,1241,1353,1306,1330,1364,1363,1307,1305,1305,1304,1303,1301,1300,1299,1299,1300,1319,1327,1377,1389,1387,1403,1368,1369,1358,1360,1362,1368,1367,1367,1371,1378,1352,1344,1343,1336,1335,1338,1331,1329,1331,1325,1325,1324,1325,1320,1319,1312,1311,1313,1323,1339,1319,1316,1315,1313,1312,1309,1306,1306,1302,1301,1300,1302,1298,1298,1294,1299,1300,1297,1304,1285,1282,1282,1281,1271,1276,1272,1270,1265,1261,1277,1306,1266,1266,1268,1269,1267,1259,1259,1256,1258,1296,1317,1320,1329,1303,1316,1301,1294,1280,1291,1281,1294,1292,1306,1278,1282,1285,1271,1272,1274,1285,1268,1262,1282,1296,1287,1293,1298,1297,1280,1281,1257,1257,1252,1254,1258,1255,1267,1262,1254,1262,1297,1320,1374,1355,1351,1352,1401,1374,1387,1384,1372,1369,1370,1362,1367,1384,1424,1423,1522,1585,1591,1549,1569,1555,1540,1530,1536,1533,1529,1533,1537,1533,1544,1532,1529,1525,1515,1526,1543,1540,1524,1519,1519,1539,1528,1522,1530,1529,1546,1515,1516,1525,1511,1518,1534,1644,1725,1753,1852,1831,1798,1788,1820,1794,1840,1808,1801,1767,1776,1768,1754,1750,1744,1741,1736,1734,1730,1727,1738,1737,1755,1761,1758,1745,1744,1742,1740,1742,1739,1790,1847,1856,1831,1858,1875,1894,1852,1851,1876,1865,1837,1878,1827,1823,1824,1822,1811,1804,1804,1805,1797,1794,1794,1789,1793,1799,1800,1780,1772,1770,1769,1766,1758,1754,1756,1755,1750,1744,1743,1754,1739,1738,1751,1744,1735,1736],"ema":[999,1381,1248,1120,1095,1179,1459,1723,1425,1500,1763,1787,1695,1816,1788,1891,1736,1736,1635,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1672,1697,1895,1954,1944,1981,1773,1773,1729,1729,1931,2206,2172,2229,2184,2296,2034,2034,2034,2034,2034,2034,2034,2034,2034,2034,2034,2034,2030,1915,1834,1614,1582,1579,1675,1750,1598,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1605,1683,1650,1727,1472,1472,1472,1472,1326,1326,1326,1282,1273,1273,1304,1339,1003,1003,1003,1003,1003,973,978,978,978,1149,1307,1330,1351,1247,1265,1193,1149,1149,1273,1274,1320,1295,1414,1263,1286,1295,1212,1212,1212,1212,1212,1212,1312,1302,1297,1296,1278,1271,1271,1271,1271,1271,1271,1271,1271,1260,1233,1281,1231,1361,1554,1592,1710,1679,1730,1774,2025,1922,2017,1928,2025,1961,1945,1945,1947,2126,2352,2288,2815,3078,3134,2877,3151,3059,3027,2883,2883,2883,2883,2959,3024,2977,3059,2908,2908,2908,2908,2908,2976,3030,2740,2702,2702,2698,2496,2496,2496,2664,2772,2617,2550,2756,2682,2799,3084,3669,3989,3928,4024,4086,3938,3811,3811,3438,3556,3581,3498,3335,3335,3335,3335,3335,3335,3335,3228,3228,3228,3239,3632,3717,3949,3969,4116,3989,3889,3895,3845,3843,3876,4219,4235,4221,4063,4031,4058,3894,3894,3894,3908,3894,3664,3770,3483,3548,3548,3548,3548,3548,3548,3548,3548,3548,3548,3548,3548,3540,3735,3493,3493,3493,3493,3493,3493,3493,3509,3487,3396,3396,3440,3635,3652,3688,3781,3727,3613,3613],"dip":[1000,1000,1095,1171,1254,1254,1254,1254,1187,1270,1270,1270,1290,1290,1290,1290,1171,1235,1235,1246,932,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,969,935,960,958,890,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,931,933,938,936,946,855,937,937,937,937,937,963,998,1029,995,1007,1007,1007,1062,1110,1110,1110,1124,1125,1125,1130,1130,1130,1024,1037,1037,1037,1037,1037,1037,1037,1037,1037,1037,1037,1037,1101,1101,1101,1101,1142,1142,1142,1142,1140,1148,1211,1211,1211,1211,1209,1227,1227,1227,1272,1272,1328,1328,1319,1319,1433,1433,1433,1433,1433,1433,1403,1386,1330,1330,1330,1330,1330,1263,1267,1267,1267,1267,1267,1267,1267,1267,1267,1267,1267,1267,1267,1292,1292,1292,1329,1329,1329,1332,1341,1341,1341,1341,1341,1370,1419,1419,1419,1305,1329,1329,1329,1329,1329,1329,1329,1329,1329,1329,1329,1329,1308,1362,1376,1374,1400,1400,1400,1400,1400,1368,1387,1387,1391,1391,1391,1391,1391,1351,1380,1378,1379,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405,1405],"hold":[999,1381,1248,1120,1163,1301,1610,1901,1573,1655,1945,1972,1871,2004,1973,2086,1738,1962,1949,1694,1268,1212,1253,1268,1217,1073,1148,1149,1066,1144,1434,1455,1625,1676,1667,1699,1523,1606,1455,1636,1832,2094,2061,2116,2073,2179,1974,1827,1825,1601,1569,1727,1569,1411,1464,1239,1282,1412,1440,1358,1332,1330,1315,1419,1505,1573,1436,1378,1349,1311,1223,993,991,971,1008,987,694,720,653,733,708,770,808,792,829,708,688,678,726,672,655,660,663,651,651,700,718,578,567,561,581,582,565,570,564,576,677,770,784,796,735,835,787,759,687,933,934,967,949,1036,926,996,1003,910,913,907,925,899,894,1043,1035,1031,1030,1016,996,987,998,885,885,876,880,904,903,914,949,912,1008,1151,1179,1267,1244,1282,1314,1501,1424,1494,1429,1500,1453,1414,1420,1466,1602,1771,1723,2121,2319,2361,2167,2374,2304,2280,2167,2165,2137,2065,2277,2328,2291,2354,2241,2177,2048,1923,1966,2265,2307,2086,2067,2000,2176,2007,1832,2056,2147,2234,2108,2121,2324,2261,2360,2600,3093,3362,3311,3392,3445,3320,3198,3333,3216,3536,3561,3478,3278,3312,3265,2864,2946,2852,2855,2865,2848,2832,2869,3217,3292,3498,3515,3645,3533,3545,3604,3509,3637,3669,3993,4008,3995,3846,3962,3988,3970,3680,3758,3943,3929,3725,4154,3837,3616,3771,3720,3507,3209,2889,3087,3034,3066,2992,2965,3055,3074,3244,3039,2857,2395,2337,2309,2237,2313,2409,2394,2254,2273,2478,2619,2631,2657,2724,2685,2562,2603]},"st":{"team":[0.323,-0.359,1.134],"ruhig":[0.108,-0.116,1.196],"ema":[0.269,-0.598,0.795],"dip":[0.065,-0.338,0.398],"hold":[0.194,-0.767,0.596]}};
+const FASTY = [[2021,1],[2022,1],[2023,86],[2024,8],[2025,11],[2026,3]];
+</script>
+<script>
+{
+const $ = q => document.querySelector(q), DAY = 864e5, MIN = 6e4;
+const START = Date.UTC(2026,11,22), HIST = Date.UTC(2024,5,1), FCOINS = ['BTC','ETH','SOL','DOGE','XRP'];
+const nf = (v, d = 0) => v.toLocaleString('de-DE', {minimumFractionDigits:d, maximumFractionDigits:d});
+const usd = (v, d = 2) => (v < 0 ? '−' : '') + nf(Math.abs(v), d) + ' $';
+const pct = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v * 100), d) + ' %';
+const price = v => nf(v, v >= 1000 ? 0 : v >= 10 ? 2 : v >= 1 ? 3 : 5), cls = v => v > 1e-9 ? 'up' : v < -1e-9 ? 'down' : '';
+const col = id => getComputedStyle(document.documentElement).getPropertyValue('--c-' + id).trim();
+const when = t => new Date(t).toLocaleString('de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}), day = t => new Date(t).toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'2-digit'});
+const INFO = {
+  team:['11 Coins, folgt Trends','Kauft Coins, die in mehreren Zeitfenstern neue Hochs machen, und steigt aus, wenn der Kurs unter eine nachgezogene Grenze fällt. Schwankt ein Coin stark, wird weniger gekauft. Ohne Trend bleibt das Geld in Cash. Kein Hebel.'],
+  ruhig:['gleiche Regeln, weniger Einsatz','Dieselben Signale wie das Trend-Team, aber mit etwa einem Drittel des Einsatzes. Weniger Gewinn, deutlich kleinere Rückschläge.'],
+  ema:['Bitcoin, deine EMA-Regel','Hält Bitcoin, solange der 9-Tage-EMA über dem 20-Tage-EMA liegt, sonst Cash.'],
+  dip:['Bitcoin, kauft Schwäche','Kauft Bitcoin nach einem scharfen Rücksetzer im langfristigen Aufwärtstrend und verkauft nach der Erholung.'],
+  hold:['einfach kaufen, zum Vergleich','Kauft einmal Bitcoin und macht dann nichts. Wer das nicht schlägt, braucht keinen Bot.']};
+let per = 'live', sel = 'team', D = null, S = {}, INTRA = null, LAST = {}, BARS = {}, F = null, wsOK = false, lastMsg = 0;
+
+/* ---- Daten ---- */
+const HOSTS = ['https://data-api.binance.vision','https://api.binance.com'];
+async function api(path) { let err; for (const h of HOSTS) { try { const r = await fetch(h + path); if (!r.ok) throw Error('HTTP ' + r.status); return await r.json(); } catch (e) { err = e; } } throw err; }
+async function klines(s, iv, from) {
+  const out = []; for (let k = 0; k < 20; k++) {
+    const a = await api(`/api/v3/klines?symbol=${s}USDT&interval=${iv}&startTime=${from}&limit=1000`);
+    for (const x of a) out.push({t:x[0], o:+x[1], h:+x[2], l:+x[3], c:+x[4], T:x[6]});
+    if (a.length < 1000) break; from = a.at(-1)[0] + 1;
+  } return out;
+}
+async function loadDaily() {
+  const now = Date.now(), rows = await Promise.all(COINS.map(s => klines(s, '1d', HIST)));
+  const t = rows[0].filter(b => b.T < now).map(b => b.t), px = {};
+  COINS.forEach((s, k) => { const m = new Map(rows[k].map(b => [b.t, b.c])); let p = null; px[s] = t.map(x => p = m.get(x) ?? p); LAST[s] ??= rows[k].at(-1).c; });
+  const i0 = t.findIndex(x => x + DAY >= START), iy = Math.max(0, t.length - 366);
+  D = {t, px, i0, iy, votes:Object.fromEntries(COINS.map(s => [s, trendVotes(px[s]).yes.at(-1)]))};
+  for (const b of BOTS) { const T = b.targets(px); S[b.id] = {live:simulate(px, T, i0), y:simulate(px, T, iy)}; }
+}
+async function loadIntra() {
+  const age = (Date.now() - START) / DAY, iv = age < 40 ? '1h' : age < 160 ? '4h' : '1d';
+  const rows = await Promise.all(COINS.map(s => klines(s, iv, START)));
+  INTRA = {T:rows[0].map(b => b.T + 1), px:Object.fromEntries(COINS.map((s, k) => { const m = new Map(rows[k].map(b => [b.T + 1, b.c])); let p = rows[k][0]?.o; return [s, rows[0].map(b => p = m.get(b.T + 1) ?? p)]; }))};
+}
+async function loadFast() {
+  const d = new Date(), from = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - DAY, now = Date.now();
+  await Promise.all(FCOINS.map(async s => { BARS[s] = (await klines(s, '1m', from)).filter(b => b.T < now); }));
+  F = fastBot(BARS);
+}
+/* ---- Kurven ---- */
+const worth = (st, p) => st.cash + Object.keys(st.units).reduce((a, s) => a + st.units[s] * p[s], 0);
+function series() {
+  if (per === 'bt') return {t:BT.t.map(x => x * DAY), eq:BT.eq};
+  if (!D) return null;
+  const eq = {};
+  if (per === 'y') { for (const b of BOTS) eq[b.id] = [...S[b.id].y.eq, worth(S[b.id].y, LAST)]; return {t:[...D.t.slice(D.iy).map(x => x + DAY), Date.now()], eq}; }
+  if (!INTRA) return null;
+  const now = Date.now(), idx = INTRA.T.map((T, i) => i).filter(i => INTRA.T[i] <= now), t = [START, ...idx.map(i => INTRA.T[i]), now];
+  for (const b of BOTS) { const L = S[b.id].live;
+    eq[b.id] = [1000, ...idx.map(i => { const T = INTRA.T[i]; let k = 0; while (k + 1 < L.states.length && D.t[D.i0 + k + 1] + DAY < T) k++; return worth(L.states[k], Object.fromEntries(COINS.map(s => [s, INTRA.px[s][i]]))); }), worth(L, LAST)]; }
+  return {t, eq};
+}
+const E = (n, a) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+function ticks(lo, hi, n = 4) { const r = (hi - lo) / n, m = 10 ** Math.floor(Math.log10(r)), s = [1,2,2.5,5,10].map(x => x * m).find(x => x >= r), o = []; for (let v = Math.ceil(lo / s) * s; v <= hi; v += s) o.push(v); return o; }
+let G = null;
+function draw() {
+  const q = series(), svg = $('#plot svg'); svg.replaceChildren(); $('#plot .tip').hidden = true;
+  if (!q) { G = null; return; }
+  const W = svg.clientWidth, H = svg.clientHeight, all = Object.values(q.eq).flat(); let lo = Math.min(...all), hi = Math.max(...all); const pad = Math.max((hi - lo) * .08, 2); lo -= pad; hi += pad;
+  const R = 52, x = i => (q.t[i] - q.t[0]) / (q.t.at(-1) - q.t[0] || 1) * (W - R), y = v => 8 + (hi - v) / (hi - lo) * (H - 34);
+  for (const v of ticks(lo, hi)) { svg.append(E('line', {x1:0, x2:W - R, y1:y(v), y2:y(v), stroke:'#3a3129'})); const l = E('text', {x:W - R + 6, y:y(v) + 4, fill:'#b3a89c', 'font-size':12}); l.textContent = nf(v); svg.append(l); }
+  const f = per === 'live' && q.t.at(-1) - q.t[0] < 3 * DAY ? when : day, n = q.t.length - 1;
+  [[0,'start'],[n,'end']].forEach(([i, a]) => { const l = E('text', {x:x(i), y:H - 4, fill:'#b3a89c', 'font-size':12, 'text-anchor':a}); l.textContent = i ? (per === 'bt' ? day(q.t[i]) : 'jetzt') : f(q.t[i]); svg.append(l); });
+  for (const b of [...BOTS].sort((a, c) => (a.id === sel) - (c.id === sel))) svg.append(E('path', {d:q.eq[b.id].map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(''), fill:'none', stroke:col(b.id), 'stroke-width':b.id === sel ? 3 : 1.6, opacity:b.id === sel ? 1 : .6, 'stroke-linejoin':'round'}));
+  svg.append(E('circle', {cx:x(n), cy:y(q.eq[sel][n]), r:5, fill:col(sel), stroke:'#1d1814', 'stroke-width':2}));
+  const cr = E('line', {y1:4, y2:H - 26, stroke:'#f4efe9', opacity:0}); svg.append(cr); G = {q, x, cr, W, R, f:per === 'live' ? when : day};
+}
+function hover(ev) {
+  if (!G) return; const r = $('#plot').getBoundingClientRect(), mx = ev.clientX - r.left, t = G.q.t; let i = 0, best = 1e9;
+  for (let k = 0; k < t.length; k++) { const d = Math.abs(G.x(k) - mx); if (d < best) { best = d; i = k; } }
+  G.cr.setAttribute('x1', G.x(i)); G.cr.setAttribute('x2', G.x(i)); G.cr.setAttribute('opacity', .5);
+  const tip = $('#plot .tip'); tip.hidden = false; tip.innerHTML = `<b>${G.f(t[i])}</b>` + [...BOTS].sort((a, b) => G.q.eq[b.id][i] - G.q.eq[a.id][i]).map(b => `<div><span><i class="dot" style="background:var(--c-${b.id})"></i>${b.name}</span><b class="num">${nf(G.q.eq[b.id][i])}</b></div>`).join('');
+  const w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(r.width - w, G.x(i) > r.width / 2 ? G.x(i) - w - 10 : G.x(i) + 10)) + 'px';
+}
+$('#plot').addEventListener('pointermove', hover); $('#plot').addEventListener('pointerdown', hover);
+$('#plot').addEventListener('pointerleave', () => { $('#plot .tip').hidden = true; G?.cr.setAttribute('opacity', 0); });
+
+/* ---- Anzeige ---- */
+const NOTE = {live:'Entschieden wird einmal täglich nach dem Tagesschluss um 1:00 Uhr (Winterzeit). Die Seite muss dafür nicht offen sein: Die Regeln stehen fest, deshalb rechnet sie beim Öffnen jeden Trade nach.', y:'Rückrechnung mit denselben Regeln auf die letzten 365 Tage. Kein Live-Ergebnis.', bt:'Historischer Test mit Gebühren. Kein Live-Ergebnis.'};
+function vals() { const q = series(); return q && Object.fromEntries(BOTS.map(b => [b.id, q.eq[b.id].at(-1)])); }
+function head() {
+  const v = vals(); $('#hName').textContent = BOTS.find(b => b.id === sel).name; $('#hDot').style.background = `var(--c-${sel})`;
+  if (v) { $('#hVal').textContent = usd(v[sel], per === 'bt' ? 0 : 2); $('#hChg').textContent = pct(v[sel] / 1000 - 1, 2); $('#hChg').className = 'num ' + cls(v[sel] - 1000); } else { $('#hVal').textContent = '–'; $('#hChg').textContent = ''; }
+  const order = v ? [...BOTS].sort((a, b) => v[b.id] - v[a.id]) : BOTS;
+  const box = $('#bots'), foc = document.activeElement?.dataset?.b;
+  box.innerHTML = order.map(b => `<button class="bot" data-b="${b.id}" aria-pressed="${b.id === sel}"><i class="dot" style="background:var(--c-${b.id})"></i><span>${b.name}</span><em class="num">${v ? usd(v[b.id], per === 'bt' ? 0 : 2) : '–'}</em><small>${INFO[b.id][0]}</small><em class="num s ${v ? cls(v[b.id] - 1000) : ''}">${v ? pct(v[b.id] / 1000 - 1, 2) : ''}</em></button>`).join('');
+  if (foc) box.querySelector(`[data-b="${foc}"]`)?.focus({preventScroll:true});
+}
+function body() {
+  $('#perNote').textContent = NOTE[per]; $('#ruleT').textContent = 'So handelt: ' + BOTS.find(b => b.id === sel).name; $('#rule').textContent = INFO[sel][1];
+  if (!D) return;
+  const L = S[sel][per === 'live' ? 'live' : 'y'], base = per === 'live' ? D : D, tr = L.trades.slice(-60).reverse();
+  $('#log').innerHTML = (per === 'bt' ? '<li class="empty">Orders gibt es hier nur für „Live“ und „12 Monate“.</li>' : tr.map(x => `<li><time>${day(base.t[x.i] + DAY)}</time><span><span class="tag ${x.side === 'buy' ? 'up' : 'down'}">${x.side === 'buy' ? 'Kauf' : x.all ? 'Verkauf' : 'Teilverkauf'}</span> ${x.s} zu ${price(x.p)} $</span><span class="num">${usd(x.q * x.p, 0)}</span></li>`).join('')) || '<li class="empty">Noch keine Order. Die Strategie wartet in Cash auf ein Signal.</li>';
+  coins(); checks();
+}
+function coins() {
+  if (!D) return; const L = S.team.live, V = worth(L, LAST);
+  $('#coins').innerHTML = COINS.map(s => [s, (L.units[s] || 0) * LAST[s] / V]).sort((a, b) => b[1] - a[1] || D.votes[b[0]] - D.votes[a[0]]).map(([s, w]) => `<div class="coin"><b>${s}</b><span class="votes" role="img" aria-label="${D.votes[s]} von 9 Stimmen">${LOOKBACKS.map((_, i) => `<i class="${i < D.votes[s] ? 'y' : ''}"></i>`).join('')}</span><span class="num">${price(LAST[s])}</span><span class="num">${nf(w * 100, 1)} %</span></div>`).join('') + `<div class="coin"><b>Cash</b><span></span><span></span><span class="num">${nf(L.cash / V * 100, 1)} %</span></div>`;
+}
+function checks() {
+  const per0 = per; per = 'live'; const q = series(); per = per0; if (!q) return;
+  const T = q.eq.team, H = q.eq.hold, days = Math.floor((Date.now() - START) / DAY), dd = stats(T).dd, r = T.at(-1) / 1000 - 1, h = H.at(-1) / 1000 - 1, ripe = days >= 180;
+  const li = (ok, t, s) => `<li><span aria-label="${ok === null ? 'offen' : ok ? 'erfüllt' : 'nicht erfüllt'}">${ok === null ? '⏳' : ok ? '✅' : '❌'}</span><span>${t}<small>${s}</small></span></li>`;
+  $('#chk').innerHTML = li(ripe || null, 'Mindestens 180 Tage live', `bisher ${days} ${days === 1 ? 'Tag' : 'Tage'}`) + li(ripe ? r > 0 : null, 'Gewinn nach Gebühren', `aktuell ${pct(r, 2)}`) + li(ripe ? r > h : null, 'Besser als Bitcoin halten', `Trend-Team ${pct(r, 2)}, Bitcoin ${pct(h, 2)}`) + li(dd > -.36 ? (ripe || null) : false, 'Kein schlimmerer Rückschlag als im Test', `größter bisher ${pct(dd)}, im Test ${pct(BT.st.team[1])}`);
+}
+function fast() {
+  if (!F) return;
+  $('#fNet').textContent = usd(F.net, 0); $('#fNet').className = 'num ' + cls(F.net - 1000); $('#fGross').textContent = usd(F.gross, 0); $('#fGross').className = 'num ' + cls(F.gross - 1000); $('#fFee').textContent = usd(F.fees, 0);
+  $('#fLog').innerHTML = F.trades.slice(-40).reverse().map(x => `<li><time>${when(x.t2)}</time><span><b>${x.s}</b> <span class="${cls(x.r)}">${pct(x.r, 2)}</span></span><span class="num ${cls(x.pnl)}">${usd(x.pnl)}</span></li>`).join('') || '<li class="empty">Noch kein Trade seit gestern.</li>';
+  const s = F.open?.s || F.trades.at(-1)?.s || 'BTC', b = BARS[s].slice(-60), svg = $('#candles svg'); svg.replaceChildren(); $('#fTitle').textContent = s + ', letzte 60 Minuten';
+  $('#fPos').textContent = F.open ? `Offen: ${s} seit ${when(F.open.t)}, Einstieg ${price(F.open.entry)}, Stop ${price(F.open.stop)}, Ziel ${price(F.open.take)}.` : 'Gerade keine Position. Der Bot wartet auf den nächsten Rücksetzer.';
+  if (!b.length) return; const W = svg.clientWidth, H = svg.clientHeight, R = 62, hi = Math.max(...b.map(x => x.h)), lo = Math.min(...b.map(x => x.l)), y = v => 8 + (hi - v) / (hi - lo || 1) * (H - 20), w = (W - R) / 60;
+  for (const v of ticks(lo, hi, 3)) { svg.append(E('line', {x1:0, x2:W - R, y1:y(v), y2:y(v), stroke:'#3a3129'})); const l = E('text', {x:W - R + 6, y:y(v) + 4, fill:'#b3a89c', 'font-size':12}); l.textContent = price(v); svg.append(l); }
+  b.forEach((k, i) => { const c = k.c >= k.o ? '#3ecf8e' : '#ff6b78', X = i * w + w / 2; svg.append(E('line', {x1:X, x2:X, y1:y(k.h), y2:y(k.l), stroke:c})); svg.append(E('rect', {x:X - w * .32, width:w * .64, y:y(Math.max(k.o, k.c)), height:Math.max(1, Math.abs(y(k.o) - y(k.c))), fill:c})); });
+  if (F.open) for (const [v, c] of [[F.open.entry,'#f4efe9'],[F.open.stop,'#ff6b78'],[F.open.take,'#3ecf8e']]) if (v <= hi && v >= lo) svg.append(E('line', {x1:0, x2:W - R, y1:y(v), y2:y(v), stroke:c, 'stroke-dasharray':'5 4'}));
+}
+const render = () => { draw(); head(); body(); };
+$('#years').innerHTML = FASTY.map(([y, v]) => `<div><b>${y}</b><span><i style="width:${Math.max(v / 10, .6)}%"></i></span><span class="num" style="background:none;height:auto;text-align:right">${v} $</span></div>`).join('');
+$('#btT').innerHTML = '<tr><th>Strategie</th><th>pro Jahr</th><th>Rückschlag</th><th>aus 1.000 $</th></tr>' + BOTS.map(b => `<tr><td>${b.name}</td><td class="num">${pct(BT.st[b.id][0], 0)}</td><td class="num">${pct(BT.st[b.id][1], 0)}</td><td class="num">${nf(BT.eq[b.id].at(-1))} $</td></tr>`).join('');
+$('#per').addEventListener('click', e => { const p = e.target.dataset.p; if (!p) return; per = p; document.querySelectorAll('#per button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); render(); });
+$('#bots').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; sel = b.dataset.b; render(); });
+const ro = new ResizeObserver(() => { draw(); fast(); }); ro.observe($('#plot'));
+
+/* ---- Live ---- */
+const status = (c, t) => { $('#live').className = 'live ' + c; $('#liveT').textContent = t; };
+function stream() {
+  const names = [...COINS.map(s => s.toLowerCase() + 'usdt@miniTicker'), ...FCOINS.map(s => s.toLowerCase() + 'usdt@kline_1m')];
+  const ws = new WebSocket('wss://data-stream.binance.vision/stream?streams=' + names.join('/'));
+  ws.onmessage = m => { const {data:d} = JSON.parse(m.data); lastMsg = Date.now(); if (!wsOK) { wsOK = true; status('on', 'live'); }
+    if (d.e === '24hrMiniTicker') LAST[d.s.slice(0, -4)] = +d.c;
+    if (d.e === 'kline' && d.k.x) { const s = d.s.slice(0, -4), a = BARS[s]; if (a && a.at(-1)?.t < d.k.t) { a.push({t:d.k.t, o:+d.k.o, h:+d.k.h, l:+d.k.l, c:+d.k.c, T:d.k.T}); F = fastBot(BARS); fast(); } } };
+  ws.onclose = () => { wsOK = false; setTimeout(stream, 5000); };
+}
+async function poll() { if (wsOK && Date.now() - lastMsg < 15000) return; try { const a = await api('/api/v3/ticker/price?symbols=' + encodeURIComponent(JSON.stringify(COINS.map(s => s + 'USDT')))); for (const x of a) LAST[x.symbol.slice(0, -4)] = +x.price; status('on', 'live, alle 10 s'); } catch (e) { status('off', 'keine Verbindung'); } }
+let loadedDay = 0;
+async function boot() {
+  render();
+  try { await Promise.all([loadDaily(), loadIntra()]); loadedDay = Math.floor(Date.now() / DAY); render(); } catch (e) { status('off', 'Kurse nicht erreichbar'); $('#perNote').textContent = 'Live-Kurse lassen sich gerade nicht laden. Der Test 2021–26 funktioniert trotzdem.'; console.error(e); setTimeout(boot, 30000); return; }
+  loadFast().then(fast).catch(e => { $('#fPos').textContent = 'Minutenkurse gerade nicht erreichbar.'; console.error(e); });
+  stream(); setInterval(poll, 10000);
+  setInterval(() => { if (document.hidden) return; head(); coins(); if ($('#plot .tip').hidden) draw(); }, 2000);
+  setInterval(async () => { try { if (Math.floor(Date.now() / DAY) !== loadedDay) { await loadDaily(); loadedDay = Math.floor(Date.now() / DAY); } await loadIntra(); body(); } catch (e) { /* nächster Versuch in 5 Minuten */ } }, 3e5);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadFast().then(fast).catch(() => {}); });
+}
+boot();
+}
+</script>
+</body>
+</html>
