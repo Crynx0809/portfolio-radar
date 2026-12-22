@@ -229,7 +229,7 @@ function fastBot(bars, startCash = 1000, F = FAST) {
     const b = bars[s], e = ema(b.map(x => x.c), 20);
     for (let i = 30; i < b.length - 1; i++) if (b[i].c / e[i] - 1 <= -F.dip && b[i].c > b[i].o) ev.push({s, i, t: b[i+1].t, dip: b[i].c / e[i] - 1});
   }
-  ev.sort((a, b) => a.t - b.t);
+  ev.sort((a, b) => a.t - b.t || a.dip - b.dip || (a.s < b.s ? -1 : 1));   // gleichzeitig: der tiefere Rücksetzer zuerst
   let net = startCash, gross = startCash, busy = -1, fees = 0, open = null; const trades = [];
   for (const x of ev) {
     if (x.t <= busy || net < 1) continue;
