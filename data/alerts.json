@@ -1,5 +1,12 @@
 [
  {
+  "id": "a_20261222_0830_chips",
+  "at": "2026-12-22T08:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Über Nacht: Das Chip-Exportgesetz ist durch (Repräsentantenhaus 331:0), jetzt entscheidet Trump. Asien: Kospi −2,3 % (SK Hynix −5 %, Samsung −3 %), Nikkei −0,6 %, Hang Seng kaum verändert; Nasdaq-100-Futures ca. −0,4 %. Nvidia (141,4 $, Zone 126–132 $, Stop 115 $), AMD (504,9 $, Zone 455–475 $, Stop 428 $) und Micron (800 $, Warnmarke 760 $): keine Kauforders über den Zonen, bestehende Orders in den Zonen lassen."
+ },
+ {
   "id": "a_20261221_2205_zone",
   "at": "2026-12-21T22:30:00+01:00",
   "ticker": "Markt",
