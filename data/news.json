@@ -1,5 +1,35 @@
 [
  {
+  "id": "n_20261222_2205_chips",
+  "date": "2026-12-22",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "Chip-Ausverkauf nach dem Exportgesetz: Coherent −13,1 %, Marvell −8,4 %, AMD −6,5 %, Nasdaq 100 −1,3 %",
+  "summary": "Nach dem 331:0-Votum im Repräsentantenhaus liegt das Gesetz für schärfere KI-Chip-Exportregeln bei Trump (noch nicht unterschrieben). Halbleiterwerte fielen breit (Halbleiter-ETF ca. −5 %): Coherent −13,1 %, Marvell −8,4 %, AMD −6,5 %, Intel −4,7 %, Micron −3,6 %, TSMC −3,4 %. S&P 500 nur −0,4 % auf 7.318 – die Mehrheit der Aktien stieg, DAX +0,6 %. AMD, Coherent, TSMC und Applied Digital sind jetzt in ihren Einstiegszonen.",
+  "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026"
+ },
+ {
+  "id": "n_20261222_2205_nvda",
+  "date": "2026-12-22",
+  "ticker": "NVDA",
+  "impact": "hoch",
+  "direction": "negativ",
+  "headline": "S&P senkt Nvidias Kreditrating auf AA− (Ausblick negativ) – Aktie −4,6 % auf 135 $",
+  "summary": "S&P Global Ratings begründet die Herabstufung mit möglichen Verstößen gegen Exportkontrollen, laufenden Untersuchungen und gemeldeten Kontrollschwächen; ein Verstoß ist nicht festgestellt. Ein weiterer Schritt ist möglich. Die Zone 126–132 $ liegt nur noch 2 % unter dem Kurs.",
+  "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak/"
+ },
+ {
+  "id": "n_20261222_2205_makro",
+  "date": "2026-12-22",
+  "ticker": "Markt",
+  "impact": "mittel",
+  "direction": "negativ",
+  "headline": "US-Verbrauchervertrauen bricht auf 92,2 ein (Vormonat 102,4) – Öl steigt um 3 %",
+  "summary": "Das Conference-Board-Barometer fiel deutlich stärker als erwartet; als Grund gelten auch die von der Fed signalisierten höheren Zinsen. Brent stieg nach Angriffen auf Schiffe in der Straße von Hormus auf über 91 $, Ölwerte (Exxon +2 %) gefragt. US-Zehnjährige 5,01 %. Morgen PCE-Inflation und BIP.",
+  "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak/"
+ },
+ {
   "id": "n_20261222_chipgesetz",
   "date": "2026-12-22",
   "ticker": "NVDA",
@@ -238,55 +268,5 @@
   "headline": "US-Montag schwach: S&P 500 −1,2 % unter 7.000, Nasdaq 100 −1,4 % – Sorgen um KI-Finanzierung und weitere Zinserhöhungen",
   "summary": "Frühe Gewinne drehten ins Minus. Belastet haben Chipwerte (Nvidia −3,1 % knapp über dem Jahrestief) und Banken (JPMorgan −2,9 %, Bank of America −2,4 %). Dazu kamen Sorgen um die Finanzierung des KI-Ausbaus nach dem Nscale-Baustopp. Hims & Hers fiel um 6,7 % und Intel um 5 %. In Asien gaben am Dienstag vor allem der KOSPI und der Hang Seng nach.",
   "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026"
- },
- {
-  "id": "n_20261211_2205_markt",
-  "date": "2026-12-11",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "neutral",
-  "headline": "Geteilter Freitag: Chips erholen sich (Halbleiter-Index +4,2 %), Öl −6 % – S&P 500 +0,3 %, Nasdaq 100 +1,3 %, Dow −0,3 %",
-  "summary": "Broadcom stieg um 8,7 %, weil der Umsatz mit KI-Chips im 4. Quartal um 245 % zulegte. Das zog Micron (+6,6 %), Coherent (+7 %), AMD (+3,1 %) und Marvell (+2,5 %) mit. Nvidia erholte sich nur um 1,6 % auf 127,5 $, nach einem neuen Jahrestief bei 123,9 $ im Tagesverlauf. Rechenzentrums-Werte fielen weiter (Nscale-Stopp): Applied Digital −8,4 %, Iren −12 %, CoreWeave −7 %. Der S&P 500 verlor in der Woche 3,2 %, der VIX sank auf 23.",
-  "url": "https://swingfolio.com/daily/us/2026-12-11/afternoon"
- },
- {
-  "id": "n_20261211_2205_meta",
-  "date": "2026-12-11",
-  "ticker": "META",
-  "impact": "hoch",
-  "direction": "positiv",
-  "headline": "Meta +5,9 % auf 687 $: JPMorgan macht Meta zu einem der drei Top-Internetwerte für 2027",
-  "summary": "Mit dem Kurssprung schließt Meta klar über der Bestätigungsmarke 648,5 $ und liegt seit Jahresbeginn wieder im Plus. Nach dem Plan heißt das: Stop auf Einstand ziehen und nicht hinterherkaufen.",
-  "url": "https://swingfolio.com/daily/us/2026-12-11/afternoon"
- },
- {
-  "id": "n_20261211_2205_oel",
-  "date": "2026-12-11",
-  "ticker": "XOM",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Ölpreis −6 % auf 77 $ (WTI): US-Repräsentantenhaus stimmt für ein Ende der Militäraktion gegen Iran – Exxon −5,3 %",
-  "summary": "WTI fiel auf den tiefsten Stand seit August, der Energiesektor verlor 4,8 %. Exxon schloss bei 152,54 $, nur 0,4 % über dem Stop 152 $. Profiteure waren die Fluglinien mit +7 bis +11 %.",
-  "url": "https://swingfolio.com/daily/us/2026-12-11/afternoon"
- },
- {
-  "id": "n_20261211_0830_asien",
-  "date": "2026-12-11",
-  "ticker": "Markt",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Asien bricht ein: KOSPI −5,4 %, Taiwan −5,3 %, Nikkei −3,8 % – DAX fällt unter 25.000",
-  "summary": "Auslöser sind Zweifel an der Finanzierung von KI-Rechenzentren: Nscale hat den Bau des Monarch-Campus in West Virginia wegen einer Finanzierungslücke vorerst gestoppt (Caterpillar am Donnerstag −7,8 %, Finanzierung laut Nscale im 1. Quartal 2027). Dazu kommt die Sorge vor weiteren Zinserhöhungen der Fed. Chip- und Speicherwerte trifft es am härtesten (SK Hynix −7,6 %, TSMC ca. −5 %, SoftBank zweistellig). US-Futures am Morgen: Nasdaq 100 ca. −0,8 %, S&P 500 −0,4 %. DAX am Vormittag −2,7 % auf ca. 24.900, Siemens Energy −5 %, SAP −2,8 %.",
-  "url": "https://www.euronews.com/2026/12/11/further-sell-off-in-tech-stocks-as-anxiety-grows-over-the-future-of-ai"
- },
- {
-  "id": "n_20261211_0830_oel",
-  "date": "2026-12-11",
-  "ticker": "XOM",
-  "impact": "hoch",
-  "direction": "negativ",
-  "headline": "Ölpreis −5 %: Brent auf tiefstem Stand seit August – Hoffnung auf Entspannung im Iran-Krieg",
-  "summary": "Gadi Eisenkot löst Netanjahu als israelischer Regierungschef ab; das US-Repräsentantenhaus stimmte mit 213:208 (ohne Gesetzeskraft) für einen Abzug der US-Streitkräfte aus den Kämpfen gegen Iran. Brent fiel auf rund 86 $, WTI auf rund 78 $ (Woche ca. −7 %). Ölwerte sind der schwächste Sektor in Europa – für Exxon (Zone 160–170 $, Stop 152 $) ein Gegenwind zum US-Start.",
-  "url": "https://www.wallstreet-online.de/nachricht/21825050-politische-erdbeben-netanjahu-entmachtet-republikaner-stimmen-trump-oelpreis-stuerzt"
  }
 ]

@@ -1,5 +1,33 @@
 [
  {
+  "id": "a_20261222_2205_chips",
+  "at": "2026-12-22T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "hoch",
+  "text": "Chip-Ausverkauf (Exportgesetz liegt bei Trump): Coherent −13,1 % auf 247,4 $ jetzt in der Zone 235–250 $ (Stop 215 $), AMD −6,5 % auf 471,9 $ in der Zone 455–475 $ (Stop 428 $), Marvell −8,4 % auf 160,3 $ knapp über der Zone 150–158 $ (Stop 137 $), TSMC 346 $ am Unterrand der Zone 345–355 $ (Stop 315 $). Kauforders gestaffelt und klein – noch kein Umkehrsignal; Coherent mit hohem Abgabevolumen."
+ },
+ {
+  "id": "a_20261222_2205_zone",
+  "at": "2026-12-22T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (Schluss 22.12.): Applied Digital 10,59 $ (10,3–11 $, Stop jetzt 9,3 $), Estée Lauder 103,6 $ (100–104 $, Stop 96 $), SAP 187,5 € (185–190 €, Stop 178 €), Alibaba 84,4 $ (84–86,5 $, Stop 80 $), Archer 2,90 $ (2,9–3,15 $, Stop 2,6 $). Nvidia 135 $ nur 2 % über der Zone 126–132 $."
+ },
+ {
+  "id": "a_20261222_2205_trigger",
+  "at": "2026-12-22T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Per Schluss über der Bestätigungsmarke (22.12.) – wer in der Zone kaufte: Stop auf Einstand: Nu 13,09 $ (13 $), The Trade Desk 15,45 $ (15,3 $), Cameco 66,51 $ (66,1 $). Knapp darunter: Mercedes 39,02 € (39,1 €), Exxon 159,07 $ (160 $), Allianz 475,1 € (480 €), Robinhood 74,87 $ (75,5 $)."
+ },
+ {
+  "id": "a_20261222_2205_neu",
+  "at": "2026-12-22T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Neue Pläne (altes Ziel fast erreicht, kein Stop-Bruch): HCA 507,5 $ – Zone 480–490 $, Stop 456 $, Ziel 545–575 $ (alte Zone am 16.12. gefüllt: Teilgewinne bei 515–521 $). Exxon 159,1 $ – Zone 148–152 $, Stop 143,5 $, Ziel 170–178 $. Visa 438,4 $ – Zone 412–420 $, Stop 398 $, Ziel 470–490 $."
+ },
+ {
   "id": "a_20261222_0830_chips",
   "at": "2026-12-22T08:45:00+01:00",
   "ticker": "Markt",
