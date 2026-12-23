@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-23T08:45:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "Trump lässt das Chip-Exportgesetz offen – Asien gemischt (Hang Seng und Kospi fester, Nikkei und Taiwan schwächer), DAX vorbörslich ca. +0,5 % über 26.000.",
-  "market": "Schluss gestern: S&P 500 −0,4 %, Nasdaq 100 −1,3 %, DAX +0,6 % auf 25.940. Über Nacht: Hang Seng ca. +1,5–2 %, Kospi ca. +1 %, Nikkei ca. −1 %, Taiwan ca. −3 %; Öl etwas leichter (Trump schließt sofortigen Iran-Angriff aus). Heute 14:30 Uhr PCE-Inflation und BIP; morgen Xetra zu, US-Börsen verkürzt.",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
+  "updated_at": "2026-12-23T22:30:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Erholung trotz heißer PCE-Inflation (3,8 %): S&P 500 +0,8 %, Chips fester (Nvidia +3,5 %, Coherent +4,9 %) – Telekom am Ziel, Mercedes über der Bestätigung, Allianz auf Rekord.",
+  "market": "Schluss 23.12.: S&P 500 ca. +0,8 % auf 7.378, Nasdaq ca. +1,1 %; DAX fester, Rheinmetall +3,6 %, Siemens Energy +3,1 %. PCE 3,8 % (Kern 3,4 %), BIP Q3 4,3 %; Zinserhöhung im Januar zu ca. 83 % eingepreist, 10-jährige Rendite ca. 5,0 %. Chip-Exportgesetz weiter nicht unterschrieben. Morgen Xetra zu, US-Börsen verkürzt bis 19 Uhr; 25.12. alles zu.",
+  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
  }
 ]

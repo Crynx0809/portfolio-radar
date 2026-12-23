@@ -1,15 +1,9 @@
 [
  {
-  "id": "e_markt_20261223_bip",
-  "date": "2026-12-23",
-  "ticker": "Markt",
-  "event": "USA 14:30 Uhr: BIP Q3 (3. Schätzung), PCE-Inflation November (Erwartung ~3,7 % ggü. Vorjahr), Einkommen und Konsumausgaben; 16:00 Uhr Neubauverkäufe"
- },
- {
   "id": "e_markt_20261223_chipgesetz",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "ticker": "Markt",
-  "event": "Offen: Unterschreibt Trump das Chip-Exportgesetz (oder Veto)? Wichtig für Nvidia, AMD, Marvell, Micron, TSMC, Coherent"
+  "event": "Offen: Unterschreibt Trump das Chip-Exportgesetz (oder Veto, Kongress könnte bis 3.1. überstimmen)? Wichtig für Nvidia, AMD, Marvell, Micron, TSMC, Coherent"
  },
  {
   "id": "e_markt_20261224_feiertag",

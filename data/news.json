@@ -1,5 +1,15 @@
 [
  {
+  "id": "n_20261223_pce",
+  "date": "2026-12-23",
+  "ticker": "Markt",
+  "impact": "mittel",
+  "direction": "neutral",
+  "headline": "PCE-Inflation 3,8 % (Kern 3,4 %) etwas über den Erwartungen – Markt erholt sich trotzdem, Chips fester",
+  "summary": "Die PCE-Inflation stieg im November auf 3,8 % (erwartet 3,7 %), die Kernrate auf 3,4 % – höchster Stand seit Ende 2023. Das BIP im 3. Quartal wurde mit 4,3 % bestätigt. Am Terminmarkt gilt eine Zinserhöhung im Januar als sehr wahrscheinlich (ca. 83 %), die 10-jährige US-Rendite liegt bei ca. 5,0 %. Trotzdem S&P 500 ca. +0,8 % auf 7.378, Nasdaq ca. +1,1 %; Chipwerte erholten sich (Nvidia ca. +3,5 %). Trump hat das Chip-Exportgesetz noch nicht unterschrieben.",
+  "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
+ },
+ {
   "id": "n_20261223_trump_chipgesetz",
   "date": "2026-12-23",
   "ticker": "Markt",

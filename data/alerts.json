@@ -1,5 +1,33 @@
 [
  {
+  "id": "a_20261223_2205_chips",
+  "at": "2026-12-23T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Chip-Erholung nach dem Ausverkauf: Coherent +4,9 % auf 259,5 $ (Tagestief 239,5 $ in der Zone 235–250 $), AMD +2,2 % auf 482,3 $ (Tief 467 $ in der Zone 455–475 $), Nvidia +3,5 % auf 139,7 $, Marvell 162,6 $ (Tief 157 $ in der Zone 150–158 $). Alle wieder knapp über ihren Zonen – Orders in den Zonen liegen lassen, nicht hinterherkaufen. Trump hat das Exportgesetz noch nicht unterschrieben (warnt vor Handelskrieg) – das bleibt das Risiko."
+ },
+ {
+  "id": "a_20261223_2205_neu",
+  "at": "2026-12-23T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Neue Pläne: Deutsche Telekom 29,17 € – Ziel 29–30 € erreicht (Teilgewinne für Käufer aus 25,4–26,2 €); neue Zone 27,2–28 €, Stop 26,5 €, Ziel 31,8–33 €. Mercedes 39,78 € – Schluss über der Bestätigung 39,1 €, Boden bei 35,91 € wahrscheinlich; neue Zone 37,4–38,2 €, Stop 35,8 €, Ziel 42–44 €. Allianz 482,6 € auf Rekord – großes Ziel 480 € erreicht, neues großes Ziel 530–570 €."
+ },
+ {
+  "id": "a_20261223_2205_trigger",
+  "at": "2026-12-23T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Per Schluss über der Bestätigungsmarke (23.12.) – wer in der Zone kaufte: Stop auf Einstand: Cameco 67,86 $ (66,1 $), Nu 13,22 $ (13 $), Airbus 210,35 € (203 €), Ferrari 413,1 $ (407 $), Molina 223,4 $ (221 $), Celanese 44,79 $ (44 $). Knapp darunter: Exxon 159,3 $ (160 $), Visa 440,8 $ (442,3 $), Robinhood 75,44 $ (75,5 $), Siemens Energy 136,8 € (138 €). The Trade Desk fiel wieder unter 15,3 $ (14,90 $)."
+ },
+ {
+  "id": "a_20261223_2205_zone",
+  "at": "2026-12-23T22:30:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (Schluss 23.12.): SAP 189,7 € (185–190 €, Stop 178 €), TSMC 348,3 $ (345–355 $, Stop 315 $), Alibaba 84,76 $ (84–86,5 $, Stop 80 $), Adobe 204,9 $ (195–205 $, Stop 184 $), Estée Lauder 104,5 $ (100–104 $, Stop 96 $), Zoetis 82,84 $ (78–82 $, Stop 74 $), Archer 2,94 $ (2,9–3,15 $, Stop 2,6 $). Applied Digital +7,5 % auf 11,38 $ – wieder über der Zone 10,3–11 $."
+ },
+ {
   "id": "a_20261223_0830_nacht",
   "at": "2026-12-23T08:45:00+01:00",
   "ticker": "Markt",
