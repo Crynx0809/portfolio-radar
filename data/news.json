@@ -1,5 +1,15 @@
 [
  {
+  "id": "n_20261223_trump_chipgesetz",
+  "date": "2026-12-23",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "neutral",
+  "headline": "Trump lässt Unterschrift unter das Chip-Exportgesetz offen – Asien gemischt, Taiwan schwach",
+  "summary": "Trump sagte zum einstimmig beschlossenen Gesetz über Exportkontrollen für KI-Chips nur „We'll see“ und nannte Bedenken wegen fallender Chip-Kurse; China droht mit Gegenmaßnahmen. Ein Veto könnte der Kongress bis 3. Januar überstimmen. In Asien stiegen Hang Seng und Kospi, Nikkei und Taiwan gaben nach. Die Entscheidung kann Nvidia, AMD, Marvell, Micron, TSMC und Coherent stark bewegen.",
+  "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html"
+ },
+ {
   "id": "n_20261222_2205_chips",
   "date": "2026-12-22",
   "ticker": "Markt",

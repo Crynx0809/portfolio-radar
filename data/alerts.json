@@ -1,5 +1,12 @@
 [
  {
+  "id": "a_20261223_0830_nacht",
+  "at": "2026-12-23T08:45:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Über Nacht: Trump lässt offen, ob er das Chip-Exportgesetz unterschreibt („We'll see“, Sorge um fallende Chip-Aktien) – Entscheidung weiter offen, ein Veto könnte der Kongress bis 3.1. überstimmen. Asien gemischt: Hang Seng ca. +1,5–2 %, Kospi ca. +1 %, Nikkei ca. −1 %, Taiwan ca. −3 % (Druck auf TSMC, Zone 345–355 $, Stop 315 $). Für AMD, Coherent, Marvell und Nvidia gilt der Plan von gestern Abend: Orders nur in den Zonen, klein. Heute 14:30 Uhr PCE-Inflation und BIP – vorher nichts erzwingen."
+ },
+ {
   "id": "a_20261222_2205_chips",
   "at": "2026-12-22T22:30:00+01:00",
   "ticker": "Markt",

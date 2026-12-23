@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-22T22:30:00+01:00",
-  "kind": "Abendanalyse",
-  "headline": "Chip-Ausverkauf nach dem Exportgesetz: Coherent −13 %, Marvell −8 %, AMD −6,5 % – AMD, Coherent und TSMC jetzt in ihren Einstiegszonen; S&P senkt Nvidias Rating.",
-  "market": "S&P 500 −0,4 % auf 7.318, Nasdaq 100 −1,3 %, DAX +0,6 % auf 25.940. Halbleiter ca. −5 %, die meisten anderen Aktien fester (Gesundheit, Energie). US-Verbrauchervertrauen 92,2 (Vormonat 102,4), Brent ca. 91 $ (+3 %), US-Zehnjährige 5,01 %, VIX 17,3. Morgen 14:30 Uhr PCE-Inflation und BIP; Donnerstag verkürzter US-Handel, Xetra zu.",
-  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
+  "updated_at": "2026-12-23T08:45:00+01:00",
+  "kind": "Morgen-Update",
+  "headline": "Trump lässt das Chip-Exportgesetz offen – Asien gemischt (Hang Seng und Kospi fester, Nikkei und Taiwan schwächer), DAX vorbörslich ca. +0,5 % über 26.000.",
+  "market": "Schluss gestern: S&P 500 −0,4 %, Nasdaq 100 −1,3 %, DAX +0,6 % auf 25.940. Über Nacht: Hang Seng ca. +1,5–2 %, Kospi ca. +1 %, Nikkei ca. −1 %, Taiwan ca. −3 %; Öl etwas leichter (Trump schließt sofortigen Iran-Angriff aus). Heute 14:30 Uhr PCE-Inflation und BIP; morgen Xetra zu, US-Börsen verkürzt.",
+  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
  }
 ]
