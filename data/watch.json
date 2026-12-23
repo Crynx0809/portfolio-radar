@@ -1,197 +1,197 @@
 {
- "generated_at": "2026-12-23T15:37:46+00:00",
+ "generated_at": "2026-12-23T20:54:50+00:00",
  "watched": [
   {
    "ticker": "BAC",
    "name": "Bank of America",
-   "price": 46.5823,
+   "price": 46.88,
    "stop": 38.8,
    "trigger": 47.5,
-   "gap_to_stop": 0.2006
+   "gap_to_stop": 0.2082
   },
   {
    "ticker": "FTNT",
    "name": "Fortinet",
-   "price": 199.58,
+   "price": 198.57,
    "stop": 105,
    "trigger": 139.4,
-   "gap_to_stop": 0.9008
+   "gap_to_stop": 0.8911
   },
   {
    "ticker": "MRVL",
    "name": "Marvell Technology",
-   "price": 159.58,
+   "price": 162.63,
    "stop": 137,
    "trigger": 180,
-   "gap_to_stop": 0.1648
+   "gap_to_stop": 0.1871
   },
   {
    "ticker": "NOVO-B",
    "name": "Novo Nordisk B",
-   "price": 36.68,
+   "price": 36.635,
    "stop": 30,
    "trigger": 37.5,
-   "gap_to_stop": 0.2227
+   "gap_to_stop": 0.2212
   },
   {
    "ticker": "LLY",
    "name": "Eli Lilly",
-   "price": 1324.7425,
+   "price": 1329.32254,
    "stop": 1130,
    "trigger": 1410,
-   "gap_to_stop": 0.1723
+   "gap_to_stop": 0.1764
   },
   {
    "ticker": "XOM",
    "name": "Exxon Mobil",
-   "price": 158.85,
+   "price": 159.045,
    "stop": 143.5,
    "trigger": 160,
-   "gap_to_stop": 0.107
+   "gap_to_stop": 0.1083
   },
   {
    "ticker": "ENR",
    "name": "Siemens Energy",
-   "price": 136.88,
+   "price": 136.84,
    "stop": 112,
    "trigger": 138,
-   "gap_to_stop": 0.2221
+   "gap_to_stop": 0.2218
   },
   {
    "ticker": "ALV",
    "name": "Allianz",
-   "price": 484.6,
+   "price": 482.6,
    "stop": 398,
    "trigger": 480,
-   "gap_to_stop": 0.2176
+   "gap_to_stop": 0.2126
   },
   {
    "ticker": "V",
    "name": "Visa",
-   "price": 440.72,
+   "price": 440.78,
    "stop": 398,
    "trigger": 442.3,
-   "gap_to_stop": 0.1073
+   "gap_to_stop": 0.1075
   },
   {
    "ticker": "COST",
    "name": "Costco",
-   "price": 1049.335,
+   "price": 1046.36,
    "stop": 875,
    "trigger": 1012,
-   "gap_to_stop": 0.1992
+   "gap_to_stop": 0.1958
   },
   {
    "ticker": "WMT",
    "name": "Walmart",
-   "price": 122.89,
+   "price": 123.28,
    "stop": 108,
    "trigger": 125,
-   "gap_to_stop": 0.1379
+   "gap_to_stop": 0.1415
   },
   {
    "ticker": "DTE",
    "name": "Deutsche Telekom",
-   "price": 29.31,
+   "price": 29.17,
    "stop": 24.4,
    "trigger": 27,
-   "gap_to_stop": 0.2012
+   "gap_to_stop": 0.1955
   },
   {
    "ticker": "CCJ",
    "name": "Cameco",
-   "price": 66.92,
+   "price": 67.98,
    "stop": 56,
    "trigger": 66.1,
-   "gap_to_stop": 0.195
+   "gap_to_stop": 0.2139
   },
   {
    "ticker": "AIR",
    "name": "Airbus",
-   "price": 210.95,
+   "price": 210.35,
    "stop": 178,
    "trigger": 203,
-   "gap_to_stop": 0.1851
+   "gap_to_stop": 0.1817
   },
   {
    "ticker": "BRK-B",
    "name": "Berkshire Hathaway",
-   "price": 587.425,
+   "price": 586.225,
    "stop": 498,
    "trigger": 549,
-   "gap_to_stop": 0.1796
+   "gap_to_stop": 0.1772
   },
   {
    "ticker": "RACE",
    "name": "Ferrari",
-   "price": 410.75,
+   "price": 413.12,
    "stop": 368,
    "trigger": 407,
-   "gap_to_stop": 0.1162
+   "gap_to_stop": 0.1226
   },
   {
    "ticker": "NU",
    "name": "Nu Holdings",
-   "price": 13.08,
+   "price": 13.25,
    "stop": 10.9,
    "trigger": 13,
-   "gap_to_stop": 0.2
+   "gap_to_stop": 0.2156
   },
   {
    "ticker": "HOOD",
    "name": "Robinhood",
-   "price": 74.35,
+   "price": 75.41,
    "stop": 59.5,
    "trigger": 75.5,
-   "gap_to_stop": 0.2496
+   "gap_to_stop": 0.2674
   },
   {
    "ticker": "MBG",
    "name": "Mercedes-Benz Group",
-   "price": 39.645,
+   "price": 39.78,
    "stop": 33.2,
    "trigger": 39.1,
-   "gap_to_stop": 0.1941
-  },
-  {
-   "ticker": "TTD",
-   "name": "The Trade Desk",
-   "price": 14.91,
-   "stop": 12.4,
-   "trigger": 15.3,
-   "gap_to_stop": 0.2024
+   "gap_to_stop": 0.1982
   },
   {
    "ticker": "MOH",
    "name": "Molina Healthcare",
-   "price": 222.15,
+   "price": 224.205,
    "stop": 170,
    "trigger": 221,
-   "gap_to_stop": 0.3068
+   "gap_to_stop": 0.3189
   },
   {
    "ticker": "NKE",
    "name": "Nike",
-   "price": 32.365,
+   "price": 32.835,
    "stop": 25.0,
    "trigger": 33.5,
-   "gap_to_stop": 0.2946
+   "gap_to_stop": 0.3134
   },
   {
    "ticker": "META",
    "name": "Meta Platforms",
-   "price": 727.8,
+   "price": 729.5459,
    "stop": 565,
    "trigger": 648.5,
-   "gap_to_stop": 0.2881
+   "gap_to_stop": 0.2912
   },
   {
    "ticker": "ZS",
    "name": "Zscaler",
-   "price": 285.32,
+   "price": 286.29,
    "stop": 158,
    "trigger": 203,
-   "gap_to_stop": 0.8058
+   "gap_to_stop": 0.812
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna",
+   "price": 249.44,
+   "stop": 168,
+   "trigger": 254.5,
+   "gap_to_stop": 0.4848
   },
   {
    "ticker": "1810",
@@ -204,66 +204,58 @@
   {
    "ticker": "MU",
    "name": "Micron Technology",
-   "price": 765.4406,
+   "price": 768.49,
    "stop": 580.0,
    "trigger": 760,
-   "gap_to_stop": 0.3197
+   "gap_to_stop": 0.325
   },
   {
    "ticker": "DHER",
    "name": "Delivery Hero",
-   "price": 39.13,
+   "price": 39.33,
    "stop": 33.5,
    "trigger": 38.0,
-   "gap_to_stop": 0.1681
+   "gap_to_stop": 0.174
   },
   {
    "ticker": "CRWD",
    "name": "CrowdStrike",
-   "price": 255.52,
+   "price": 256.24,
    "stop": 186,
    "trigger": 245,
-   "gap_to_stop": 0.3738
-  },
-  {
-   "ticker": "VST",
-   "name": "Vistra",
-   "price": 151.43,
-   "stop": 122.5,
-   "trigger": 155,
-   "gap_to_stop": 0.2362
+   "gap_to_stop": 0.3776
   },
   {
    "ticker": "CE",
    "name": "Celanese",
-   "price": 43.87,
+   "price": 44.78,
    "stop": 34.4,
    "trigger": 44,
-   "gap_to_stop": 0.2753
+   "gap_to_stop": 0.3017
   },
   {
    "ticker": "COHR",
    "name": "Coherent",
-   "price": 253.1391,
+   "price": 260.53,
    "stop": 215,
    "trigger": 300,
-   "gap_to_stop": 0.1774
+   "gap_to_stop": 0.2118
   },
   {
    "ticker": "HCA",
    "name": "HCA Healthcare",
-   "price": 511.64,
+   "price": 509.575,
    "stop": 456,
    "trigger": 521.5,
-   "gap_to_stop": 0.122
+   "gap_to_stop": 0.1175
   },
   {
    "ticker": "PYPL",
    "name": "PayPal Holdings",
-   "price": 55.64,
+   "price": 56.405,
    "stop": 49.6,
    "trigger": 57,
-   "gap_to_stop": 0.1218
+   "gap_to_stop": 0.1372
   }
  ],
  "events": [
@@ -271,225 +263,239 @@
    "ticker": "FTNT",
    "name": "Fortinet",
    "group": "Aktien",
-   "price": 199.58,
-   "chg_pct": 0.0145,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 198.57,
+   "chg_pct": 0.0094,
+   "at": "2026-12-23T20:54+00:00",
    "id": "FTNT-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Fortinet über der Bestätigungsmarke 139,40 $",
-   "text": "Kurs 199,58 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 198,57 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 197–215 $ (Rekordbereich); Schluss über 197,1 $ → Rest mit nachgezogenem Stop laufen lassen."
   },
   {
    "ticker": "ALV",
    "name": "Allianz",
    "group": "Aktien",
-   "price": 484.6,
-   "chg_pct": 0.02,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 482.6,
+   "chg_pct": 0.0158,
+   "at": "2026-12-23T20:54+00:00",
    "id": "ALV-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Allianz über der Bestätigungsmarke 480,00 €",
-   "text": "Kurs 484,60 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 482,60 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilziel 480 € der laufenden Welle; Schluss darüber → nächste Welle Richtung 505–530 €."
   },
   {
    "ticker": "COST",
    "name": "Costco",
    "group": "Aktien",
-   "price": 1049.335,
-   "chg_pct": 0.0016,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 1046.36,
+   "chg_pct": -0.0013,
+   "at": "2026-12-23T20:54+00:00",
    "id": "COST-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Costco über der Bestätigungsmarke 1.012 $",
-   "text": "Kurs 1.049 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 1.046 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 1.090–1.100 $; Schluss über 1.100 $ (Rekord) → Ausbruch, Ziel 1.150–1.220 $."
   },
   {
    "ticker": "DTE",
    "name": "Deutsche Telekom",
    "group": "Aktien",
-   "price": 29.31,
-   "chg_pct": 0.0152,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 29.17,
+   "chg_pct": 0.0104,
+   "at": "2026-12-23T20:54+00:00",
    "id": "DTE-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Deutsche Telekom über der Bestätigungsmarke 27,00 €",
-   "text": "Kurs 29,31 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 29,17 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 27 € → Ziel 29–30 €."
   },
   {
    "ticker": "CCJ",
    "name": "Cameco",
    "group": "Aktien",
-   "price": 66.92,
-   "chg_pct": 0.0034,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 67.98,
+   "chg_pct": 0.0193,
+   "at": "2026-12-23T20:54+00:00",
    "id": "CCJ-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Cameco über der Bestätigungsmarke 66,10 $",
-   "text": "Kurs 66,92 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 67,98 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 66,1 $ (altes Novembertief) → Boden bestätigt, Stop auf Einstand."
   },
   {
    "ticker": "AIR",
    "name": "Airbus",
    "group": "Aktien",
-   "price": 210.95,
-   "chg_pct": 0.0171,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 210.35,
+   "chg_pct": 0.0142,
+   "at": "2026-12-23T20:54+00:00",
    "id": "AIR-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Airbus über der Bestätigungsmarke 203,00 €",
-   "text": "Kurs 210,95 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 210,35 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 215–221 € (Rekord); Schluss über 221 € → Ziel 225–240 €."
   },
   {
    "ticker": "BRK-B",
    "name": "Berkshire Hathaway",
    "group": "Aktien",
-   "price": 587.425,
-   "chg_pct": 0.0056,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 586.225,
+   "chg_pct": 0.0035,
+   "at": "2026-12-23T20:54+00:00",
    "id": "BRK-B-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Berkshire Hathaway über der Bestätigungsmarke 549,00 $",
-   "text": "Kurs 587,42 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 586,23 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 600–630 $ (laufende Welle 3); für einen Kauf in der Zone 515–525 $ gilt das nächste Ziel 630–660 $."
   },
   {
    "ticker": "RACE",
    "name": "Ferrari",
    "group": "Aktien",
-   "price": 410.75,
-   "chg_pct": 0.0026,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 413.12,
+   "chg_pct": 0.0084,
+   "at": "2026-12-23T20:54+00:00",
    "id": "RACE-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Ferrari über der Bestätigungsmarke 407,00 $",
-   "text": "Kurs 410,75 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 413,12 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 425–437 $; für einen Kauf in der Zone 380–388 $ gilt das nächste Ziel 437–470 $."
   },
   {
    "ticker": "NU",
    "name": "Nu Holdings",
    "group": "Aktien",
-   "price": 13.08,
-   "chg_pct": -0.003,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 13.25,
+   "chg_pct": 0.0099,
+   "at": "2026-12-23T20:54+00:00",
    "id": "NU-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Nu Holdings über der Bestätigungsmarke 13,00 $",
-   "text": "Kurs 13,08 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 13,25 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 13 $ → Doppelboden bestätigt, Stop auf Einstand; Ziel 14,2–15 $ (61,8 % Rücklauf)."
   },
   {
    "ticker": "MBG",
    "name": "Mercedes-Benz Group",
    "group": "Aktien",
-   "price": 39.645,
-   "chg_pct": 0.0161,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 39.78,
+   "chg_pct": 0.0196,
+   "at": "2026-12-23T20:54+00:00",
    "id": "MBG-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Mercedes-Benz Group über der Bestätigungsmarke 39,10 €",
-   "text": "Kurs 39,65 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 39,78 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 39,1 € → Boden bei 37,09 € wahrscheinlich, Alternative gilt; neue Zone über einem Rücksetzer bestimmen, nicht hinterherkaufen."
   },
   {
    "ticker": "MOH",
    "name": "Molina Healthcare",
    "group": "Aktien",
-   "price": 222.15,
-   "chg_pct": 0.0164,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 224.205,
+   "chg_pct": 0.0258,
+   "at": "2026-12-23T20:54+00:00",
    "id": "MOH-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Molina Healthcare über der Bestätigungsmarke 221,00 $",
-   "text": "Kurs 222,15 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 224,21 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne 215–221 $ (Hoch 9.12.) für Käufer von tiefer; Schluss über 221 $ → Weg Richtung 240–250 $ frei."
   },
   {
    "ticker": "META",
    "name": "Meta Platforms",
    "group": "Aktien",
-   "price": 727.8,
-   "chg_pct": -0.0058,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 729.5459,
+   "chg_pct": -0.0034,
+   "at": "2026-12-23T20:54+00:00",
    "id": "META-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Meta Platforms über der Bestätigungsmarke 648,50 $",
-   "text": "Kurs 727,80 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 729,55 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 740–780 $ (Rekord 779,8 $). Schluss über 780 $ → Ausbruch, Ziel 800–860 $."
   },
   {
    "ticker": "ZS",
    "name": "Zscaler",
    "group": "Aktien",
-   "price": 285.32,
-   "chg_pct": 0.0091,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 286.29,
+   "chg_pct": 0.0126,
+   "at": "2026-12-23T20:54+00:00",
    "id": "ZS-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Zscaler über der Bestätigungsmarke 203,00 $",
-   "text": "Kurs 285,32 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 286,29 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Kurs folgt CRWD × 1,135; kein eigenes Signal."
   },
   {
    "ticker": "MU",
    "name": "Micron Technology",
    "group": "Aktien",
-   "price": 765.4406,
-   "chg_pct": -0.011,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 768.49,
+   "chg_pct": -0.007,
+   "at": "2026-12-23T20:54+00:00",
    "id": "MU-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Micron Technology über der Bestätigungsmarke 760,00 $",
-   "text": "Kurs 765,44 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 768,49 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Teilgewinne bei 820–890 $ (Hoch 11.11.). Für Käufe in der Zone gilt das nächste Ziel 920–1.000 $ (50–61,8 % des großen Rückgangs)."
   },
   {
    "ticker": "DHER",
    "name": "Delivery Hero",
    "group": "Aktien",
-   "price": 39.13,
-   "chg_pct": 0.0085,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 39.33,
+   "chg_pct": 0.0137,
+   "at": "2026-12-23T20:54+00:00",
    "id": "DHER-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "Delivery Hero über der Bestätigungsmarke 38,00 €",
-   "text": "Kurs 39,13 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 39,33 € – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 38 € (z. B. nach hoher Annahmequote) → Stop auf Einstand, Ziel 41,50 € bis zur Auszahlung."
   },
   {
    "ticker": "CRWD",
    "name": "CrowdStrike",
    "group": "Aktien",
-   "price": 255.52,
-   "chg_pct": 0.0081,
-   "at": "2026-12-23T15:37+00:00",
+   "price": 256.24,
+   "chg_pct": 0.011,
+   "at": "2026-12-23T20:54+00:00",
    "id": "CRWD-ausbruch-2026-12-23",
    "type": "ausbruch",
    "level": "mittel",
    "title": "CrowdStrike über der Bestätigungsmarke 245,00 $",
-   "text": "Kurs 255,52 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "text": "Kurs 256,24 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
    "todo": "Schluss über 290 $ → Ziel ausgeschöpft, die Abendanalyse setzt ein neues Ziel; Rest mit nachgezogenem Stop laufen lassen."
+  },
+  {
+   "ticker": "CE",
+   "name": "Celanese",
+   "group": "Aktien",
+   "price": 44.78,
+   "chg_pct": 0.0275,
+   "at": "2026-12-23T20:54+00:00",
+   "id": "CE-ausbruch-2026-12-23",
+   "type": "ausbruch",
+   "level": "mittel",
+   "title": "Celanese über der Bestätigungsmarke 44,00 $",
+   "text": "Kurs 44,78 $ – das bullische Szenario greift, wenn der Schlusskurs darüber bleibt.",
+   "todo": "Schluss über 44 $ (zurück im Volumen-Knoten 44–48 $, POC 44,6 $) → Tief 40,39 $ war ein Fehlbruch; Erholung Richtung 46,5–49 $."
   }
  ],
  "notified": [
