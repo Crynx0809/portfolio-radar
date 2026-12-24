@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-23T22:30:00+01:00",
-  "kind": "Abendanalyse",
-  "headline": "Erholung trotz heißer PCE-Inflation (3,8 %): S&P 500 +0,8 %, Chips fester (Nvidia +3,5 %, Coherent +4,9 %) – Telekom am Ziel, Mercedes über der Bestätigung, Allianz auf Rekord.",
-  "market": "Schluss 23.12.: S&P 500 ca. +0,8 % auf 7.378, Nasdaq ca. +1,1 %; DAX fester, Rheinmetall +3,6 %, Siemens Energy +3,1 %. PCE 3,8 % (Kern 3,4 %), BIP Q3 4,3 %; Zinserhöhung im Januar zu ca. 83 % eingepreist, 10-jährige Rendite ca. 5,0 %. Chip-Exportgesetz weiter nicht unterschrieben. Morgen Xetra zu, US-Börsen verkürzt bis 19 Uhr; 25.12. alles zu.",
-  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
+  "updated_at": "2026-12-24T08:40:00+01:00",
+  "kind": "Morgen-Update",
+  "headline": "USA und China verlängern Handelsfrieden – Asien fest (Taiwan +2 %), US-Futures +0,2 %; Chip-Exportgesetz weiter offen.",
+  "market": "Heiligabend: Xetra geschlossen, US-Börsen verkürzt bis 19 Uhr; 25.12. alles zu. Gültig bleiben die Schlusskurse vom 23.12. (S&P 500 7.378, DAX 26.306). Nikkei/KOSPI ca. +0,5–0,8 %, Taiwan ca. +2 %, DAX-Future ca. +1,6 %; 10-jährige US-Rendite ca. 5,0 %. Keine Quartalszahlen über Nacht.",
+  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
  }
 ]

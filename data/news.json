@@ -1,5 +1,15 @@
 [
  {
+  "id": "n_20261224_handelsfrieden",
+  "date": "2026-12-24",
+  "ticker": "Markt",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "USA und China verlängern Handelsfrieden um 6 Monate – Asien fest, Taiwan +2 %, Chipwerte vorn",
+  "summary": "Laut US-Finanzminister Bessent wird das Busan-Abkommen, das die Zölle deckelt, bis 10. Juli 2027 verlängert. Asien zog an Heiligabend an: Taiwan ca. +2 %, Nikkei und KOSPI ca. +0,5 bis +0,8 %, Hang Seng leicht fester (verkürzter Handel). US-Futures ca. +0,2 %, DAX-Future ca. +1,6 %. Risiko bleibt: China erwägt laut Berichten neue Exportbeschränkungen für Seltene Erden als Antwort auf das US-Chip-Exportgesetz, das Trump weiter nicht unterschrieben hat. 10-jährige US-Rendite ca. 5,0 %.",
+  "url": "https://www.devdiscourse.com/article/international/4025507-global-markets-us-china-trade-truce-lends-christmas-lift-to-stocks"
+ },
+ {
   "id": "n_20261223_pce",
   "date": "2026-12-23",
   "ticker": "Markt",
