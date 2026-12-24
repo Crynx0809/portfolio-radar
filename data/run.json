@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-24T08:40:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "USA und China verlängern Handelsfrieden – Asien fest (Taiwan +2 %), US-Futures +0,2 %; Chip-Exportgesetz weiter offen.",
-  "market": "Heiligabend: Xetra geschlossen, US-Börsen verkürzt bis 19 Uhr; 25.12. alles zu. Gültig bleiben die Schlusskurse vom 23.12. (S&P 500 7.378, DAX 26.306). Nikkei/KOSPI ca. +0,5–0,8 %, Taiwan ca. +2 %, DAX-Future ca. +1,6 %; 10-jährige US-Rendite ca. 5,0 %. Keine Quartalszahlen über Nacht.",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
+  "updated_at": "2026-12-24T22:20:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Ruhiger Heiligabend mit Rekordnähe: S&P 500 +0,7 %, Visa schließt auf Rekord über der Bestätigung, Robinhood bestätigt die Erholung.",
+  "market": "US-Halbtag (Schluss 19 Uhr), Xetra geschlossen – deutsche Kurse vom 23.12. S&P 500 7.431 (+0,7 %), Nasdaq 100 28.004 (+0,5 %), VIX 14,8, 10-jährige US-Rendite 5,03 %, Brent 88,2 $ (−2,7 %), Gold 3.647 $. Chipwerte leicht schwächer (Marvell −2,4 %, Coherent −1,7 %). Morgen alle Börsen zu, Freitag nur USA.",
+  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
  }
 ]

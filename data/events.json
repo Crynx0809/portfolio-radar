@@ -1,21 +1,21 @@
 [
  {
-  "id": "e_markt_20261223_chipgesetz",
-  "date": "2026-12-24",
-  "ticker": "Markt",
-  "event": "Offen: Unterschreibt Trump das Chip-Exportgesetz (oder Veto, Kongress könnte bis 3.1. überstimmen)? Wichtig für Nvidia, AMD, Marvell, Micron, TSMC, Coherent"
- },
- {
-  "id": "e_markt_20261224_feiertag",
-  "date": "2026-12-24",
-  "ticker": "Markt",
-  "event": "Heiligabend: Xetra geschlossen, US-Börsen verkürzter Handel (bis 19 Uhr MEZ)"
- },
- {
   "id": "e_markt_20261225_feiertag",
   "date": "2026-12-25",
   "ticker": "Markt",
   "event": "Weihnachten: Börsen in Deutschland und USA geschlossen"
+ },
+ {
+  "id": "e_markt_20261223_chipgesetz",
+  "date": "2026-12-26",
+  "ticker": "Markt",
+  "event": "Offen: Unterschreibt Trump das Chip-Exportgesetz (oder Veto, Kongress könnte bis 3.1. überstimmen)? Wichtig für Nvidia, AMD, Marvell, Micron, TSMC, Coherent"
+ },
+ {
+  "id": "e_markt_20261226_handel",
+  "date": "2026-12-26",
+  "ticker": "Markt",
+  "event": "Stephanstag: Xetra geschlossen, US-Börsen normaler Handel (oft dünn zwischen den Jahren)"
  },
  {
   "id": "e_markt_20261231_xetra",
