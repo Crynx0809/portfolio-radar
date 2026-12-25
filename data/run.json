@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-25T08:35:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "Ruhige Nacht – keine wichtigen neuen Meldungen (Weihnachten, Börsen in Deutschland, USA und den meisten Ländern Asiens zu).",
-  "market": "Weihnachten: Xetra und US-Börsen geschlossen, in Asien kaum Handel. Es gelten die Kurse vom 24.12. (USA) bzw. 23.12. (Xetra): S&P 500 7.431, Nasdaq 100 28.004. Offen: Trump hat das Chip-Exportgesetz weder unterschrieben noch ein Veto eingelegt, er hat dafür bis 1.1. Zeit. Wichtig für Nvidia, AMD, Marvell, Micron, TSMC und Coherent. Morgen (26.12.) handeln nur die US-Börsen.",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
+  "updated_at": "2026-12-25T22:15:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Weihnachten, Börsen zu – keine neuen Kurse. Fortinet: großes Ziel 200 $ erreicht, neues Ziel 215–240 $.",
+  "market": "Xetra und US-Börsen geschlossen; es gelten die Kurse vom 24.12. (USA: S&P 500 7.431, Nasdaq 100 28.004, VIX 14,8) bzw. 23.12. (Xetra). Nächster Handelstag ist Montag, 28.12. (Xetra und USA). Offen bleibt das Chip-Exportgesetz: Trump hat bis 1.1. Zeit, er nennt es ein Handelskriegsrisiko. Ein Veto könnte Chipwerte (Nvidia, AMD, Marvell, Micron, Coherent) stützen, eine Unterschrift sie belasten.",
+  "next_update": "Montag ca. 8:30 Uhr (Morgen-Update)"
  }
 ]

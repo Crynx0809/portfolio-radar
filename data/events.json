@@ -1,27 +1,21 @@
 [
  {
-  "id": "e_markt_20261225_feiertag",
-  "date": "2026-12-25",
+  "id": "ev_20261228_handel",
+  "date": "2026-12-28",
   "ticker": "Markt",
-  "event": "Weihnachten: Börsen in Deutschland und USA geschlossen"
- },
- {
-  "id": "e_markt_20261223_chipgesetz",
-  "date": "2026-12-26",
-  "ticker": "Markt",
-  "event": "Offen: Unterschreibt Trump das Chip-Exportgesetz (oder Veto, Kongress könnte bis 3.1. überstimmen)? Wichtig für Nvidia, AMD, Marvell, Micron, TSMC, Coherent"
- },
- {
-  "id": "e_markt_20261226_handel",
-  "date": "2026-12-26",
-  "ticker": "Markt",
-  "event": "Stephanstag: Xetra geschlossen, US-Börsen normaler Handel (oft dünn zwischen den Jahren)"
+  "event": "Erster Handelstag nach Weihnachten: Xetra und US-Börsen offen (dünner Handel zwischen den Jahren)."
  },
  {
   "id": "e_markt_20261231_xetra",
   "date": "2026-12-31",
   "ticker": "Markt",
   "event": "Silvester: Xetra geschlossen, US-Börsen normal"
+ },
+ {
+  "id": "e_markt_20261223_chipgesetz",
+  "date": "2027-01-01",
+  "ticker": "Markt",
+  "event": "Frist: Trump muss das Chip-Exportgesetz (S. 6088) bis 1.1. unterschreiben oder ablehnen – wichtig für Nvidia, AMD, Marvell, Micron, TSMC, Coherent. Kongress hätte wohl die Stimmen, ein Veto zu überstimmen."
  },
  {
   "id": "e_markt_20270101_feiertag",

@@ -794,7 +794,7 @@
   "alert": "mittel",
   "range_low": 73.55,
   "range_high": 204.4953,
-  "updated_at": "2026-12-24T22:20:00+01:00",
+  "updated_at": "2026-12-25T22:15:00+01:00",
   "action": "Kurs 202,1 $ auf Rekord (Hoch 200,9 $, über dem alten Rekord 197,1 $): Teilgewinne mitnehmen, Rest mit Stop 165 $ (Tief 15.12.). Neukäufe nur nach großer Korrektur in 115–126 $ (Stop 105 $, Ziel 210–235 $).",
   "if_up": "Teilgewinne bei 197–215 $ (Rekordbereich); Schluss über 197,1 $ → Rest mit nachgezogenem Stop laufen lassen.",
   "if_wait": "126–186 $: halten, keine Neukäufe.",
@@ -833,13 +833,13 @@
    }
   ],
   "lt_view": "bullisch",
-  "lt_conf": "mittel",
-  "lt_target_low": 200,
-  "lt_target_high": 225,
+  "lt_conf": "niedrig",
+  "lt_target_low": 215,
+  "lt_target_high": 240,
   "lt_stop": 112,
-  "lt_until": "Sept. 2027",
-  "lt_text": "Impuls (3) von 70 $ (Aug. 2025) auf 197 $ (Okt. 2026), Welle (4) endete bei 118,6 $ (Nov., knapp am 61,8 %-Retracement). Das alte große Ziel 170–200 $ ist mit 186 $ am 8.12. erreicht; neues Ziel Welle (5) über das Rekordhoch hinaus: 200–225 $ (am 10.12. neu festgelegt).",
-  "lt_consensus": 149.82,
+  "lt_until": "Apr. 2027",
+  "lt_text": "Impuls (3) von 70,1 $ (Aug. 2025) auf 197,1 $ (Okt. 2026), Welle (4) bis 118,6 $ (Nov. 2026). Welle (5) hat mit dem Wochenschluss 202,1 $ (24.12.) das alte Ziel 200 $ erreicht und das Rekordhoch überboten. Neues Ziel 215–240 $ (0,618 × Strecke [2]→(3) ≈ 213 $, 1,272–1,618 × Welle (4) ≈ 219–245 $; höchstes Analystenziel 240 $), am 25.12. neu festgelegt. Welle (5) ist reif – danach folgt eine große Korrektur [4], daher Sicherheit nur niedrig.",
+  "lt_consensus": 154.52,
   "lt_analysts": 37,
   "ew": {
    "lang": {
@@ -867,17 +867,17 @@
     ],
     "path": [
      {
-      "p": 212,
+      "p": 228,
       "l": "(5)"
      }
     ],
     "alt": {
      "path": [
       {
-       "p": 108
+       "p": 140
       }
      ],
-     "label": "alt. (4) tiefer",
+     "label": "alt. (5) endet hier, Korrektur [4]",
      "prob": 40
     }
    },
