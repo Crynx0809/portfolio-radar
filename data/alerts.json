@@ -1,5 +1,12 @@
 [
  {
+  "id": "a_20261228_2205_abend",
+  "at": "2026-12-28T22:20:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Abend 28.12.: S&P 500 −0,2 %, Nasdaq 100 −0,3 % – Chip-Exportgesetz und US-Luftangriff auf Kuba belasten nur leicht, DAX +0,6 %. Chips moderat: AMD 480 $ (Tief 467,8 $ in der Zone 455–475 $), Micron 744 $ schloss unter der Bestätigung 760 $ (Warnzeichen). Unter die Zone gerutscht (Zone gefüllt, nichts vorziehen, Stops beachten): Alibaba 83,2 $ (Stop 80 $), Archer 2,82 $ (Stop 2,60 $). Bestätigt: Exxon zweiter Schluss über 160 $ → Stop auf Einstand; Novo Nordisk über 37,5 €. Ausbrüche nicht gehalten: Robinhood 74 $ (75,5 $), The Trade Desk 15,18 $ (15,3 $). Moderna −6,5 % auf 234,6 $ – Zone 180–200 $ weit entfernt."
+ },
+ {
   "id": "a_20261228_0830_exportgesetz",
   "at": "2026-12-28T08:45:00+01:00",
   "ticker": "Markt",
