@@ -1,5 +1,33 @@
 [
  {
+  "id": "a_20261229_abend_markt",
+  "at": "2026-12-29T22:25:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Abend 29.12.: S&P 500 −0,3 % auf 7.393, Nasdaq 100 −0,6 %, DAX +0,1 % auf 26.494. US-Zins 10 J. kurz über 5,1 % (schwache 7-Jahres-Auktion), Chipwerte schwach vor dem Start des Exportgesetzes am 1.1.: Micron −4,6 % auf 711,6 $, AMD −1,6 %, Nvidia −1,5 %. Moderna +7,1 % auf 251,5 $ nach gewonnener Patent-Berufung (Bestätigung 254,5 $ knapp verfehlt). Dünner Jahresend-Handel – Bewegungen nicht überbewerten. Morgen 20 Uhr: Fed-Protokoll."
+ },
+ {
+  "id": "a_20261229_bestaetigung",
+  "at": "2026-12-29T22:25:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Per Schluss über der Bestätigungsmarke (29.12.) – wer in der Zone kaufte: Stop auf Einstand ziehen, nicht hinterherkaufen: Rheinmetall 861,9 € (860 €, Ziel 900–950 €), Siemens Energy 140,3 € (138 €, Ziel 148–160 €). Fortinet 207,7 $ auf Rekord (Hoch 209,7 $): Ziel 210–215 $ praktisch erreicht, Teilgewinne; neues Ziel für spätere Käufe in 115–126 $: 230–260 $."
+ },
+ {
+  "id": "a_20261229_zone",
+  "at": "2026-12-29T22:25:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (Schluss 29.12.): Adobe 204,7 $ (195–205 $, Stop 184 $, zurück in der Zone), Coherent 247,5 $ (235–250 $, Stop 215 $, nur klein), Estée Lauder 101,9 $ (100–104 $, Stop 96 $). Knapp unter der Zone (gefüllt, nichts vorziehen): Taiwan Semi 342,7 $ (Stop 315 $), Archer 2,87 $ (Stop 2,60 $)."
+ },
+ {
+  "id": "a_20261229_stopnah",
+  "at": "2026-12-29T22:25:00+01:00",
+  "ticker": "BABA",
+  "level": "mittel",
+  "text": "Nah am Stop: Alibaba 81,54 $ (−2,1 %, Tief 81,44 $) – nur 1,9 % über dem Stop 80 $. Ein Schluss unter 80 $ beendet den Plan (dann 74–78 $ möglich); nichts nachkaufen."
+ },
+ {
   "id": "a_20261229_0830_morgen",
   "at": "2026-12-29T08:40:00+01:00",
   "ticker": "Markt",

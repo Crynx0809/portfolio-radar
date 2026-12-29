@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-29T08:40:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "Asien fest (Taiwan +2,4 %, KOSPI ca. +1,5 %), US-Futures flach; Öl leicht fester nach Tanker-Treffern bei Hormus – keine Firmen-News über Nacht.",
-  "market": "Gestern: S&P 500 7.419 (−0,2 %), Nasdaq 100 27.925 (−0,3 %), DAX 26.455 (+0,6 %). Über Nacht: Nikkei ca. +1 %, Hang Seng +0,8 %, Shanghai +0,3 %, US-Futures ±0. Brent ca. 89 $, US-Zins 10 J. ca. 5,05 %, Gold ca. 3.620 $, Bitcoin ca. 49.000 $. Heute 16 Uhr: US-Verbrauchervertrauen. Kurse: TradingView, Schluss 28.12.",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
+  "updated_at": "2026-12-29T22:25:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Leicht schwächer im dünnen Jahresend-Handel: US-Zins über 5,1 %, Chipwerte vor dem Exportgesetz unter Druck (Micron −4,6 %); Moderna +7 % nach Patent-Sieg, Rheinmetall und Siemens Energy über der Bestätigung.",
+  "market": "S&P 500 7.393 (−0,3 %), Nasdaq 100 27.756 (−0,6 %), DAX 26.494 (+0,1 %), Euro Stoxx 50 6.297 (+0,1 %). VIX 15,6, US-Zins 10 J. 5,06 %, Brent ca. 87 $ (−3,6 %), Gold ca. 3.555 $, Bitcoin ca. 48.000 $, EUR/USD 1,06. Morgen: letzter Xetra-Tag 2026, 20 Uhr Fed-Protokoll. Kurse: TradingView, Schluss 29.12.",
+  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update)"
  }
 ]

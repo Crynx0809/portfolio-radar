@@ -1,21 +1,21 @@
 [
  {
-  "id": "ev_20261229_konsum",
-  "date": "2026-12-29",
-  "ticker": "Markt",
-  "event": "USA: Verbrauchervertrauen Dezember (Conference Board, 16:00 Uhr) und Hauspreise Case-Shiller (Okt.)"
- },
- {
-  "id": "ev_20261229_china",
-  "date": "2026-12-29",
-  "ticker": "Markt",
-  "event": "Im Blick: Chinas Antwort auf das US-Chip-Exportgesetz (Seltene Erden) und Lage nach dem US-Angriff auf Kuba"
- },
- {
   "id": "ev_20261230_xetra",
   "date": "2026-12-30",
   "ticker": "Markt",
   "event": "Letzter Xetra-Handelstag 2026 (31.12. geschlossen)"
+ },
+ {
+  "id": "ev_20261230_fomc",
+  "date": "2026-12-30",
+  "ticker": "Markt",
+  "event": "USA: Protokoll der Fed-Sitzung vom 9.12. (20:00 Uhr) – Hinweise auf weitere Zinserhöhungen 2027"
+ },
+ {
+  "id": "ev_20261230_china",
+  "date": "2026-12-30",
+  "ticker": "Markt",
+  "event": "Im Blick: Chinas Antwort auf das US-Chip-Exportgesetz (gilt ab 1.1.) und Lage um Kuba/Iran (Ölpreis)"
  },
  {
   "id": "e_markt_20261231_xetra",
