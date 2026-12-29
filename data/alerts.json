@@ -1,5 +1,12 @@
 [
  {
+  "id": "a_20261229_0830_morgen",
+  "at": "2026-12-29T08:40:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Über Nacht: Asien erholt sich trotz US-Angriff auf Kuba – Taiwan +2,4 %, KOSPI ca. +1,5 %, Nikkei ca. +1 %, Hang Seng +0,8 %; Chipwerte vorn (SK Hynix +2 % nach Start der HBM4E-Serienfertigung, MediaTek +5,8 %). US-Futures kaum verändert. Öl fester (Brent ca. 89 $) nach Treffern auf zwei Tanker nahe der Straße von Hormus – stützt Exxon (über 160 $ bestätigt, Stop auf Einstand). China hat noch keine konkreten Gegenmaßnahmen zum Chip-Exportgesetz genannt – bleibt das Risiko für Chips. Keine Quartalszahlen über Nacht. Orders in den Zonen liegen lassen, nicht hinterherkaufen; Xetra handelt heute und morgen, dann bis 4.1. zu."
+ },
+ {
   "id": "a_20261228_2205_abend",
   "at": "2026-12-28T22:20:00+01:00",
   "ticker": "Markt",
