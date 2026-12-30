@@ -1,5 +1,15 @@
 [
  {
+  "id": "n_20261230_asien",
+  "date": "2026-12-30",
+  "ticker": "Markt",
+  "impact": "mittel",
+  "direction": "neutral",
+  "headline": "Asien zum Jahresschluss gemischt: Nikkei +0,5 % (Jahr +21 %), Kospi −1,2 % mit Chipwerten, Hang Seng ca. +1 %",
+  "summary": "Im letzten Handel des Jahres gaben koreanische Chipwerte wegen des US-Exportgesetzes (gilt ab 1.1.) nach: SK Hynix zeitweise −3,8 %, Samsung über −2 %. Hongkong und Shanghai fester. US-Futures leicht im Plus (+0,1 bis +0,5 %). Eine offizielle Gegenmaßnahme Chinas (Seltene Erden) gibt es bisher nicht. Heute: Chicago-PMI 15:45 Uhr, Fed-Protokoll 20 Uhr.",
+  "url": "https://global-view.com/market-desk/overnight-kospi-final-session/"
+ },
+ {
   "id": "n_20261229_mrna",
   "date": "2026-12-29",
   "ticker": "MRNA",
@@ -288,15 +298,5 @@
   "headline": "GE Vernova +8,4 % auf 765,6 $: Dividende verdoppelt, CEO Strazik wird auch Aufsichtsratschef",
   "summary": "GE Vernova verdoppelt die Quartalsdividende; Scott Strazik übernimmt ab 1.1.2027 zusätzlich den Vorsitz im Board. Die Aktie erholt sich damit vom Tief 681,8 $ (11.12.) und steht wieder über der Kaufzone 690–740 $.",
   "url": "https://unusualwhales.com/news/ge-vernova-stock-dividend-doubled-strazik-chair-2026-12-16"
- },
- {
-  "id": "n_20261216_2205_rhm",
-  "date": "2026-12-16",
-  "ticker": "RHM",
-  "impact": "mittel",
-  "direction": "negativ",
-  "headline": "Rheinmetall −5,2 % auf 790,8 € – größter DAX-Verlierer ohne Unternehmensmeldung",
-  "summary": "Gewinnmitnahmen nach +4,1 % am Vortag, Zweifel von Analysten an den Zielen für 2030, eine Abstufung von TKMS und der schwache DAX belasten. Die Kaufzone 735–760 € ist noch ca. 4 % entfernt.",
-  "url": "https://aktiencheck.de/artikel/warum-stuerzt-rheinmetall-aktie-heute-ab-vier-gruende-16-dezember-2026"
  }
 ]
