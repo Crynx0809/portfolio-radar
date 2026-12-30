@@ -1,27 +1,9 @@
 [
  {
-  "id": "ev_20261230_xetra",
-  "date": "2026-12-30",
-  "ticker": "Markt",
-  "event": "Letzter Xetra-Handelstag 2026 (31.12. geschlossen)"
- },
- {
-  "id": "ev_20261230_fomc",
-  "date": "2026-12-30",
-  "ticker": "Markt",
-  "event": "USA: Protokoll der Fed-Sitzung vom 9.12. (20:00 Uhr) – Hinweise auf weitere Zinserhöhungen 2027"
- },
- {
-  "id": "ev_20261230_china",
-  "date": "2026-12-30",
-  "ticker": "Markt",
-  "event": "Im Blick: Chinas Antwort auf das US-Chip-Exportgesetz (gilt ab 1.1.) und Lage um Kuba/Iran (Ölpreis)"
- },
- {
   "id": "e_markt_20261231_xetra",
   "date": "2026-12-31",
   "ticker": "Markt",
-  "event": "Silvester: Xetra geschlossen, US-Börsen normal"
+  "event": "Silvester: Xetra geschlossen, US-Börsen normal (letzter Handelstag 2026); 14:30 Uhr USA: Erstanträge Arbeitslosenhilfe (unbestätigt)"
  },
  {
   "id": "e_markt_20261223_chipgesetz",
@@ -37,9 +19,9 @@
  },
  {
   "id": "e_apld_20270108",
-  "date": "2027-01-08",
+  "date": "2027-01-07",
   "ticker": "APLD",
-  "event": "Nächste Quartalszahlen (Jan., unbestätigt)"
+  "event": "Q2-Zahlen (Geschäftsjahr), üblicher Kurssprung ±13 %"
  },
  {
   "id": "e_markt_20270108_jobs",
