@@ -1,5 +1,25 @@
 [
  {
+  "id": "n_20261231_fcx",
+  "date": "2026-12-31",
+  "ticker": "FCX",
+  "impact": "hoch",
+  "direction": "positiv",
+  "headline": "Kupferzoll: Freeport-McMoRan +12,7 % auf 56,37 $ bei dreifachem Volumen",
+  "summary": "Trump verhängt ab 1.1.2027 einen Zoll von 15 % auf importiertes raffiniertes Kupfer (ab 2028 30 %). Freeport ist einer von zwei US-Kupferhütten-Betreibern und gilt als Hauptprofiteur; Southern Copper +7 %, Teck +5 %, Kupfer-Futures sprangen. Die Aktie schloss über der Bestätigung 55 $ und erreichte das Ziel 56–60 $.",
+  "url": "https://www.tipranks.com/news/freeport-mcmoran-stock-fcx-soars-on-trumps-15-tariff-on-refined-copper-imports"
+ },
+ {
+  "id": "n_20261231_markt",
+  "date": "2026-12-31",
+  "ticker": "Markt",
+  "impact": "mittel",
+  "direction": "negativ",
+  "headline": "Schwacher Jahresausklang: S&P 500 −0,9 %, Nasdaq 100 −1,1 % – Öl springt nach Iran-Berichten",
+  "summary": "Laut New York Times erwägt die US-Regierung neue Angriffe auf Iran; Brent +3,6 % auf 90,2 $, US-Zins 10 J. 5,2 %. KI-Werte und Chips verkauft (Micron −2,6 %, AMD −2,5 %), Airlines schwach. Vierter Minustag in Folge, keine Jahresend-Rally. Jahresbilanz 2026: S&P 500 +6,1 %, Nasdaq 100 +8,0 %, DAX +8,6 %.",
+  "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+ },
+ {
   "id": "n_20261230_fed",
   "date": "2026-12-30",
   "ticker": "Markt",

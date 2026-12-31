@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2026-12-31T08:30:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "Ruhige Nacht – keine wichtigen neuen Meldungen. US-Futures kaum verändert, Asien gemischt (Taiwan −0,6 %, Hang Seng +0,2 %), Japan und Korea geschlossen.",
-  "market": "Über Nacht: S&P-500- und Nasdaq-100-Futures nahezu unverändert (−0,05 % bzw. −0,03 %). Asien: Hang Seng +0,2 %, Shanghai +0,8 %, Taiwan −0,6 % (leicht schwach für Chips), ASX 200 −0,9 %; Nikkei und KOSPI geschlossen. China-Einkaufsmanagerindex Industrie 49,5 (wie erwartet, 3. Monat unter 50). Gold 3.581 $ (+1,4 %), Brent 87,9 $ (+1,0 %), Bitcoin ca. 51.100 $, EUR/USD 1,06. Heute Xetra geschlossen, US-Börsen normal (letzter Handelstag 2026); 1.1. alle Börsen zu. Kurse: TradingView, Schluss 30.12.",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse)"
+  "updated_at": "2026-12-31T22:25:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Schwacher Jahresschluss: S&P 500 −0,9 %, Nasdaq 100 −1,1 % nach Iran-Berichten und Ölsprung – Freeport +12,7 % dank neuem US-Kupferzoll, Ziel erreicht.",
+  "market": "S&P 500 7.266 (−0,9 %, Jahr +6,1 %), Nasdaq 100 27.264 (−1,1 %, Jahr +8,0 %), DAX 26.585 (Xetra heute zu, Jahr +8,6 %). Brent 90,2 $ (+3,6 %), Gold 3.588 $ (+1,5 %), US-Zins 10 J. 5,2 %, VIX 18,1, EUR/USD 1,054. KI- und Chipwerte schwach, Rohstoffe und Öl fest. Neu in der Zone: Alphabet, Vistra, MercadoLibre, Zoetis. Kurse: TradingView, Schluss 31.12. (EU-Werte 30.12.).",
+  "next_update": "morgen ca. 8:30 Uhr (Morgen-Update) – 1.1. alle Börsen zu, nächster Handelstag Mo. 4.1."
  }
 ]

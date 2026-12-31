@@ -1,5 +1,26 @@
 [
  {
+  "id": "a_20261231_abend_fcx",
+  "at": "2026-12-31T22:25:00+01:00",
+  "ticker": "FCX",
+  "level": "hoch",
+  "text": "Freeport-McMoRan 56,37 $ (+12,7 %, 3,2-faches Volumen) nach dem neuen US-Kupferzoll – Schluss über der Bestätigung 55 $, Ziel 56–60 $ erreicht. Wer in 46–48,5 $ kaufte (Zone am 15./16.12. gefüllt): Teilgewinne sichern, Rest Stop 50,5 $. Nicht hinterherkaufen; neuer Plan: Rücksetzer in 53–55 $ gestaffelt kaufen, Stop 50,5 $, Ziel 61,5–64 $."
+ },
+ {
+  "id": "a_20261231_abend_markt",
+  "at": "2026-12-31T22:25:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "Abend 31.12.: S&P 500 −0,9 % auf 7.266, Nasdaq 100 −1,1 % – vierter Minustag. Öl +3,6 % (Brent 90,2 $) nach Berichten über mögliche US-Angriffe auf Iran, Zins 10 J. 5,2 %, VIX 18. KI- und Chipwerte verkauft. Visa 435 $ wieder unter dem alten Rekord 442,3 $ (Ausbruch vorerst gescheitert). 1.1. alle Börsen zu, Xetra und USA handeln wieder am Montag 4.1. (16 Uhr: ISM Industrie)."
+ },
+ {
+  "id": "a_20261231_abend_zone",
+  "at": "2026-12-31T22:25:00+01:00",
+  "ticker": "Markt",
+  "level": "mittel",
+  "text": "In der Einstiegszone (Schluss 31.12.): AMD 461,4 $ (455–475 $, Stop 428 $), Alphabet 280,0 $ (271–280 $, Stop 262 $, neu), Marvell 154,4 $ (150–158 $, Stop 137 $), Vistra 138,4 $ (134–140 $, Stop 122,5 $, neu), MercadoLibre 1.476 $ (1.440–1.480 $, Stop 1.390 $, neu), Zoetis 81,8 $ (78–82 $, Stop 74 $, neu), Adobe 202,5 $, Coherent 238,8 $ (nur klein), Estée Lauder 100,6 $, Applied Digital 10,64 $ (Zahlen 7.1., nur klein). Unter der Zone (gefüllt, nichts nachkaufen): Taiwan Semi 337,9 $ (Stop 315 $), Alibaba 82,0 $ (Stop 80 $), Archer 2,75 $ (Stop 2,60 $)."
+ },
+ {
   "id": "a_20261230_abend_markt",
   "at": "2026-12-30T22:30:00+01:00",
   "ticker": "Markt",
@@ -327,33 +348,5 @@
   "ticker": "Markt",
   "level": "mittel",
   "text": "Nah am Stop (Schluss 15.12.): Alphabet 262,71 $ (Stop 262 $, 0,3 %), Mercado Libre 1.399 $ (1.390 $, 0,6 %), Taiwan Semi 319,9 $ (315 $, 1,5 %), SAP 183,6 € (178 €, 3 %), Archer 2,77 $ (2,6 $, 6 %, heute −6,7 %). Schlusskurs unter dem Stop → raus."
- },
- {
-  "id": "a_20261215_2205_neuwerte",
-  "at": "2026-12-15T22:40:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "Neu auf der Liste (Wünsche): HCA Healthcare – Zone 458–470 $, Stop 444 $, Ziel 515–540 $; PayPal – Zone 51–53 $, Stop 49,6 $, Ziel 59,5–62,5 $; Johnson & Johnson – Zone 240–248 $, Stop 232 $, Ziel 278–290 $."
- },
- {
-  "id": "a_20261215_2205_zahlen",
-  "at": "2026-12-15T22:40:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "Zahlen am Donnerstag nachbörslich: Micron (17.12., üblicher Sprung ±12 %, Kurs 753 $ knapp unter der Bestätigung 760 $) und Nike (17.12., ±5 %, Kurs 33,8 $ unter der Zone 35–36 $, Stop 32,4 $). Vorher nicht aufstocken."
- },
- {
-  "id": "a_20261215_0830_stops",
-  "at": "2026-12-15T11:40:00+01:00",
-  "ticker": "Markt",
-  "level": "hoch",
-  "text": "Stop per Schluss am 14.12. gebrochen: Exxon 151,23 $ (Stop 152 $, Ölpreis-Rutsch), Hims & Hers 12,05 $ (−6,7 %, Stop 12,8 $). Pläne verworfen, nicht kaufen; wer in der Zone gekauft hat: raus. Applied Digital (10,34 $) und Celanese (41,56 $) bleiben unter ihren Stops. Neue Pläne folgen in der Abendanalyse."
- },
- {
-  "id": "a_20261215_0830_stopnah",
-  "at": "2026-12-15T11:40:00+01:00",
-  "ticker": "Markt",
-  "level": "mittel",
-  "text": "Nah am Stop (Schluss 14.12.): Atlassian 124,12 $ (Stop 124 $), Alphabet 266,59 $ (Stop 262 $), Mercado Libre 1.424 $ (Stop 1.390 $), TSMC 323,2 $ (Stop 315 $). Es zählt der Schlusskurs. Micron und Nike legen am 17.12. nach US-Schluss Zahlen vor – vorher nicht aufstocken."
  }
 ]

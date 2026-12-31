@@ -1,11 +1,5 @@
 [
  {
-  "id": "e_markt_20261231_xetra",
-  "date": "2026-12-31",
-  "ticker": "Markt",
-  "event": "Silvester: Xetra geschlossen, US-Börsen normal (letzter Handelstag 2026); 14:30 Uhr USA: Erstanträge Arbeitslosenhilfe (unbestätigt)"
- },
- {
   "id": "e_markt_20261223_chipgesetz",
   "date": "2027-01-01",
   "ticker": "Markt",
@@ -16,6 +10,12 @@
   "date": "2027-01-01",
   "ticker": "Markt",
   "event": "Neujahr: Börsen geschlossen"
+ },
+ {
+  "id": "e_markt_20270104_ism",
+  "date": "2027-01-04",
+  "ticker": "Markt",
+  "event": "Erster Handelstag 2027 (Xetra und USA). 16 Uhr USA: ISM-Einkaufsmanagerindex Industrie Dezember (unbestätigt)"
  },
  {
   "id": "e_apld_20270108",
