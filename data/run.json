@@ -1,10 +1,10 @@
 [
  {
   "id": "latest",
-  "updated_at": "2027-01-01T08:35:00+01:00",
-  "kind": "Morgen-Update",
-  "headline": "Ruhige Nacht – keine wichtigen neuen Meldungen. Neujahr: alle Börsen und US-Futures geschlossen.",
-  "market": "Neujahr 1.1.: Xetra, US-Börsen, Asien und US-Futures zu (Futures öffnen wieder So.-Abend). Es gelten die Schlusskurse vom 31.12. (EU-Werte 30.12.): S&P 500 7.266, Nasdaq 100 27.264, DAX 26.585. Im Blick: Iran-Lage (Öl), US-Kupferzoll ab heute in Kraft. Nächster Handelstag Mo. 4.1.",
-  "next_update": "heute ca. 22:05 Uhr (Abendanalyse) – heute kein Handel, nächster Handelstag Mo. 4.1."
+  "updated_at": "2027-01-01T22:10:00+01:00",
+  "kind": "Abendanalyse",
+  "headline": "Neujahr: kein Handel – die Pläne vom 31.12. gelten unverändert. Montag 4.1. erster Handelstag 2027.",
+  "market": "Alle Börsen am 1.1. geschlossen, es gelten die Schlusskurse vom 31.12. (EU-Werte 30.12.): S&P 500 7.266, Nasdaq 100 27.264, DAX 26.585. Über den Feiertag keine wichtigen neuen Meldungen gefunden. Im Blick für Montag: Iran-Lage und Ölpreis (Brent zuletzt 90 $), US-Kupferzoll seit heute in Kraft (FCX), 16 Uhr ISM Industrie. Diese Woche: Applied Digital Zahlen 7.1., US-Arbeitsmarkt 8.1.",
+  "next_update": "Montag ca. 8:30 Uhr (Morgen-Update)"
  }
 ]
